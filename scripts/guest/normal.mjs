@@ -14,7 +14,7 @@ ok(await p.locator('a[href="/terms.html"]').count() >= 2 && await p.locator('a[h
 ok(await p.locator("[data-app]", { hasText: "Open in the app" }).isVisible(), "iPhone: open in the app");
 ok((await p.locator("#smartBanner").getAttribute("content")).includes(`/join/${code}`), "smart banner opens this party");
 ok(!/\$|price|free/i.test(await p.locator("#app").innerText()), "no price for a guest");
-await p.locator("[data-copycode]").click(); ok(/Copied/.test(await L.text(p, "[data-copycode]")) || await p.locator(".toast").count(), "code copied");
+await p.locator("[data-copycode]").click(); await p.locator("[data-copycode]", { hasText: "Copied" }).or(p.locator(".toast")).first().waitFor({ timeout: 5000 }); ok(L.ENGINE === "webkit" || await p.evaluate(() => navigator.clipboard.readText()) === code, "code copied");
 await p.locator("#join .go").click(); ok(await L.text(p, "#jerr") === "Type your name first.", "empty name refused");
 await p.getByLabel("Your name").fill("  Noor  "); await p.keyboard.press("Enter");
 await L.h1(p, /This roll is yours/); await L.settle(p); await L.shot(p, "2-yours");
