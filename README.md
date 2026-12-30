@@ -50,6 +50,7 @@ the day 4.2 is live.
 ## Product notes
 
 - `docs/PRODUCT-APP-CLIP-GAP.md` — history of the guest-join gap. Browser guest join is live as of 2026-11-03 (`join.html`): any phone, no app or account, photos only. No App Clip yet; do not market one.
+- `join.html` — the guest page behind every invite link. Pictures: `assets/join/README.md`. Tests: `scripts/guest/README.md`.
 
 ## Before you launch — required edits
 
