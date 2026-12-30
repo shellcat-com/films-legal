@@ -33,7 +33,7 @@
 <!-- CSP (security L7). script-src allows only same-origin files and the one inline
      script below by hash: after editing that script, run `node scripts/csp-hash.mjs`.
      The invite Worker passes data in a non-executable application/json block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-crC20NCxPFkYa1W0y2X3ChRmORCYi0QW5U2mBU9tdUI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aErl5TEBH249J8befeJUocSR7xLc/5Lmi/nqPKAVsF0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   @font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;}
@@ -101,7 +101,8 @@
   .und{min-height:44px;margin-top:2px;display:flex;justify-content:center;align-items:center;gap:20px;color:var(--soft);font-size:1rem;font-weight:500;text-align:center;}
   .und button,.und a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 4px;text-decoration:none;color:inherit;font-weight:500;}
   .und .fine a{display:inline;padding:12px 0;font-weight:400;text-decoration:underline;text-underline-offset:2px;}
-  .und.wide{justify-content:space-between;}
+  /* Two short things side by side stay on one line, also with large letters. */
+  .und.wide{justify-content:space-between;font-size:min(1rem,5vw);}
   .go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:8px 20px;border-radius:28px;background:var(--cream);
     box-shadow:inset 0 1px 0 #fff,inset 0 -1.5px 1px rgb(120 95 66/.28),0 12px 28px rgb(0 0 0/.4);color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-.015em;text-align:center;text-decoration:none;transition:scale .2s;}
   .go:active,.ic:active,.pill:active{scale:.975;}
@@ -136,7 +137,8 @@
   .invited .who{font-weight:500;}
   .invited .who + h1{margin-top:4px;}
   .invited .field{margin-top:18px;}
-  .invited .act{margin-top:8px;}
+  .invited .act{margin-top:16px;}
+  .invited .p + .act{margin-top:24px;}
   .tip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:4px 4px 4px 16px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-size:.9375rem;line-height:1.35;color:var(--soft);}
   .tip button{flex:none;min-height:44px;padding:0 12px;font-weight:550;color:var(--t);}
 
@@ -225,7 +227,9 @@
   .gls img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(17px) brightness(1.45) saturate(1.4);scale:1.12;transition:filter .8s var(--ease),scale .8s var(--ease);}
   .bl{position:absolute;left:50%;top:var(--y);width:calc(var(--rr)*2);height:calc(var(--rr)*2);translate:-50% -50%;border-radius:50%;overflow:hidden;transition:opacity .5s .1s;}
   .bl g{transform:rotate(calc(var(--k,0)*96deg)) scale(calc(var(--a,1) + var(--k,0)*9));transition:transform .55s var(--ease);}
-  .bl path{stroke:rgb(255 236 212/.2);stroke-width:1.1px;vector-effect:non-scaling-stroke;}
+  .bl .rim{fill:none;stroke:#fff0dc;stroke-width:.7px;vector-effect:non-scaling-stroke;}
+  .lens::after{content:"";position:absolute;left:50%;top:var(--y);width:calc(var(--rr)*2);height:calc(var(--rr)*2);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,transparent 84.5%,rgb(0 0 0/.7) 85.5%);transition:opacity .4s;}
+  .held .lens::after{opacity:0;}
   .pressing .bl g{transition:none;}
   .step>.lensfade{height:62%;z-index:-1;}
   .held .gls{clip-path:circle(150vmax at 50% var(--y));}
@@ -302,9 +306,13 @@
     .act{margin-top:16px;}
     .duo{margin-top:14px;}.duo b{font-size:2.125rem;}.duo>*{padding-top:10px;}
     .pill{font-size:min(.875rem,5vw);padding:6px 13px;}
-    .und{font-size:.9375rem;gap:12px;}
+    .queue{font-size:.8125rem;padding-inline:12px;}
+    .und{font-size:.9375rem;gap:12px;}.und.wide{font-size:min(.9375rem,5vw);}
     .cbar .ctr{width:84px;}
+    .invited .act{margin-top:10px;}.invited .p + .act{margin-top:16px;}
+    .dock .go{font-size:.9375rem;padding:8px 12px;}
   }
+  @media (orientation:portrait) and (max-height:700px){.rolls .art{padding:4px 0 10px;min-height:0;}.rolls{--short:24px;}.rolls .can,.rolls .reel.out .can{min-width:104px;}}
   /* Phone on its side: picture left, words right. */
   @media (orientation:landscape) and (max-height:560px) and (min-width:520px) and (max-width:1100px){
     .page{max-width:none;}
@@ -421,7 +429,20 @@
   const P = { back: '<path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/>', next: '<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>', x: '<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>', go: '<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>', flash: '<path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/>', noflash: '<path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L81.33,88.56l-39.18,42a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l61.86-66.28,38.37,42.2a8,8,0,1,0,11.84-10.76ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l30.12-32.27,60.78,66.86ZM108.66,71a8,8,0,0,1-.39-11.31l45.88-49.16a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95l-22.3,23.89a8,8,0,0,1-11.7-10.91L194,123.29l-52.8-19.8a8,8,0,0,1-5-9.06l10.47-52.38L120,70.62A8,8,0,0,1,108.66,71Z"/>', camera: '<path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm-44,76a36,36,0,1,1-36-36A36,36,0,0,1,164,132Z"/>',
     flip: '<path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM176,96v24a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h5.15a32.12,32.12,0,0,0-40.34-1.61A8,8,0,0,1,99.19,97.6,48.21,48.21,0,0,1,160,100.23V96a8,8,0,0,1,16,0Zm-17.61,59.2a8,8,0,0,1-1.58,11.2A48.21,48.21,0,0,1,96,163.77V168a8,8,0,0,1-16,0V144a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16h-5.15a32.12,32.12,0,0,0,40.34,1.61A8,8,0,0,1,158.39,155.2Z"/>', invite: '<path d="M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z"/>', save: '<path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/>', play: '<path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>', cal: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/>' };
   const icon = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${P[n]}</svg>`;
-  const BLADES = '<path d="M7.66 6.43L-60.2 192.8L-230.2 301.9L-170.1 109.0Z" fill="rgb(17 15 14)"/><path d="M1.74 9.85L-170.1 109.0L-370.4 83.2L-200.4 -25.8Z" fill="rgb(23 21 19)"/><path d="M-5.00 8.66L-200.4 -25.8L-337.3 -174.3L-136.9 -148.5Z" fill="rgb(37 33 30)"/><path d="M-9.40 3.42L-136.9 -148.5L-146.3 -350.3L-9.4 -201.8Z" fill="rgb(50 45 41)"/><path d="M-9.40 -3.42L-9.4 -201.8L113.1 -362.4L122.5 -160.6Z" fill="rgb(58 52 47)"/><path d="M-5.00 -8.66L122.5 -160.6L319.6 -204.9L197.1 -44.3Z" fill="rgb(57 51 46)"/><path d="M1.74 -9.85L197.1 -44.3L376.5 48.5L179.5 92.8Z" fill="rgb(47 42 38)"/><path d="M7.66 -6.43L179.5 92.8L257.3 279.2L77.8 186.4Z" fill="rgb(32 29 26)"/><path d="M10.00 0.00L77.8 186.4L17.7 379.2L-60.2 192.8Z" fill="rgb(21 18 17)"/>';
+  // Nine curved blades with the same light as in the app (ReelBlades in ReelObjects.swift), for a hole of a tenth.
+  const BLADES = (() => {
+    const r = 100, n = 9, T = Math.PI * 2, hole = 10, turn = .535, side = 2 * hole * Math.sin(Math.PI / n), f = v => v.toFixed(1);
+    const corner = i => turn + i * T / n, way = i => turn + (i + .5) * T / n + Math.PI / 2;
+    const edge = (i, t) => { const a = corner(i), d = way(i), b = -.0028 * t * (t - side); return [hole * Math.cos(a) + t * Math.cos(d) - b * Math.sin(d), hole * Math.sin(a) + t * Math.sin(d) + b * Math.cos(d)]; };
+    const grey = v => `rgb(${Math.round(v * 1.03)} ${Math.round(v * .98)} ${Math.round(v * .92)})`, line = p => p.map(q => f(q[0]) + " " + f(q[1])).join("L"), steps = [...Array(13).keys()];
+    let defs = "", out = "";
+    for (let i = 0; i < n; i++) {
+      const l = .5 + .5 * Math.cos(way(i) - 2.3), a = edge(i, r * .7), b = edge(i - 1, side + r * .7), rim = steps.map(k => edge(i, k / 12 * r * 2.4));
+      defs += `<linearGradient id="bl${i}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"><stop stop-color="${grey(40 + 52 * l)}"/><stop offset=".65" stop-color="${grey(20 + 16 * l)}"/><stop offset="1" stop-color="${grey(7)}"/></linearGradient>`;
+      out += `<path d="M${line([...rim, ...steps.map(k => edge(i - 1, side + (12 - k) / 12 * r * 2.4))])}Z" fill="url(#bl${i})"/><path class="rim" d="M${line(rim)}" stroke-opacity="${(.12 + .34 * l).toFixed(2)}"/>`;
+    }
+    return `<defs>${defs}</defs>${out}`;
+  })();
 
   // ---------------------------------------------------------------- words
 
@@ -1403,7 +1424,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     if (n > 0) {
       sending = true; warn = stuck || unsaved > 0;
       if (unsaved > 0) text = `${off ? "Offline" : "Sending"} · keep this page open, ${n === 1 ? "1 photo is" : `${n} photos are`} only here`;
-      else if (off) text = `Offline · ${n} waiting. Come back here when online`;
+      else if (off) text = `Offline · ${n} waiting. Come back when online`;
       else if (stuck) text = `${n} waiting · we try again, keep this page open`;
       else text = `Sending ${plural(n, "photo", "photos")}…`;
     } else if (sending) { sending = false; text = "All your photos are sent"; ok = true; if (view === "albumpage") { albumCursor = null; albumDone = false; loadAlbum(); } }

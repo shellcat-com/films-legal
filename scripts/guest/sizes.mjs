@@ -33,6 +33,11 @@ const measure = () => {
   if (h && h.scrollWidth > h.clientWidth + 1) bad.push("headline is cut"); const hit = (x, y) => x && y && x.width && y.width && x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1;
   if (g && hit(a, g)) bad.push("headline under the button"); if (h && !h.closest(".top") && t.some(r => hit(a, r))) bad.push("headline under the top icons");
   const line = root.querySelector(".queue"); if (line?.innerText.trim() && [...root.querySelectorAll(".top button")].some(e => hit(line.getBoundingClientRect(), e.getBoundingClientRect()))) bad.push("line over a button");
+  const act = root.querySelector(".end .act"), last = act && [...act.parentElement.children].filter(e => seen(e) && e !== act && e.compareDocumentPosition(act) & 4).pop();
+  // What stands under the main button must be whole or not begun, and words keep their distance from it.
+  const under = act?.nextElementSibling, u = under && seen(under) && under.getBoundingClientRect(); if (u && matchMedia("(orientation:portrait)").matches && innerHeight >= 560 && u.top < innerHeight && u.bottom > innerHeight + 1) bad.push(`cut by the edge, ${Math.round(u.bottom - innerHeight)}px: "${under.innerText.slice(0, 20)}"`);
+  const gap = last && act.getBoundingClientRect().top - last.getBoundingClientRect().bottom; if (last?.matches("p") && gap < 14 && act.getBoundingClientRect().bottom < innerHeight - 20) bad.push(`words ${Math.round(gap)}px from the button`);
+  for (const e of root.querySelectorAll(".dock .go")) if (innerWidth >= 320 && parseFloat(getComputedStyle(document.documentElement).fontSize) <= 16 && e.getBoundingClientRect().height > 60) bad.push("button text wraps");
   return { bad, go: g ? Math.round(g.bottom) : 0, H: innerHeight, fs: parseFloat(getComputedStyle(root.querySelector(".go") || root.querySelector(".und .name") || root.querySelector("p") || root).fontSize) };
 };
 const b = await L.launch(), only = process.env.ONLY?.split(","), jobs = [];
