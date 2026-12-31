@@ -13,7 +13,7 @@ node scripts/guest/normal.mjs         # ENGINE=webkit for Safari's engine
 | `normal` | joins, takes every photo, calendar, invite sheet, reload |
 | `android` | refuses the camera; HEIC; second guest with the same name; WhatsApp's browser |
 | `offline` | internet lost during a photo, reload, lost answers, hanging upload, no storage |
-| `stops` | party full, private, over, deleted, removed guest, wrong code, busy server, server without `kind` |
+| `stops` | party full, private, over, deleted, removed guest, wrong code, busy server, server without `kind`, tracking text in the link, no signal for an old guest |
 | `morning` | hold to open, first photos, album with two pages, save, late guest |
 | `hostile` | someone else's token, too many photos, album before the opening, code in names |
 | `controls` | flash, zoom, front camera (made-up phone camera), the Worker's invitation |

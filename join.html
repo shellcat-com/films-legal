@@ -33,7 +33,7 @@
 <!-- CSP (security L7). script-src allows only same-origin files and the one inline
      script below by hash: after editing that script, run `node scripts/csp-hash.mjs`.
      The invite Worker passes data in a non-executable application/json block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aErl5TEBH249J8befeJUocSR7xLc/5Lmi/nqPKAVsF0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IvEqs+R2v4K1cyC2faWqk16Z/ukcN28YtZCHT7z4M3M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   @font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;}
@@ -403,17 +403,19 @@
   // Accept the canonical /join/XXXX route and the older ?code= links.
   function readCode() {
     const m = location.pathname.match(/^\/join\/([A-Za-z0-9]{4,16})\/?$/);
-    return (params.get("code") || (m && m[1]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+    // The site's redirect glues extra link text to the code (?code=ABCD?fbclid=…): the code ends there.
+    return (params.get("code") || (m && m[1]) || "").split(/[?&#/]/)[0].toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
   }
   // The invite Worker injects the film it found (and on which deployment). An
   // explicit ?backend= wins over it, so testers always see the deployment they asked for.
-  const injected = !explicitBackend ? readInjected() : null;
+  let injected = !explicitBackend ? readInjected() : null;
   function readInjected() {
     // The Worker writes the film into a non-executable JSON block (CSP-safe).
     try { const el = document.getElementById("invite-data"); if (el) return JSON.parse(el.textContent); } catch (_) {}
     return null;
   }
-  const code = (injected && injected.code) || readCode();
+  const code = readCode() || (injected && injected.code) || "";
+  if (injected && injected.code !== code) injected = null; // looked up with the glued text: ask again
   const link = `${SITE}/join/${encodeURIComponent(code)}`;
   // Where this guest's page lives (keeps ?backend= so a reload or calendar link comes back here).
   const pageLink = (() => {
@@ -683,7 +685,7 @@
       ended: ["This party is over", "Its photos are no longer online."],
       gone: ["This party is gone", "It was deleted, so there is nothing left to open here."],
       removed: ["You are not in this party any more", "The host took you off the list. Ask them if you think it was a mistake."],
-      expired: ["The browser link has ended", "It works for 90 days after the opening. You can still look in the Filmsera app."],
+      expired: ["The browser link has ended", "It works for 90 days after the opening. If the photos are still online, you see them in the Filmsera app."],
       private: ["Join in the app", `${host(f)} keeps this album private, so it only works in the Filmsera app.`],
     }[why];
     const appFirst = why === "private" || why === "expired";
@@ -1098,6 +1100,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       if (isSessionEnd(status, json)) return endSession(json);
       if (!json.ok) return;
       applyStatus(json); setOnline(true);
+      if (G.film.ended) return route();
       if ((G.film.status === "revealed") !== (mode === "album")) return route();
       if (mode === "camera") {
         // The page was painted from what this phone remembers. Where the server knows better, go to the right step.
@@ -1107,6 +1110,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
         if (view === "yours" && (left === 0 || G.shotsUsed > 0)) return route();
         paintCounter(); paintParty();
         const s = document.getElementById("opens"); if (s) s.textContent = opensLine(G.film);
+        if (G.film.revealAt) app.querySelectorAll("[data-countdown]").forEach(c => { c.dataset.countdown = G.film.revealAt; });
       } else if (view === "albumpage") paintAlbumMeta();
       else if (view === "ready") document.getElementById("nopen").textContent = openCount(G.film);
     } catch (_) { setOnline(false); /* keep showing what we have */ }
@@ -1117,6 +1121,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
   /** The one place that decides which step a guest stands on. */
   function route() {
     const s = session.get() || {}, f = G.film;
+    if (f.ended) { clearInterval(pollTimer); return renderStop(f, "ended"); }
     if (f.status === "revealed") return s.seen ? renderAlbum() : renderReady();
     if (!G.canShoot) return renderParty();
     if (effectiveLeft() === 0) return renderFull();
@@ -1140,12 +1145,16 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     const f = s.film, cached = f && { name: s.name, film: f, shotsUsed: s.shotsUsed || 0, shotsLeft: s.shotsLeft ?? null, canShoot: s.canShoot !== false };
     // What we remember is still true unless the opening time has passed since: show it now, ask the server behind it.
     if (cached && (f.status === "revealed" || !f.revealAt || f.revealAt > Date.now())) { await startGuest(cached); refreshStatus(); return true; }
+    let unreachable = false;
     try {
       const { status, json } = await api("/web/status", { token: s.token, timeout: 12000 });
+      unreachable = status >= 500 || status === 429;
       if (isSessionEnd(status, json)) { G.film = f || null; endSession(json); return true; }
       if (json.ok) { await startGuest(json); return true; }
-    } catch (_) {}
+    } catch (_) { unreachable = true; }
     if (cached) { online = false; await startGuest(cached); return true; } // offline: the roll is still here
+    // Never the name form: joining again would take a second place and a new roll.
+    if (unreachable) { renderLost("offline"); return true; }
     return false;
   }
 
@@ -1216,7 +1225,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
         ${f.revealAt ? `<a href="${icsHref(f)}" download="filmsera-opening.ics" class="cal"><span class="w">Add to calendar<br><span class="p sm">${esc(opensLine(f))}</span></span>${icon("next")}</a>` : ""}
         <button type="button" data-invite><span class="w">Invite people<br><span class="p sm">They scan a code or open your link.</span></span>${icon("next")}</button>
         <div><span class="w"><span class="p sm">Code of the party</span><br><span class="code">${esc(code)}</span></span><button class="link" type="button" data-copycode>Copy</button></div>
-        <a href="${APP_STORE}"><span class="w">Get the iPhone app<br><span class="p sm">For videos and a party of your own.</span></span>${icon("next")}</a></div>
+        <a href="${APP_STORE}"><span class="w">Get the iPhone app<br><span class="p sm">For a party of your own.</span></span>${icon("next")}</a></div>
         <div class="foot">${legal}</div></section>`;
   }
 
@@ -1581,7 +1590,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       const sn = `shutter_${lookOf(G.film).s}`; // load the sound on first touch so the click is instant
       if (!sounds[sn]) { try { sounds[sn] = new Audio(`/assets/sounds/${sn}.wav`); sounds[sn].preload = "auto"; sounds[sn].load(); } catch (_) {} }
       clearTimeout(holdTimer);
-      holdTimer = setTimeout(() => { held = true; haptic("soft"); hint("Videos need the Filmsera app"); }, 350);
+      holdTimer = setTimeout(() => { held = true; haptic("soft"); hint("Tap for a photo"); }, 350);
     };
     const up = () => { clearTimeout(holdTimer); btn.classList.remove("down"); };
     btn.addEventListener("pointerdown", down);
@@ -1652,8 +1661,8 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
   async function queueShot({ image, thumb }) {
     const item = { id: uuid(), skey: SKEY, image: await image.arrayBuffer(), thumb: await thumb.arrayBuffer(), capturedAt: Date.now() };
     await store.put(item);
+    G.pending++; // at once: an upload that ends now counts what is stored
     await rememberTiny(thumb);
-    G.pending++;
     unsaved = (await store.list()).filter(it => it.persisted === false).length;
     paintLast(true); paintCounter(); paintQueue(queueState);
     pump();
@@ -1915,6 +1924,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     catch (e) {
       if (e && e.ended) return;
       say(e && e.message && "retry" in e ? e.message : "No connection. Trying again…");
+      if (e && e.retry === false && !albumItems.length) { const m = document.getElementById("albmeta"); if (m) m.textContent = ""; }
       if (more) { more.hidden = false; more.textContent = albumItems.length ? "Load more" : "Try again"; }
       // Retried with pauses (2, 4, 8 s); the button stays for later.
       if ((!e || e.retry !== false) && albumTries < 3) albumRetry = setTimeout(() => { albumTries++; loadAlbum(); }, 2000 * 2 ** albumTries);
