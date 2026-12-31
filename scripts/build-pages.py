@@ -136,7 +136,7 @@ def nav(active=""):
       {a("/faq/", "FAQ")}
       {a("/vs/", "Compare")}
       {a("/blog/", "Journal")}
-      <a class="nav-badge" href="{C.APP_STORE}" target="_blank" rel="noopener" data-cta="app_store" aria-label="Download Filmsera on the App Store">
+      <a class="nav-badge" href="{C.APP_STORE}" data-cta="app_store" aria-label="Download Filmsera on the App Store">
         <img src="/shots/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
       </a>
     </div>
@@ -146,7 +146,7 @@ def nav(active=""):
 
 
 def badge(url=None):
-    return (f'<a class="as-badge" href="{url or C.APP_STORE}" target="_blank" rel="noopener" data-cta="app_store">'
+    return (f'<a class="as-badge" href="{url or C.APP_STORE}" data-cta="app_store">'
             '<img src="/shots/app-store-badge.svg" alt="Download on the App Store" width="148" height="44" /></a>')
 
 
@@ -251,7 +251,7 @@ def build_open(screen, info):
   <h1>This link opens {info['label']} in Filmsera</h1>
   <p>{info['line']}</p>
   <p>On an iPhone with Filmsera installed, this link opens the app directly. If you're seeing this page, the app isn't installed yet, or you opened the link on another device.</p>
-  <div class="hero-cta">{badge()}<a class="btn" href="{C.APP_STORE}" target="_blank" rel="noopener" data-cta="app_store">Open in the App Store</a></div>
+  <div class="hero-cta">{badge()}<a class="btn" href="{C.APP_STORE}" data-cta="app_store">Open in the App Store</a></div>
   <p class="fine" style="margin-top:22px">Filmsera is an iPhone app (iOS 17 or later). Already installed? Open Filmsera, then tap this link again. <a class="inl" href="/how-it-works/" style="color:var(--brass)">How Filmsera works</a></p>
 </main>
 '''

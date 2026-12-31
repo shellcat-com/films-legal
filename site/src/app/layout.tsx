@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { APP_ID, SITE_URL } from "../lib/site";
 import { FAQ_ITEMS } from "../lib/faq";
 import "./globals.css";
 
 const TITLE = "Disposable Camera App for Weddings & Parties | Filmsera";
 const DESCRIPTION =
-  "A shared disposable camera for your wedding or party. Guests join by QR code, shoot on their iPhones, and every photo stays hidden until the reveal.";
+  "A shared disposable camera for your wedding or party. Guests join by QR code, shoot on any phone, and every photo stays hidden until you open them together.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     "apple-itunes-app": `app-id=${APP_ID}, app-argument=${SITE_URL}/open/create`,
   },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#36090f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Entity graph for the whole site. Other pages reference these @ids.
@@ -92,20 +94,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
-          rel="stylesheet"
+        <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")',
+          }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="relative min-h-screen">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,331 +1,172 @@
-import Link from "next/link";
-import { BrandMark } from "../components/BrandMark";
-import { AppStoreBadge, DesktopQr, SiteNav } from "../components/Nav";
-import { FaqAccordion, Reveal } from "../components/ParablePieces";
-import {
-  CameraCatalogPreview,
-  CameraStage,
-  FeatureBento,
-  FilmStrip,
-  HowItWorks,
-  LookShelf,
-  RecapShowcase,
-} from "../components/VisualPieces";
-import { LOOKS } from "../lib/site";
+/* eslint-disable @next/next/no-img-element */
+import { AppStoreBadge } from "../components/AppStore";
+import { FAQ_ITEMS } from "../lib/faq";
+import { APP_ID, APP_STORE_URL } from "../lib/site";
+
+const STEPS = [
+  { img: "name", alt: "Five cameras in five colors, each with the name of a party on it", h: "Give your party a camera", p: "Name it, pick the day and the time the photos open." },
+  { img: "guest", alt: "A guest's phone taking a photo of a laughing bride", h: "Guests scan and shoot", p: "On any phone, in the browser. No app and no account." },
+  { img: "lens", alt: "A closed camera lens with a glimpse of the couple inside", h: "Nobody peeks", p: "The photos stay hidden until the time you picked." },
+  { img: "album", alt: "The album of a party with photos from every guest", h: "You all look together", p: "One album, with the name of who took each photo." },
+];
+
+const PHOTOS = [
+  ["wedding-dance", "A bride dancing while her guests clap"],
+  ["birthday-girl", "A woman blowing out candles with friends around her"],
+  ["crowd-lights", "A couple running through sparklers"],
+  ["friends-hug", "Two friends laughing on the dance floor"],
+  ["champagne", "A long dinner table outside under string lights"],
+  ["confetti", "Guests dancing in a barn"],
+  ["wedding-steps", "A laughing bride with a glass in her hand"],
+  ["friends-toast", "Friends raising their glasses at the table"],
+];
+
+const PASSES = [
+  ["Party", "Up to 30 guests", "$4.99"],
+  ["Celebration", "Up to 100 guests, with video", "$24.99"],
+  ["Wedding", "Up to 250 guests, with video", "$49.99"],
+];
+
+const PAGES = [
+  ["Weddings", "/weddings/"],
+  ["Parties and birthdays", "/parties/"],
+  ["Holiday parties", "/holiday-parties/"],
+  ["Vintage film camera", "/vintage-film-camera/"],
+  ["How it works, step by step", "/how-it-works/"],
+  ["Compare with other apps", "/vs/"],
+];
+
+const FOOT = [
+  ["All 25 looks", "/looks/"],
+  ["Journal", "/blog/"],
+  ["FAQ", "/faq/"],
+  ["Support", "/support.html"],
+  ["Privacy", "/privacy.html"],
+  ["Terms", "/terms.html"],
+];
+
+/* Copy button of the help box. Plain script: it works before React wakes up. */
+const COPY = `document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;var u=b.getAttribute("data-copy"),s=document.getElementById("copied");function ok(){s.textContent="Copied. Paste it in Safari."}function old(){var t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var y=false;try{y=document.execCommand("copy")}catch(x){}t.remove();y?ok():s.textContent=u}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(ok,old):old()});`;
+
+/* The bar at the bottom shows only while no other App Store button is on the screen. */
+const DOCK = `if("IntersectionObserver"in window){var seen=new Set(),dock=document.getElementById("dock"),io=new IntersectionObserver(function(l){l.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle("on",!seen.size)});document.querySelectorAll(".store .badge,.last .badge,.foot").forEach(function(b){io.observe(b)})}`;
 
 export default function HomePage() {
   return (
     <>
-      <SiteNav />
-      <main className="relative z-[2]">
-        {/* Hero — TIDAL/Mobbin: phone + lifestyle photography */}
-        <header className="mx-auto grid max-w-[1120px] items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
-          <div>
-            <span className="inline-flex rounded-full border border-[rgba(230,180,80,0.25)] bg-[rgba(230,180,80,0.14)] px-3.5 py-1.5 font-mono text-[11.5px] font-bold uppercase tracking-[0.2em] text-brass">
-              The shared disposable camera app for weddings, parties and trips
-            </span>
-            <h1 className="font-display mt-4 text-[clamp(32px,7vw,78px)] leading-[1.04] text-cream">
-              Your day,
-              <br />
-              <span className="text-brass">everyone&apos;s camera.</span>
-            </h1>
-            <p className="mt-5 max-w-[520px] text-[19px] text-muted">
-              Filmsera is a shared disposable camera. Create a film on your iPhone, share one QR
-              code, and guests join from any phone — in the app with 25 live film looks, or right in
-              their browser with no app or account. Then{" "}
-              <em className="font-display not-italic text-cream">nobody sees a single photo</em>{" "}
-              until the reveal.
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <AppStoreBadge />
-              <DesktopQr />
+      <header className="hero">
+        <div className="bar">
+          <a className="brand" href="/">
+            <img src="/assets/home/icon.webp" alt="" width={40} height={40} />
+            Filmsera
+          </a>
+          <a className="pill" href="#how">How it works</a>
+        </div>
+        <img className="art" src="/assets/home/header.webp" alt="A red film camera with the names Maya and Jonas on it, in front of a strip of party photos" width={1920} height={823} fetchPriority="high" />
+        <div className="get">
+          <h1>One camera for the whole party</h1>
+          <p className="lead">Every guest shoots on their own phone. You get all the photos.</p>
+          <div className="store">
+            <AppStoreBadge />
+            <div className="qr">
+              <img src="/shots/appstore-qr.png" alt="Code that opens Filmsera in the App Store" width={88} height={88} />
+              <span>Or scan it with your iPhone</span>
             </div>
           </div>
-          <CameraStage />
-        </header>
-
-        {/* Trust */}
-        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-center gap-x-8 gap-y-2 border-y border-hair px-5 py-4 text-[13px] font-semibold text-muted">
-          <span>
-            <b className="text-cream">25</b> Looks
-          </span>
-          <span>
-            Guests join from <b className="text-cream">any phone</b>
-          </span>
-          <span>
-            <b className="text-cream">Private</b> by design
-          </span>
-          <span>
-            Timed <b className="text-cream">Reveal</b>
-          </span>
-          <span>
-            Shareable <b className="text-cream">Recap</b>
-          </span>
+          <a className="second for-ios" href="/join.html">Got an invitation? Type your code</a>
+          <p className="fine for-ios">Free to download. Guests never pay.</p>
+          <p className="fine for-android">Filmsera is an iPhone app. With an invitation you can join on Android too, right in this browser.</p>
+          <details className="help">
+            <summary>App Store not opening?</summary>
+            <div>
+              <p>Some apps block the way to the App Store. Open their menu (the three dots) and choose “Open in browser”, or copy the link and paste it in Safari.</p>
+              <p className="two">
+                <a href={`itms-apps://apps.apple.com/app/id${APP_ID}`}>Try again</a>
+                <button type="button" data-copy={APP_STORE_URL}>Copy the link</button>
+              </p>
+              <p id="copied" role="status" />
+            </div>
+          </details>
         </div>
+      </header>
 
-        {/* Film strip — real sample photos from the app bundle */}
-        <FilmStrip />
-
-        {/* Look Lab */}
-        <section id="looks" className="py-16">
-          <Reveal className="mx-auto max-w-[700px] px-5 text-center">
-            <span className="inline-flex rounded-full border border-[rgba(230,180,80,0.25)] bg-[rgba(230,180,80,0.14)] px-3.5 py-1.5 font-mono text-[11.5px] font-bold uppercase tracking-[0.2em] text-brass">
-              Look Lab · Equipment shelf
-            </span>
-            <h2 className="font-display mt-4 text-[clamp(30px,4.4vw,46px)] text-cream">
-              Twenty-five cameras. One pocket.
-            </h2>
-            <p className="mt-3 text-[17px] text-muted">
-              The same photo pool your Look Lab grades in-app — swipe the shelf, open a family.
-            </p>
-          </Reveal>
-          <div className="mt-8">
-            <LookShelf looks={LOOKS} />
-          </div>
-          <p className="mt-2 text-center font-mono text-xs tracking-[0.2em] text-muted">
-            ← SWIPE THE SHELF →
-          </p>
-          <Reveal className="mx-auto mt-14 max-w-[700px] px-5 text-center">
-            <h3 className="font-display text-[clamp(26px,3.6vw,36px)] text-cream">
-              Same strips as Cameras in the app.
-            </h3>
-            <p className="mt-2 text-[15px] text-muted">
-              Icons, stock codes, and graded sample photos — exported from Filmsera&apos;s Look
-              Lab pipeline.
-            </p>
-          </Reveal>
-          <CameraCatalogPreview />
-          <div className="mt-8 text-center">
-            <Link href="/looks/" className="font-semibold text-brass hover:underline">
-              Browse all 25 cameras →
-            </Link>
-          </div>
+      <main>
+        <section id="how" className="wrap">
+          <h2>How it works</h2>
+          <ol className="steps">
+            {STEPS.map((s) => (
+              <li key={s.img}>
+                <img src={`/assets/home/${s.img}.webp`} alt={s.alt} width={720} height={900} loading="lazy" />
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* How it works — real App Store screens */}
-        <section className="bg-[linear-gradient(180deg,transparent,rgba(230,180,80,0.05),transparent)] py-16">
-          <Reveal className="mx-auto max-w-[700px] px-5 text-center">
-            <span className="inline-flex rounded-full border border-[rgba(230,180,80,0.25)] bg-[rgba(230,180,80,0.14)] px-3.5 py-1.5 font-mono text-[11.5px] font-bold uppercase tracking-[0.2em] text-brass">
-              How it works
-            </span>
-            <h2 className="font-display mt-4 text-[clamp(30px,4.4vw,46px)]">
-              How a night becomes a Film.
-            </h2>
-          </Reveal>
-          <HowItWorks />
-        </section>
-
-        {/* Recap */}
-        <RecapShowcase />
-
-        {/* Feature bento */}
-        <section id="reveal" className="mx-auto max-w-[1120px] px-5 py-16">
-          <Reveal className="mb-8 text-center">
-            <h2 className="font-display text-[clamp(30px,4.4vw,46px)]">One app. Every angle.</h2>
-          </Reveal>
-          <FeatureBento />
-        </section>
-
-        {/* Use cases — each card links to its landing page */}
-        <section className="mx-auto max-w-[1120px] px-5 py-10">
-          <Reveal className="text-center">
-            <h2 className="font-display text-3xl">Made for the nights that matter.</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                label: "Weddings",
-                sub: "A disposable camera for every guest",
-                href: "/weddings/",
-                img: "/shots/originals/01-wedding-dancefloor.jpg",
-              },
-              {
-                label: "Parties & birthdays",
-                sub: "One camera for the whole party",
-                href: "/parties/",
-                img: "/shots/originals/06-house-party-couch.jpg",
-              },
-              {
-                label: "Holiday parties",
-                sub: "Reveal it at midnight",
-                href: "/holiday-parties/",
-                img: "/shots/originals/10-holiday-party.jpg",
-              },
-              {
-                label: "Vintage film camera",
-                sub: "25 looks, live in the viewfinder",
-                href: "/vintage-film-camera/",
-                img: "/shots/originals/14-city-night.jpg",
-              },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="group relative overflow-hidden rounded-[22px] border border-hair"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.img}
-                  alt=""
-                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <div className="absolute bottom-0 p-5">
-                  <div className="font-display text-2xl text-cream">{item.label}</div>
-                  <div className="mt-1 text-[13px] text-muted">{item.sub}</div>
-                </div>
-              </a>
+        <section aria-label="Photos from a party">
+          <div className="roll" tabIndex={0} role="group" aria-label="Party photos, scroll sideways">
+            {PHOTOS.map(([f, alt]) => (
+              <div key={f}><img src={`/assets/home/photo-${f}.webp`} alt={alt} width={480} height={600} loading="lazy" /></div>
             ))}
           </div>
-          <p className="mt-6 text-center text-[15px] text-muted">
-            New here?{" "}
-            <a href="/how-it-works/" className="font-semibold text-brass hover:underline">
-              See how Filmsera works →
-            </a>
-          </p>
         </section>
 
-        {/* Pricing */}
-        <section id="pricing" className="mx-auto max-w-[1120px] px-5 py-16">
-          <Reveal className="mx-auto mb-10 max-w-[700px] text-center">
-            <span className="inline-flex rounded-full border border-[rgba(230,180,80,0.25)] bg-[rgba(230,180,80,0.14)] px-3.5 py-1.5 font-mono text-[11.5px] font-bold uppercase tracking-[0.2em] text-brass">
-              Pricing
-            </span>
-            <h2 className="font-display mt-4 text-[clamp(30px,4.4vw,46px)] text-cream">
-              Free to shoot. Pro when you want more.
-            </h2>
-            <p className="mt-3 text-[17px] text-muted">
-              Download, host a Film, and invite up to 10 people for free. Guests never pay.
-            </p>
-          </Reveal>
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="flex flex-col rounded-[22px] border border-hair bg-surface p-6">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-brass">
-                Free
-              </div>
-              <div className="font-display mt-2 text-[40px] leading-none text-cream">$0</div>
-              <p className="mt-3 text-[15px] text-muted">For everyone, forever.</p>
-              <ul className="mt-5 space-y-2 text-[15px] text-muted">
-                <li>5 free cameras, including Disposable and VHS</li>
-                <li>Host and join shared Films</li>
-                <li>Up to 10 guests per Film</li>
-                <li>Timed Reveal and Recap reels</li>
-              </ul>
-            </div>
-            <div className="relative flex flex-col rounded-[22px] border border-[rgba(230,180,80,0.5)] bg-surface p-6 shadow-[0_24px_60px_-30px_rgba(230,180,80,0.5)]">
-              <div className="absolute -top-3 left-6 rounded-full bg-brass px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-brass-deep">
-                Best value
-              </div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-brass">
-                Film Pro
-              </div>
-              <div className="font-display mt-2 text-[40px] leading-none text-cream">
-                $34.99<span className="text-[16px] text-muted"> / year</span>
-              </div>
-              <p className="mt-3 text-[15px] text-muted">
-                Or $5.99 / month, or $1.99 / week with a 3-day free trial.
-              </p>
-              <ul className="mt-5 space-y-2 text-[15px] text-muted">
-                <li>All 25 cameras and premium Look packs</li>
-                <li>HD Recaps with every style and song</li>
-                <li>No watermark, unlimited photo imports</li>
-                <li>Your free Films hold 20 guests</li>
-                <li>Cancel anytime in your Apple Account</li>
-              </ul>
-            </div>
-            <div className="flex flex-col rounded-[22px] border border-hair bg-surface p-6">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-brass">
-                Film passes
-              </div>
-              <div className="font-display mt-2 text-[40px] leading-none text-cream">
-                $4.99<span className="text-[16px] text-muted"> and up, once</span>
-              </div>
-              <p className="mt-3 text-[15px] text-muted">One-time, for a single Film. No subscription.</p>
-              <ul className="mt-5 space-y-2 text-[15px] text-muted">
-                <li>Party $4.99: up to 30 guests</li>
-                <li>Celebration $24.99: up to 100 guests, video clips</li>
-                <li>Wedding $49.99: up to 250 guests, video clips</li>
-                <li>HD Recap, no watermark, photos kept 1 year</li>
-              </ul>
-            </div>
-          </div>
-          <p className="mt-6 text-center text-[13px] text-muted">
-            Prices shown in USD and may vary by region. You confirm the exact price in the App
-            Store before anything is charged.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <AppStoreBadge />
+        <section className="wrap split">
+          <img src="/assets/home/looks.webp" alt="The same wedding photo in nine film looks, from Instant to Midnight" width={720} height={900} loading="lazy" />
+          <div>
+            <h2>25 film looks</h2>
+            <p className="lead">Instant, disposable, black and white, video and more. Change the look of your own photos later, the original stays.</p>
+            <p><a className="more" href="/looks/">See all looks</a></p>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="px-5 py-16">
-          <Reveal className="mb-6 text-center">
-            <h2 className="font-display text-[clamp(30px,4.4vw,46px)]">Good to know.</h2>
-          </Reveal>
-          <FaqAccordion />
-          <p className="mt-8 text-center text-[15px] text-muted">
-            More answers in the{" "}
-            <a href="/faq/" className="font-semibold text-brass hover:underline">
-              full FAQ
-            </a>
-            , or compare{" "}
-            <a href="/vs/" className="font-semibold text-brass hover:underline">
-              Filmsera with POV, Lense and Once
-            </a>
-            .
-          </p>
+        <section id="pricing" className="wrap narrow">
+          <h2>Guests never pay</h2>
+          <p className="lead">The app is free to download. A pass is for one party, and you pay it once.</p>
+          <div className="paper">
+            <ul className="prices">
+              {PASSES.map(([n, d, c]) => (
+                <li key={n}><span><b>{n}</b>{d}</span><strong>{c}</strong></li>
+              ))}
+            </ul>
+            <p className="fine left">Film Pro is a separate subscription for your own camera, with all 25 looks and no watermark: $1.99 a week, $5.99 a month or $34.99 a year. It renews until you cancel. Prices in US dollars, the App Store shows yours before you pay.</p>
+          </div>
         </section>
 
-        {/* Footer CTA */}
-        <section className="mx-auto max-w-[1120px] px-5 pb-16">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[30px] border border-hair">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/shots/originals/12-beach-trip.jpg"
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover opacity-30"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(10,8,7,0.92),rgba(26,18,6,0.85))]" />
-              <div className="relative px-7 py-12 text-center">
-                <h2 className="font-display text-[clamp(28px,4.4vw,44px)]">Download Filmsera</h2>
-                <p className="mt-3 text-muted">
-                  25 Looks. Shared Films. Timed Reveal. Host the night — then open every Frame
-                  together.
-                </p>
-                <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                  <AppStoreBadge />
-                  <DesktopQr />
-                </div>
-              </div>
-            </div>
-          </Reveal>
+        <section id="faq" className="wrap narrow">
+          <h2>Good to know</h2>
+          {FAQ_ITEMS.map((f) => (
+            <details className="q" key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </section>
+
+        <section className="wrap narrow last">
+          <h2>Your party is next</h2>
+          <AppStoreBadge />
+          <p className="fine">For iPhone, iOS 17 or later.</p>
+        </section>
+
+        <nav className="wrap pages" aria-label="More about Filmsera">
+          {PAGES.map(([n, h]) => <a key={h} href={h}>{n}</a>)}
+        </nav>
       </main>
 
-      <footer className="relative z-[2] border-t border-hair py-10 text-sm text-muted">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-5">
-          <div className="font-display text-2xl text-cream"><BrandMark />Filmsera</div>
-          <div className="flex flex-wrap gap-5">
-            <a href="/weddings/">Weddings</a>
-            <a href="/parties/">Parties</a>
-            <a href="/holiday-parties/">Holiday parties</a>
-            <a href="/vintage-film-camera/">Vintage camera</a>
-            <a href="/how-it-works/">How it works</a>
-            <a href="/faq/">FAQ</a>
-            <Link href="/looks/">Look Lab</Link>
-            <Link href="/vs/">Compare</Link>
-            <Link href="/blog/">Journal</Link>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="/support.html">Support</a>
-            <a href="/llms.txt">llms.txt</a>
-          </div>
-          <div>© 2026 Filmsera</div>
-        </div>
+      <footer className="wrap foot">
+        {FOOT.map(([n, h]) => <a key={h} href={h}>{n}</a>)}
+        <span>© 2026 Filmsera</span>
       </footer>
+      <div className="dock" id="dock">
+        <span className="brand">
+          <img src="/assets/home/icon.webp" alt="" width={40} height={40} />
+          Filmsera
+        </span>
+        <AppStoreBadge />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: COPY + DOCK }} />
     </>
   );
 }

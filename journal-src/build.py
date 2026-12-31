@@ -206,7 +206,7 @@ def dims_attr(rel):
 
 MARK = covers.MARK.replace('width="100" height="100"', 'class="daybreak" aria-hidden="true"')
 
-APP_STORE = "https://apps.apple.com/us/app/filmsera-group-film-camera/id6781880091"
+APP_STORE = "https://apps.apple.com/app/id6781880091"
 SMART_BANNER = '<meta name="apple-itunes-app" content="app-id=6781880091"/>'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"/>'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
@@ -239,7 +239,7 @@ def nav(prefix=""):
       <a href="/how-it-works/">How it works</a>
       <a href="/faq/">FAQ</a>
       <a href="{prefix}index.html" class="active">Journal</a>
-      <a class="btn" href="{APP_STORE}" target="_blank" rel="noopener" data-cta="app_store">Download</a>
+      <a class="btn" href="{APP_STORE}" data-cta="app_store">Download</a>
     </div></div></nav>'''
 
 
@@ -270,7 +270,7 @@ def cta_band():
       <span class="pill">On the App Store</span>
       <h2>Download Filmsera</h2>
       <p>One shared camera for the whole party. Guests join by QR code, every photo stays hidden until the reveal, then the roll opens for everyone at once.</p>
-      <a class="btn" href="{APP_STORE}" target="_blank" rel="noopener" data-cta="app_store">Download on the App Store</a>
+      <a class="btn" href="{APP_STORE}" data-cta="app_store">Download on the App Store</a>
     </div></div></section>'''
 
 
@@ -530,7 +530,7 @@ def build_article(p):
 
     html = head(p, article_ld(p))
     html += nav()
-    html += f'''<div class="wrap" style="padding-top:18px"><a class="btn" href="{APP_STORE}" target="_blank" rel="noopener" data-cta="app_store" style="display:inline-flex">Download Filmsera</a></div>
+    html += f'''<div class="wrap" style="padding-top:18px"><a class="btn" href="{APP_STORE}" data-cta="app_store" style="display:inline-flex">Download Filmsera</a></div>
 <article>
   <div class="wrap"><header class="article-hero">
     <div class="crumbs"><a href="/">Home</a> › <a href="index.html">Journal</a> › <span>{p['cat']}</span></div>
@@ -548,7 +548,7 @@ def build_article(p):
   <div class="wrap"><div class="end-note">
     <div class="mark">{MARK}</div>
     <div><h4>Written by the Filmsera team</h4>
-    <p>Filmsera is a shared disposable camera app for iPhone: create a film for your event, let guests join by QR code from the app or their phone's browser, and open the whole roll together at the reveal. <a href="{APP_STORE}" target="_blank" rel="noopener" data-cta="app_store" style="color:var(--brass)">Download on the App Store →</a></p>{credit}</div>
+    <p>Filmsera is a shared disposable camera app for iPhone: create a film for your event, let guests join by QR code from the app or their phone's browser, and open the whole roll together at the reveal. <a href="{APP_STORE}" data-cta="app_store" style="color:var(--brass)">Download on the App Store →</a></p>{credit}</div>
   </div></div>
 </article>'''
     html += related_for(p)
@@ -616,7 +616,7 @@ def build_index():
       <img src="../shots/originals/01-wedding-dancefloor.jpg" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px" loading="lazy"/>
       <img src="../shots/originals/14-city-night.jpg" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px" loading="lazy"/>
     </div>
-    <p style="margin-top:20px"><a class="btn" href="''' + APP_STORE + '''" target="_blank" rel="noopener" data-cta="app_store">Download Filmsera</a></p>
+    <p style="margin-top:20px"><a class="btn" href="''' + APP_STORE + '''" data-cta="app_store">Download Filmsera</a></p>
   </div></header>'''
     html += f'''<div class="wrap"><article class="featured reveal">
     <div class="art"><a href="{feat['slug']}.html"><img loading="lazy" src="{cover_src(feat)}" alt="{esc(feat['title'])}"{dims_attr(cover_src(feat))}/></a></div>
