@@ -1,12 +1,13 @@
 // Every step on every kind of screen, with made-up server answers (nothing is sent anywhere).
 //   ONLY=se1,large   just these screens      SHOTS=1   also save pictures (sizes-<screen>-<step>.png)
 import * as L from "./lib.mjs";
+// The opening is tomorrow evening: the longest wording, whatever the time of day the test runs.
 const ok = L.checks("sizes"), s = await L.serve(), H = 3600e3, wk = L.ENGINE === "webkit";
 const SCREENS = {
   se1: { viewport: { width: 320, height: 568 } }, short: { viewport: { width: 320, height: 480 } }, se2: { viewport: { width: 375, height: 667 } }, phone: { viewport: { width: 390, height: 844 } },
   android: { viewport: { width: 360, height: 640 }, userAgent: L.PIXEL }, max: { viewport: { width: 440, height: 956 } }, landscape: { viewport: { width: 844, height: 390 } }, landsmall: { viewport: { width: 568, height: 320 } },
   large: { viewport: { width: 375, height: 667 }, big: 2 }, large320: { viewport: { width: 320, height: 568 }, big: 1.5 }, calm: { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }, desktop: { viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/141 Safari/537.36" } };
-const film = o => ({ title: "Maya & Jonas", hostName: "Maya Fernandes", kind: "wedding", status: "live", inviteCode: "SIZES", presetID: "original", revealAt: Date.now() + 9 * H, eventDate: null, schedule: null, coverUrl: null, guestCap: 50, memberCount: 23, shotCount: 141, shotsPerPerson: 24, hostOnly: false, ended: false, full: false, ...o });
+const film = o => ({ title: "Maya & Jonas", hostName: "Maya Fernandes", kind: "wedding", status: "live", inviteCode: "SIZES", presetID: "original", revealAt: new Date(new Date().setHours(24 + 21, 55, 0, 0)).getTime(), eventDate: null, schedule: null, coverUrl: null, guestCap: 50, memberCount: 23, shotCount: 141, shotsPerPerson: 24, hostOnly: false, ended: false, full: false, ...o });
 const st = (o = {}, f = {}) => ({ ok: true, name: "Noor", shotsUsed: 3, shotsLeft: 21, canShoot: true, film: film(f), ...o });
 const long = "Alexandra-Konstantina and Maximilian's Wedding by the Lake";
 const pics = ["wedding", "dinner", "birthday", "trip"].map(k => `${s.base}/assets/join/party-${k}.webp`);
