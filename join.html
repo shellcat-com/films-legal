@@ -33,7 +33,7 @@
 <!-- CSP (security L7). script-src allows only same-origin files and the one inline
      script below by hash: after editing that script, run `node scripts/csp-hash.mjs`.
      The invite Worker passes data in a non-executable application/json block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IvEqs+R2v4K1cyC2faWqk16Z/ukcN28YtZCHT7z4M3M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NLw/FHRGTfu+ucs3upUfF0N5u/OWewGAknPRyoDYPgs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   @font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;}
@@ -382,7 +382,7 @@
     prod: { cloud: "https://elated-gopher-868.convex.cloud", site: "https://elated-gopher-868.convex.site" },
     dev: { cloud: "https://resilient-goat-339.convex.cloud", site: "https://resilient-goat-339.convex.site" },
   };
-  const APP_STORE = "https://apps.apple.com/us/app/filmsera-group-film-camera/id6781880091";
+  const APP_STORE = "https://apps.apple.com/app/id6781880091";
   const SITE = "https://getfilmsera.cam";
 
   const params = new URLSearchParams(location.search);

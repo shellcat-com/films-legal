@@ -4,7 +4,7 @@ import { FAQ_ITEMS } from "../lib/faq";
 import { APP_ID, APP_STORE_URL } from "../lib/site";
 
 const STEPS = [
-  { img: "name", alt: "Five cameras in five colors, each with the name of a party on it", h: "Give your party a camera", p: "Name it, pick the day and the time the photos open." },
+  { img: "name", alt: "Four cameras in four colors, each with the name of a party on it", h: "Give your party a camera", p: "Name it, pick the day and the time the photos open." },
   { img: "guest", alt: "A guest's phone taking a photo of a laughing bride", h: "Guests scan and shoot", p: "On any phone, in the browser. No app and no account." },
   { img: "lens", alt: "A closed camera lens with a glimpse of the couple inside", h: "Nobody peeks", p: "The photos stay hidden until the time you picked." },
   { img: "album", alt: "The album of a party with photos from every guest", h: "You all look together", p: "One album, with the name of who took each photo." },
@@ -23,8 +23,8 @@ const PHOTOS = [
 
 const PASSES = [
   ["Party", "Up to 30 guests", "$4.99"],
-  ["Celebration", "Up to 100 guests, with video", "$24.99"],
-  ["Wedding", "Up to 250 guests, with video", "$49.99"],
+  ["Celebration", "Up to 100 guests, video in the app", "$24.99"],
+  ["Wedding", "Up to 250 guests, video in the app", "$49.99"],
 ];
 
 const PAGES = [
@@ -49,7 +49,7 @@ const FOOT = [
 const COPY = `document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;var u=b.getAttribute("data-copy"),s=document.getElementById("copied");function ok(){s.textContent="Copied. Paste it in Safari."}function old(){var t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var y=false;try{y=document.execCommand("copy")}catch(x){}t.remove();y?ok():s.textContent=u}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(ok,old):old()});`;
 
 /* The bar at the bottom shows only while no other App Store button is on the screen. */
-const DOCK = `if("IntersectionObserver"in window){var seen=new Set(),dock=document.getElementById("dock"),io=new IntersectionObserver(function(l){l.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle("on",!seen.size)});document.querySelectorAll(".store .badge,.last .badge,.foot").forEach(function(b){io.observe(b)})}`;
+const DOCK = `if("IntersectionObserver"in window){var seen=new Set(),dock=document.getElementById("dock"),io=new IntersectionObserver(function(l){l.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle("on",!seen.size)});document.querySelectorAll(".store .badge,.last .badge,.foot").forEach(function(b){io.observe(b)})}document.querySelector(".help").addEventListener("toggle",function(){this.open&&this.scrollIntoView({block:"nearest"})});`;
 
 export default function HomePage() {
   return (
@@ -116,20 +116,21 @@ export default function HomePage() {
           <img src="/assets/home/looks.webp" alt="The same wedding photo in nine film looks, from Instant to Midnight" width={720} height={900} loading="lazy" />
           <div>
             <h2>25 film looks</h2>
-            <p className="lead">Instant, disposable, black and white, video and more. Change the look of your own photos later, the original stays.</p>
+            <p className="lead">Instant, disposable, black and white, video and more. Some are free, all 25 come with Film Pro. Change the look later, the original stays.</p>
             <p><a className="more" href="/looks/">See all looks</a></p>
           </div>
         </section>
 
         <section id="pricing" className="wrap narrow">
           <h2>Guests never pay</h2>
-          <p className="lead">The app is free to download. A pass is for one party, and you pay it once.</p>
+          <p className="lead">The app is free to download. The host pays once for each party.</p>
           <div className="paper">
             <ul className="prices">
               {PASSES.map(([n, d, c]) => (
                 <li key={n}><span><b>{n}</b>{d}</span><strong>{c}</strong></li>
               ))}
             </ul>
+            <p className="fine left">If you used Filmsera before version 5.0, parties with up to 10 guests are free for you.</p>
             <p className="fine left">Film Pro is a separate subscription for your own camera, with all 25 looks and no watermark: $1.99 a week, $5.99 a month or $34.99 a year. It renews until you cancel. Prices in US dollars, the App Store shows yours before you pay.</p>
           </div>
         </section>

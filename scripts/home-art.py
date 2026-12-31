@@ -21,7 +21,9 @@ final = src / "final"
 # Below the headline and its line, always the same window.
 for name, file, top in (("name", "09", 640), ("guest", "02", 640), ("lens", "03", 640), ("album", "04", 640), ("looks", "08", 720)):
     im = Image.open(final / f"{file}.png")
-    save(im.crop((60, top, 1260, top + 1500)), name, 720)
+    # The looks need the full width, or the last name loses a letter.
+    box = (0, top, 1320, top + 1650) if name == "looks" else (60, top, 1260, top + 1500)
+    save(im.crop(box), name, 720)
 for name in ("wedding-dance", "crowd-lights", "birthday-girl", "friends-hug", "champagne", "confetti", "wedding-steps", "friends-toast"):
     im = Image.open(src / "photos" / f"{name}.png").convert("RGB")
     w, h = im.size

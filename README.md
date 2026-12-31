@@ -41,11 +41,14 @@ python3 scripts/build-sitemap.py   # run last: lastmod comes from git / working 
 ```
 
 Copy lives in `scripts/pages_content.py`. **Pricing:** every price on the
-generated pages comes from the `PRICING` block there, and the homepage FAQ
-from `site/src/lib/faq.ts`. Both state the live 4.1 App Store model; switch
-them (plus the homepage pricing cards in `site/src/app/page.tsx`, `llms.txt`
-and the price table in `journal-src/content/best-disposable-camera-apps-for-weddings-2026.html`)
-the day 4.2 is live.
+generated pages comes from the `PRICING` block there and states the 4.2 model
+(hosting up to 10 guests is free). On the day app version 5.0 goes live, change
+those pages, `llms.txt` and the Journal's price table: new hosts pay for every party.
+The homepage (`site/src/lib/faq.ts`, `site/src/app/page.tsx`) is written for both versions.
+Its pictures come from `scripts/home-art.py`.
+
+App Store links stay in the same tab and carry no country: browsers inside
+Instagram and TikTok can ignore a link that wants a new tab.
 
 ## Product notes
 
