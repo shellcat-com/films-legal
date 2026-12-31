@@ -28,407 +28,347 @@
 <meta name="twitter:title" content="You're invited · Filmsera" />
 <meta name="twitter:description" content="Join the Film, shoot your shots, and see everyone's photos at the reveal." />
 <meta name="twitter:image" content="https://getfilmsera.cam/shots/filmsera-social.png" />
-<meta name="theme-color" content="#0A0807" />
+<meta name="theme-color" content="#11100e" />
 <meta name="robots" content="noindex" />
 <!-- CSP (security L7). script-src allows only same-origin files and the one inline
      script below by hash: after editing that script, run `node scripts/csp-hash.mjs`.
      The invite Worker passes data in a non-executable application/json block. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HsMN/+o3fMmspB1YfvcPYee+7n3/ZYbMvvz3W8i/G38='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IvEqs+R2v4K1cyC2faWqk16Z/ukcN28YtZCHT7z4M3M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://elated-gopher-868.convex.site https://elated-gopher-868.convex.cloud https://resilient-goat-339.convex.site https://resilient-goat-339.convex.cloud https://media.getfilmsera.cam; base-uri 'none'; form-action 'self'; object-src 'none'" />
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-  :root{
-    --bg:#0A0807; --surface:#16120E; --surface-2:#1E1913; --brass:#E6B450; --brass-hi:#F2CB74; --brass-deep:#1A1206;
-    --cream:#F4ECDD; --muted:#A89C88; --dim:#6F6556; --hair:rgba(245,232,210,.10); --hair-2:rgba(245,232,210,.16);
-    --display:"Instrument Serif",Georgia,serif;
-    --body:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --mono:"Space Mono",ui-monospace,Menlo,monospace;
-    --ease:cubic-bezier(.2,.7,.2,1);
-  }
+  @font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;}
+  @font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap;}
+  /* One ground, one left edge at 20, headlines 40 or 54, one cream button low on the page. Sizes are in rem, so a larger text setting works. */
+  :root{--bg:#11100e;--s1:#1b1917;--s2:#292622;--line:rgb(255 240 222/.11);--t:#f6f1e9;--soft:#b0a89d;--ink:#191613;--warn:#f4a48f;
+    --cream:linear-gradient(#fdf9f2,#eae1d3);--ease:cubic-bezier(.22,.8,.24,1);--serif:"Newsreader","New York",ui-serif,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Segoe UI",sans-serif;
+    --g:20px;--vh:100vh;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--tint:104 94 84;color-scheme:dark;}
+  @supports (height:100svh){:root{--vh:100svh;}}
+  [data-kind=wedding]{--tint:128 34 42}[data-kind=birthday]{--tint:172 112 22}[data-kind=dinner]{--tint:26 92 60}[data-kind=trip]{--tint:32 78 142}
   *{box-sizing:border-box;margin:0;padding:0;}
-  html{background:var(--bg);-webkit-text-size-adjust:100%;}
-  body{font-family:var(--body);color:var(--cream);min-height:100svh;background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{font:400 1.0625rem/1.4 var(--sans);letter-spacing:-.01em;color:var(--t);background:var(--bg);min-height:var(--vh);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+  body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(/assets/join/grain.png);opacity:.5;}
+  button,input{font:inherit;color:inherit;letter-spacing:inherit;}
+  button{background:none;border:0;cursor:pointer;}
   a{color:inherit;}
+  img{display:block;}
+  svg.i{width:1.25em;height:1.25em;fill:currentColor;flex:none;}
+  [hidden]{display:none!important;}
+  h1,h2,.sf{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;text-wrap:balance;font-variant-numeric:lining-nums proportional-nums;}
+  h1{font-size:min(2.5rem,15vw);line-height:1.02;overflow-wrap:break-word;outline:none;}
+  h1.d{font-size:min(3.375rem,17vw);line-height:.98;letter-spacing:-.03em;}
+  h1.long{font-size:min(1.625rem,11vw);line-height:1.1;}
+  h2{font-size:1.625rem;line-height:1.1;}
+  .it{font-style:italic;}
+  .p{color:var(--soft);text-wrap:pretty;overflow-wrap:break-word;}
+  h1 + .p{margin-top:12px;}
+  .sm{font-size:.9375rem;line-height:1.35;}
+  .fine{font-size:.8125rem;line-height:1.4;color:var(--soft);text-align:center;}
+  .err{color:var(--warn);font-size:.9375rem;line-height:1.35;}
+  .err:empty{display:none;}
+  .err:not(:empty){margin-top:10px;}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  :focus-visible{outline:2px solid var(--t);outline-offset:3px;}
+  h1:focus-visible{outline:none;}
 
-  /* Film grain over everything — the one texture the app uses too. */
-  .grain{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation:grain 1.2s steps(4) infinite;}
-  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+  /* A page: the step fills the screen, more may follow under it. */
+  .page{position:relative;width:100%;max-width:520px;margin:0 auto;}
+  .step{position:relative;isolation:isolate;overflow:hidden;overflow:clip;min-height:var(--vh);display:flex;flex-direction:column;padding-top:calc(8px + var(--sat));}
+  .top{position:relative;z-index:3;flex:none;display:grid;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);align-items:center;gap:8px;min-height:44px;padding:0 var(--g);}
+  .top>:last-child{justify-self:end;}
+  .top .mid{text-align:center;min-width:0;}
+  .top .mid h1,.top .mid b{display:block;font:400 min(1.3125rem,6.6vw)/1.15 var(--serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(15rem,calc(100vw - 136px));}
+  .top .mid p{font-size:min(.875rem,4.6vw);line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(15rem,calc(100vw - 136px));}
+  .home{display:inline-flex;align-items:center;min-height:44px;font:400 min(1.3125rem,7vw)/1 var(--serif);letter-spacing:-.02em;text-decoration:none;}
+  .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1rem;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:scale .2s;text-decoration:none;}
+  .ic svg.i{width:20px;height:20px;}
+  .ic[disabled]{opacity:.35;cursor:default;}
+  .ic.on{background:var(--cream);color:var(--ink);}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:22px;white-space:nowrap;font-weight:500;font-size:min(.9375rem,5.4vw);text-decoration:none;text-align:center;
+    background:rgb(20 18 16/.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 240 222/.13);}
+  .art{position:relative;flex:1 0 auto;min-height:170px;display:grid;place-items:end center;}
+  .end{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;padding:0 var(--g) calc(12px + var(--sab));}
+  .act{margin-top:24px;display:flex;gap:8px;}
+  /* A step longer than the screen (large text, tiny phone): the main button waits at the bottom edge. */
+  @media (orientation:portrait){.end .act{position:sticky;bottom:calc(10px + var(--sab));z-index:3;}
+    .end .act::before{content:"";position:absolute;z-index:-1;inset:-6px calc(var(--g)*-1) calc(-10px - var(--sab));background:linear-gradient(transparent,var(--bg) 12px);}
+    .panel .act::before,.lightbox .act::before{display:none;}}
+  [data-countdown]{white-space:nowrap;}
+  .act>*{flex:1;}
+  .act .ic{flex:none;width:56px;height:56px;}
+  .act .ic svg.i{width:22px;height:22px;}
+  .und{min-height:44px;margin-top:2px;display:flex;justify-content:center;align-items:center;gap:20px;color:var(--soft);font-size:1rem;font-weight:500;text-align:center;}
+  .und button,.und a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 4px;text-decoration:none;color:inherit;font-weight:500;}
+  .und .fine a{display:inline;padding:12px 0;font-weight:400;text-decoration:underline;text-underline-offset:2px;}
+  /* Two short things side by side stay on one line, also with large letters. */
+  .und.wide{justify-content:space-between;font-size:min(1rem,5vw);}
+  .go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:8px 20px;border-radius:28px;background:var(--cream);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -1.5px 1px rgb(120 95 66/.28),0 12px 28px rgb(0 0 0/.4);color:var(--ink);font-weight:600;line-height:1.2;letter-spacing:-.015em;text-align:center;text-decoration:none;transition:scale .2s;}
+  .go:active,.ic:active,.pill:active{scale:.975;}
+  .go[disabled]{opacity:.55;cursor:default;}
+  .field{display:block;width:100%;min-height:60px;border:0;outline:0;border-radius:20px;padding:0 18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);color:var(--t);font-size:1.0625rem;-webkit-appearance:none;appearance:none;}
+  .field:focus{box-shadow:inset 0 0 0 1.5px var(--t);}
+  .field::placeholder{color:var(--soft);opacity:1;}
+  .field[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--warn);}
+  .field.big{min-height:64px;font:400 1.75rem/1 var(--serif);letter-spacing:.02em;text-transform:uppercase;}
+  .field.big::placeholder{text-transform:none;letter-spacing:-.02em;}
+  .fade{position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(transparent,rgb(17 16 14/.5) 32%,rgb(17 16 14/.92) 62%,var(--bg) 84%);}
+  .halo{position:absolute;z-index:-1;left:50%;top:50%;width:min(130vw,560px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(50% 50%,rgb(var(--tint)/.5),rgb(var(--tint)/.16) 48%,transparent 72%);pointer-events:none;}
 
-  .mark{width:26px;height:19px;display:inline-block;flex:none;background:var(--brass);
-    -webkit-mask:url(/brand/filmsera-mark.svg) center/contain no-repeat;mask:url(/brand/filmsera-mark.svg) center/contain no-repeat;}
-  .wordmark{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:24px;letter-spacing:.2px;text-decoration:none;color:var(--cream);}
-  .eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);}
+  /* The party camera and its roll: our own renders, the name is on them. */
+  .cam{position:relative;width:min(300px,78vw,calc((var(--vh) - 360px)*1.35));min-width:190px;aspect-ratio:1/.62;container-type:inline-size;}
+  .cam::before{content:"";position:absolute;left:-12%;right:-12%;top:80%;height:34%;background:radial-gradient(50% 50% at 50% 34%,rgb(255 214 176/.13),transparent);}
+  .cam::after{content:"";position:absolute;z-index:-1;left:5%;right:5%;top:85%;height:8%;border-radius:50%;background:#000;filter:blur(7px);}
+  .cam img,.can img{position:absolute;inset:0;width:100%;height:100%;}
+  .refl{position:absolute;inset:78.4% 0 auto;height:100%;transform:scaleY(-1);opacity:.3;filter:blur(2px);-webkit-mask:linear-gradient(to top,#000 10%,transparent 44%);mask:linear-gradient(to top,#000 10%,transparent 44%);pointer-events:none;}
+  .nm{position:absolute;top:23.6%;left:30.5%;width:40%;translate:0 -50%;text-align:center;font:italic 500 5.7cqw/1.15 var(--serif);letter-spacing:-.02em;color:#26211c;text-shadow:0 .4px 0 rgb(255 255 255/.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .can{position:relative;flex:none;width:var(--w,min(214px,calc((var(--vh) - 330px)*.6)));min-width:120px;aspect-ratio:1/1.55;container-type:inline-size;filter:drop-shadow(0 24px 22px rgb(0 0 0/.6));}
+  .can b{position:absolute;left:11%;width:67%;text-align:center;font-family:var(--serif);white-space:nowrap;}
+  .can .no{top:28%;font-size:34cqw;line-height:1;color:#f1e6d3;font-weight:400;letter-spacing:-.04em;font-variant-numeric:lining-nums;text-shadow:0 1px 0 rgb(0 0 0/.35);}
+  .can .na{top:69.5%;font-size:10.4cqw;line-height:1.2;color:#2a221a;font-weight:500;font-style:italic;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;}
 
-  /* ---------- The invitation (the same card on phone and inside the desktop mock-up) ---------- */
-  .invite{position:relative;display:flex;flex-direction:column;min-height:100svh;background:var(--bg);overflow:hidden;isolation:isolate;}
-  .cover{position:absolute;inset:0 0 auto 0;height:64%;z-index:-1;overflow:hidden;background:#120E0A;}
-  .cover img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;opacity:0;
-    transition:opacity 1.1s var(--ease);animation:kenburns 22s ease-in-out infinite alternate;}
-  .cover img.loaded{opacity:1;}
-  @keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
-  .cover::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(10,8,7,.55) 0%,rgba(10,8,7,0) 22%,rgba(10,8,7,.08) 50%,rgba(10,8,7,.82) 82%,var(--bg) 100%);}
-  .cover.empty{background:radial-gradient(90% 70% at 70% 15%,rgba(230,180,80,.28),transparent 60%),radial-gradient(70% 60% at 10% 60%,rgba(190,90,50,.22),transparent 65%),#120E0A;}
-  /* Light leak, slow and faint. */
-  .leak{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.55;
-    background:radial-gradient(40% 30% at 100% 8%,rgba(255,140,60,.35),transparent 70%);animation:leak 9s ease-in-out infinite alternate;}
-  @keyframes leak{from{opacity:.25}to{opacity:.6}}
+  /* Invitation */
+  .cover{position:absolute;z-index:-1;inset:0 0 auto;height:min(430px,62%);overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,rgb(var(--tint)/.35),transparent 75%);}
+  .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+  .cover::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(rgb(17 16 14/.7),transparent);}
+  .cover .fade{height:76%;z-index:1;}
+  .invited .art{padding:12px 0 calc(min(300px,78vw)*.13);}
+  .invited .who{font-weight:500;}
+  .invited .who + h1{margin-top:4px;}
+  .invited .field{margin-top:18px;}
+  .invited .act{margin-top:16px;}
+  .invited .p + .act{margin-top:24px;}
+  .tip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:4px 4px 4px 16px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-size:.9375rem;line-height:1.35;color:var(--soft);}
+  .tip button{flex:none;min-height:44px;padding:0 12px;font-weight:550;color:var(--t);}
 
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 22px 0;}
-  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
-    background:rgba(10,8,7,.45);border:1px solid var(--hair-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--cream);}
-  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 10px var(--brass);animation:pulse 2.2s ease-in-out infinite;}
-  @keyframes pulse{50%{opacity:.35}}
+  /* Under the step: how it works, code, links */
+  .more{padding:36px var(--g) calc(28px + var(--sab));border-top:1px solid var(--line);}
+  .rows{list-style:none;margin-top:12px;}
+  .rows>*{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 0;width:100%;text-align:left;text-decoration:none;font-weight:500;}
+  .rows>*+*{border-top:1px solid var(--line);}
+  .rows .p{font-weight:400;}
+  .rows .n{flex:none;width:34px;font:400 1.75rem/1 var(--serif);color:var(--soft);}
+  .rows .w{flex:1;min-width:0;}
+  .code{font:400 1.75rem/1.1 var(--serif);letter-spacing:.04em;overflow-wrap:anywhere;}
+  .link{min-height:44px;min-width:44px;padding:0 4px;font-weight:500;}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin-top:22px;font-size:.9375rem;color:var(--soft);}
+  .foot a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;text-decoration:none;}
+  .badge{display:flex;justify-content:center;margin-top:24px;}
+  .badge img{height:48px;width:auto;}
 
-  .sheet{margin-top:auto;padding:0 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;}
-  .sheet{text-shadow:0 1px 18px rgba(0,0,0,.45);}
-  .host{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--cream);opacity:.92;}
-  .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:11px;font-weight:700;color:var(--brass-deep);
-    background:linear-gradient(135deg,var(--brass-hi),var(--brass));box-shadow:0 0 0 2px rgba(10,8,7,.6);}
-  h1.title{font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw,64px);line-height:.98;letter-spacing:-.6px;margin-top:10px;text-wrap:balance;}
-  .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:12px;letter-spacing:.2px;}
-  .meta b{color:var(--cream);font-weight:400;}
+  /* Roll and strip */
+  .rolls .art{place-items:center;padding:18px 0 26px;}
+  .reel{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+  .reel.out{justify-content:flex-start;padding-left:var(--g);}
+  .reel.out .can{--w:min(202px,52vw,calc((var(--vh) - 405px)*.6));z-index:1;}
+  .strip{position:absolute;z-index:0;left:calc(var(--g) + max(120px,min(202px,52vw,(var(--vh) - 405px)*.6))*.72);top:50%;height:max(141px,min(238px,61vw,calc((var(--vh) - 405px)*.72)));margin-top:1%;translate:0 -46%;background:#17110d;box-shadow:inset 0 0 0 1px rgb(255 220 190/.09);display:flex;gap:7px;padding:22px 7px;}
+  .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgb(246 238 226/.8) 6px 14px,transparent 14px 20px);opacity:.55;}
+  .strip::before{top:7px}.strip::after{bottom:7px}
+  .fr{position:relative;flex:none;height:100%;aspect-ratio:.75;border-radius:4px;overflow:hidden;background:#241b15;}
+  .fr i{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(9px);}
+  .fr b{position:absolute;left:8px;bottom:8px;font:400 1.1875rem/1 var(--serif);opacity:.85;}
+  .duo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:20px;}
+  .duo b{display:block;font:400 2.75rem/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;}
+  .duo>*{padding-top:14px;}
+  .duo>:last-child{padding-left:20px;border-left:1px solid var(--line);}
 
-  /* Develop countdown — mono digits in little frames, like a dial readout. */
-  .develop{margin-top:20px;display:grid;gap:10px;padding:13px 14px 14px;border-radius:18px;
-    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--hair);}
-  .develop .label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:2.2px;color:var(--muted);text-transform:uppercase;}
-  .develop .label strong{color:var(--cream);font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;}
-  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-  .unit{text-align:center;padding:8px 0 6px;border-radius:11px;background:#0E0B08;border:1px solid var(--hair);}
-  .unit b{display:block;font-family:var(--mono);font-size:21px;font-weight:700;color:var(--brass);font-variant-numeric:tabular-nums;line-height:1.1;}
-  .unit i{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:1.4px;color:var(--dim);margin-top:2px;}
-
-  .spots{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);}
-  .frames{display:flex;gap:4px;}
-  .frames span{width:9px;height:13px;border-radius:2px;border:1px solid var(--hair-2);}
-  .frames span.on{background:var(--brass);border-color:var(--brass);}
-
-  .cta{margin-top:22px;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 24px;border-radius:999px;
-    font-family:var(--mono);font-weight:700;font-size:15.5px;letter-spacing:.2px;color:var(--brass-deep);text-decoration:none;overflow:hidden;
-    background:linear-gradient(180deg,var(--brass-hi),var(--brass));box-shadow:0 18px 40px -12px rgba(230,180,80,.55),inset 0 1px 0 rgba(255,255,255,.45);
-    transition:transform .18s var(--ease),box-shadow .18s var(--ease);}
-  .cta:active{transform:scale(.98);}
-  .cta::after{content:"";position:absolute;inset:0;transform:translateX(-120%);
-    background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);animation:sheen 4.5s ease-in-out 1.4s infinite;}
-  @keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-  .cta svg{width:18px;height:18px;}
-  .fine{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5;}
-
-  .code{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:16px;border:1px dashed var(--hair-2);}
-  .code .k{font-family:var(--mono);font-size:10px;letter-spacing:2.2px;color:var(--muted);}
-  .code .v{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:5px;color:var(--cream);margin-top:1px;}
-  .copy{padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--hair);font-size:13px;font-weight:600;white-space:nowrap;transition:background .2s;}
-  .copy.done{color:var(--brass);}
-
-  /* How it works — three quiet steps under the fold. */
-  .how{padding:34px 24px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);}
-  .how h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 18px;}
-  .how h2 em{color:var(--brass);}
-  .steps{list-style:none;display:grid;gap:10px;}
-  .steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--hair);}
-  .steps .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--brass);background:rgba(230,180,80,.1);border:1px solid rgba(230,180,80,.25);}
-  .steps b{display:block;font-weight:600;font-size:15px;}
-  .steps p{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px;}
-  .footer{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px;color:var(--dim);font-size:12px;}
-  .footer a{text-decoration:none;color:var(--muted);}
-  .badge img{height:44px;display:block;}
-
-  /* Entrance choreography. */
-  .rise{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards;}
-  @keyframes rise{to{opacity:1;transform:none}}
-
-  /* ---------- Desktop: invitation in a phone + scan-to-join ---------- */
-  .desk{display:none;}
-  @media (min-width:900px){
-    body{display:grid;place-items:center;padding:48px;
-      background:radial-gradient(70% 60% at 30% 40%,rgba(230,180,80,.08),transparent 70%),radial-gradient(60% 60% at 90% 100%,rgba(190,90,50,.07),transparent 70%),var(--bg);}
-    .stage{display:grid;grid-template-columns:auto 420px;gap:88px;align-items:center;max-width:1120px;}
-    .phone{position:relative;width:372px;height:780px;border-radius:58px;padding:12px;
-      background:linear-gradient(145deg,#2a241d,#0d0b09 40%,#1d1914);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 60px 120px -30px rgba(0,0,0,.9),0 30px 80px -40px rgba(230,180,80,.25);}
-    .phone::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:20px;background:#000;z-index:5;}
-    .screen{width:100%;height:100%;border-radius:47px;overflow:hidden;position:relative;}
-    .screen .invite{min-height:100%;height:100%;}
-    .screen .topbar{padding-top:62px;}
-    .screen .how{display:none;}
-    .screen h1.title{font-size:50px;}
-    .screen .unit b{font-size:19px;}
-    .desk{display:block;}
-    .desk .wordmark{margin-bottom:44px;}
-    .desk h2{font-family:var(--display);font-weight:400;font-size:64px;line-height:.98;letter-spacing:-.8px;margin-top:14px;text-wrap:balance;}
-    .desk .lead{color:var(--muted);font-size:17px;line-height:1.55;margin-top:16px;max-width:400px;}
-    .scan{display:flex;gap:20px;align-items:center;margin-top:34px;padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--hair);}
-    .qr{width:132px;height:132px;flex:none;padding:10px;border-radius:16px;background:#F4ECDD;}
-    .qr svg{width:100%;height:100%;display:block;}
-    .scan b{display:block;font-size:17px;font-weight:600;}
-    .scan p{color:var(--muted);font-size:14px;line-height:1.5;margin-top:6px;}
-    .desk .row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap;}
-    .desk .code{margin-top:0;flex:1;min-width:220px;}
-  }
-
-  /* ---------- Not found ---------- */
-  .lost{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 26px;gap:0;}
-  .lost .print{width:132px;height:160px;border-radius:6px;background:#F4ECDD;padding:9px 9px 30px;transform:rotate(-4deg);box-shadow:0 22px 50px rgba(0,0,0,.55);margin-bottom:34px;}
-  .lost .print div{width:100%;height:100%;border-radius:2px;background:linear-gradient(160deg,#2a2017,#0d0a07);display:grid;place-items:center;}
-  .lost .print .mark{width:40px;height:29px;opacity:.5;}
-  .lost h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,10vw,52px);line-height:1;}
-  .lost p{color:var(--muted);font-size:16px;line-height:1.5;margin-top:12px;max-width:360px;}
-  .lost form{display:flex;gap:8px;margin-top:28px;width:100%;max-width:380px;}
-  .lost input{flex:1;min-width:0;padding:16px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--hair-2);color:var(--cream);
-    font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:4px;text-transform:uppercase;outline:none;}
-  .lost input:focus{border-color:var(--brass);}
-  .lost input::placeholder{color:var(--dim);letter-spacing:2px;font-weight:400;}
-  .lost form .cta{margin:0;width:auto;padding:16px 22px;}
-  .lost .alt{margin-top:22px;font-size:14px;color:var(--muted);}
-  .lost .alt a{color:var(--brass);text-decoration:none;}
-  .loading{min-height:100svh;display:grid;place-items:center;}
-  .loading .mark{width:44px;height:32px;animation:pulse 1.4s ease-in-out infinite;}
-
-
-  /* ---------- Web join: the app's film camera, name sheet, album ----------
-     Tokens mirror the iOS app (Theme.swift / Kit/CameraChrome.swift):
-     graphite = white 16 %, preview radius 28, deck tiles 74×62 r18, shutter 78,
-     action column 44, record red, surfaces #1C1813, hairline cream 8 %. */
-  :root{--graphite:#292929;--elev:#1C1813;--deep:#070605;--record:#E6261F;--hairline:rgba(245,232,210,.08);
-    --spring:cubic-bezier(.3,1.35,.5,1);}
-  .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-  .sr > *{display:block;}
-  .alts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
-  .btn2{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:999px;text-decoration:none;text-align:center;
-    font-size:14px;font-weight:600;color:var(--cream);background:var(--graphite);border:1px solid var(--hairline);transition:transform .2s var(--spring);}
-  .btn2:active{transform:scale(.97);}
-  .btn2 svg{width:18px;height:18px;}
-
-  /* Sheets (name, invite QR) — an iOS sheet: grabber, elevated warm surface. */
-  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);animation:fade .25s var(--ease);}
-  @keyframes fade{from{opacity:0}}
-  .panel{position:relative;width:100%;max-width:480px;padding:30px 22px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--elev);
-    border:1px solid var(--hairline);border-bottom:0;box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:up .42s var(--spring);}
-  .panel::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(244,236,221,.22);}
-  @keyframes up{from{transform:translateY(60px);opacity:.3}}
-  @media (min-width:900px){.modal{align-items:center}.panel{border-radius:28px;border-bottom:1px solid var(--hairline);}.panel::before{display:none}}
-  .panel h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05;margin-top:8px;}
-  .panel p.sub{color:var(--muted);font-size:15px;line-height:1.45;margin-top:8px;}
-  .field{width:100%;margin-top:22px;padding:14px;border-radius:13px;background:var(--elev);border:1px solid var(--hair-2);color:var(--cream);font:400 16px var(--body);outline:none;}
-  .modal .panel{background:#14110D;}
-  .field:focus-visible{outline:none;}
-  .field:focus{border-color:var(--brass);}
-  .err{min-height:20px;margin-top:10px;font-size:13.5px;color:#F08A6A;}
-  .panel .cta,.album .recap{margin-top:6px;padding:14px 24px;background:var(--brass);box-shadow:none;font-family:var(--body);font-size:16px;font-weight:700;letter-spacing:0;}
-  .panel .cta::after,.album .recap::after{display:none;}
-  .panel .cta[disabled]{opacity:.6;}
-  .panel .fine a{color:var(--cream);}
-  .linkbtn{display:block;margin:14px auto 0;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
-  .qrsheet{text-align:center;}
-  .qrsheet .qr{width:212px;height:212px;margin:20px auto 0;padding:14px;border-radius:22px;background:var(--cream);}
-  .qrsheet .qr svg{width:100%;height:100%;display:block;}
-  .qrsheet .code{margin-top:18px;text-align:left;}
-
-  /* ---- The camera screen (FilmCameraView) ---- */
-  .guest{width:100%;margin:0 auto;}
-  .cam{position:relative;display:flex;flex-direction:column;height:100svh;min-height:560px;background:var(--bg);overflow:hidden;
-    padding:env(safe-area-inset-top) 0 calc(14px + env(safe-area-inset-bottom));}
-  .g-top{display:flex;align-items:center;gap:8px;padding:4px 14px 0;}
-  .hdr-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;color:var(--cream);text-decoration:none;transition:transform .2s var(--spring);}
-  .hdr-btn:active{transform:scale(.92);}
-  .hdr-btn svg{width:20px;height:20px;}
-  .hdr-btn.tile-btn{background:var(--graphite);}
-  .hdr-btn.tile-btn svg{width:18px;height:18px;}
-  .hdr-btn .mark{width:24px;height:18px;}
-  .g-head{flex:1;min-width:0;text-align:center;}
-  .g-title{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .g-sub{margin-top:2px;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
-  .g-sub .chip{display:inline;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:inherit;letter-spacing:0;text-transform:none;color:inherit;}
-
-  /* Viewfinder card: shaped to the look's output aspect, as big as the space allows. */
-  .vf-wrap{flex:1;min-height:0;margin:14px 16px 0;container-type:size;display:grid;place-items:start center;}
-  .vf{position:relative;width:min(100cqw,100cqh * var(--ar,.75));aspect-ratio:var(--ar,.75);border-radius:28px;overflow:hidden;background:var(--deep);
-    -webkit-mask-image:-webkit-radial-gradient(white,black);touch-action:pan-y;}
-  .vf video,.vf canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-  .vf video.mirror{transform:scaleX(-1);}
-  .vf.gl video{opacity:0;}
-  .vf canvas{opacity:0;transition:opacity .25s var(--ease);}
-  .vf.gl canvas{opacity:1;}
-  .vf .msg{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center;
-    color:var(--muted);font-size:15px;line-height:1.45;background:radial-gradient(80% 60% at 40% 45%,rgba(230,180,80,.07),transparent 70%),var(--deep);}
-  .vf .msg .mark{width:42px;height:31px;opacity:.55;}
-  .vf .msg h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;color:var(--cream);}
-  .vf .msg.done{gap:16px;}
-  .vf .msg.done h2{font-size:24px;}
-  .vf .msg.done p{font-family:var(--display);font-size:18px;line-height:1.3;color:var(--muted);}
-  .vf .msg.done{background:rgba(0,0,0,.82);}
-  .vf .msg.done .mark{opacity:1;width:52px;height:38px;}
-  .vf .msg .pill{margin-top:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:999px;background:var(--brass);color:var(--brass-deep);
-    font-family:var(--mono);font-weight:700;font-size:14px;}
-  .vf .blink{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;}
-  .vf .blink.white{background:#fff;}
-  .vf .blink.on{animation:blink .16s ease-out;}
-  .vf .blink.white.on{animation:blinkw .36s ease-out;}
-  @keyframes blink{0%,45%{opacity:.88}100%{opacity:0}}
-  @keyframes blinkw{0%,15%{opacity:1}100%{opacity:0}}
-  .vf .hint{position:absolute;left:50%;bottom:14px;z-index:5;transform:translateX(-50%);max-width:calc(100% - 28px);padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6);
-    font-size:14px;font-weight:500;color:var(--cream);text-align:center;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;}
+  /* Camera */
+  .camera{height:var(--vh);min-height:430px;}
+  .vf{position:relative;flex:1 1 0;min-height:200px;margin-top:10px;border-radius:36px;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:pan-y;}
+  .frame{position:relative;width:min(100cqw,calc(100cqh*var(--ar,.6667)));aspect-ratio:var(--ar,.6667);overflow:hidden;border-radius:36px;background:#070605;}
+  .frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .frame video.mirror{transform:scaleX(-1);}
+  .frame.gl video{opacity:0;}
+  .frame canvas{opacity:0;transition:opacity .25s;}
+  .frame.gl canvas{opacity:1;}
+  .vf .msg{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft);background:#0b0a09;}
+  .vf .hint{position:absolute;left:50%;bottom:72px;z-index:5;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);padding:9px 16px;border-radius:20px;background:rgb(0 0 0/.72);font-size:.9375rem;line-height:1.3;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;}
   .vf .hint.on{opacity:1;}
-  /* Upload status: a quiet capsule at the top of the card. */
-  .vf .queue{position:absolute;top:12px;left:50%;z-index:5;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:7px 13px;border-radius:14px;
-    background:rgba(0,0,0,.6);font-family:var(--mono);font-size:11.5px;line-height:1.4;color:var(--cream);text-align:center;transition:opacity .4s;}
-  .vf .queue:empty{display:none;}
-  .vf .queue.warn{color:#F0B36A;}
-  .vf .queue.ok{animation:okfade 3.2s forwards;}
+  .zoom{position:absolute;right:16px;bottom:16px;z-index:4;display:flex;border-radius:22px;background:rgb(20 18 16/.5);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);}
+  .zoom button{min-width:44px;height:44px;border-radius:22px;font-weight:550;font-size:.9375rem;font-variant-numeric:tabular-nums;}
+  .zoom [aria-pressed=true]{background:var(--cream);color:var(--ink);}
+  .blink{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;}
+  .blink.white{background:#fff;}
+  .blink.on{animation:blink .45s;}
+  @keyframes blink{0%{opacity:0}18%{opacity:1}to{opacity:0}}
+  .reticle{position:absolute;z-index:4;width:72px;height:72px;margin:-36px 0 0 -36px;border:1.5px solid var(--t);border-radius:12px;pointer-events:none;animation:ret .9s forwards;}
+  @keyframes ret{0%{transform:scale(1.5);opacity:0}25%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0}}
+  /* Waiting photos: one slim line under the top row, never over a button. */
+  .queue{flex:none;min-height:22px;padding:2px var(--g) 0;font-size:.875rem;line-height:1.3;color:var(--soft);text-align:center;}
+  .queue.warn{color:#f3c08d;}
+  .queue.ok{animation:okfade 3.2s forwards;}
   @keyframes okfade{0%,70%{opacity:1}100%{opacity:0}}
-  .reticle{position:absolute;z-index:4;width:72px;height:72px;margin:-36px 0 0 -36px;border:1.5px solid var(--brass);border-radius:8px;pointer-events:none;animation:ret .9s forwards;}
-  @keyframes ret{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+  .camera .queue + .vf{margin-top:4px;}
+  .cbar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px;margin-top:14px;padding:0 var(--g);}
+  .cbar>:last-child{justify-self:end;}
+  .shut{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 50% 34%,#fffdf8,#e7dfd2 62%,#cfc5b5);box-shadow:0 0 0 5px var(--bg),0 0 0 7px #8b8478,0 10px 22px rgb(0 0 0/.6),inset 0 -3px 7px rgb(90 70 50/.35),inset 0 2px 2px #fff;transition:scale .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+  .shut.down{scale:.92;}
+  .shut:focus-visible{outline-offset:10px;}
+  .shut[disabled]{opacity:.35;cursor:default;}
+  .ctr{position:relative;width:104px;height:48px;border-radius:14px;background:#070606;box-shadow:inset 0 2px 6px #000,0 0 0 1px var(--line);overflow:hidden;}
+  .ctr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070606 4%,transparent 34%,transparent 66%,#070606 96%);}
+  .ctr .track{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,38px);justify-content:center;align-items:center;text-align:center;font:italic 500 min(1.6875rem,27px)/1 var(--serif);}
+  .ctr .track span{opacity:.5;}
+  .ctr .track .cur{opacity:1;}
+  .lastp{position:relative;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;}
+  .lastp i{position:absolute;inset:-6px;background-size:cover;background-position:center;filter:blur(5px);}
+  .lastp.new i{animation:drop .75s var(--ease);}
+  @keyframes drop{0%{transform:translate(-6px,-330px) scale(4.6);opacity:0}25%{opacity:1}to{transform:none}}
+  .camera .und{flex:none;padding:0 var(--g) calc(10px + var(--sab));margin-top:4px;justify-content:space-between;min-height:calc(54px + var(--sab));}
+  .camera .und .name{flex:1;min-width:0;font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .camera .und .ic{padding:0;}
 
-  /* Flash · zoom · flip */
-  .ctrl{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:22px 22px 0;}
-  .ctrl.empty{display:none;}
-  .icon-btn{width:44px;height:44px;display:grid;place-items:center;color:var(--cream);transition:transform .2s var(--spring);}
-  .icon-btn:active{transform:scale(.9);}
-  .icon-btn svg{width:20px;height:20px;}
-  .icon-btn.on{color:var(--brass);}
-  .icon-btn[hidden],.zoom[hidden]{display:grid;visibility:hidden;}
-  .zoom{justify-self:center;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--graphite);}
-  .zoom button{min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;}
-  .zoom button[aria-pressed="true"]{font-weight:600;color:var(--cream);background:rgba(255,255,255,.12);}
+  /* The lens, from very close: refused camera, wrong code, the opening. */
+  .lens{--rr:min(175px,45vw,calc(var(--vh)*.207));--y:calc(var(--rr)*1.84);position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--bg);}
+  .macro{position:absolute;left:50%;top:var(--y);width:calc(var(--rr)*2.72);height:calc(var(--rr)*3.54);translate:-50% -50%;-webkit-mask:linear-gradient(transparent 7%,#000 19%,#000 80%,transparent 97%);mask:linear-gradient(transparent 7%,#000 19%,#000 80%,transparent 97%);}
+  .macro.shine{mix-blend-mode:screen;-webkit-mask:none;mask:none;transition:opacity .4s;}
+  .gls{position:absolute;inset:0;clip-path:circle(var(--rr) at 50% var(--y));transition:clip-path .85s var(--ease);background:radial-gradient(circle at 50% var(--y),rgb(var(--tint)),#0c0a09 var(--rr));}
+  .gls img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(17px) brightness(1.45) saturate(1.4);scale:1.12;transition:filter .8s var(--ease),scale .8s var(--ease);}
+  .bl{position:absolute;left:50%;top:var(--y);width:calc(var(--rr)*2);height:calc(var(--rr)*2);translate:-50% -50%;border-radius:50%;overflow:hidden;transition:opacity .5s .1s;}
+  .bl g{transform:rotate(calc(var(--k,0)*96deg)) scale(calc(var(--a,1) + var(--k,0)*9));transition:transform .55s var(--ease);}
+  .bl .rim{fill:none;stroke:#fff0dc;stroke-width:.7px;vector-effect:non-scaling-stroke;}
+  .lens::after{content:"";position:absolute;left:50%;top:var(--y);width:calc(var(--rr)*2);height:calc(var(--rr)*2);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,transparent 84.5%,rgb(0 0 0/.7) 85.5%);transition:opacity .4s;}
+  .held .lens::after{opacity:0;}
+  .pressing .bl g{transition:none;}
+  .step>.lensfade{height:62%;z-index:-1;}
+  .held .gls{clip-path:circle(150vmax at 50% var(--y));}
+  .held .gls img{filter:none;scale:1;}
+  .held .bl,.held .shine,.held .end,.held .lensfade{opacity:0;}
+  .held .end{transition:opacity .35s;}
+  .hb{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+  .hb::before{content:"";position:absolute;inset:0;background:linear-gradient(#f0bd86,#d98f55);transform-origin:0 0;transform:scaleX(var(--k,0));opacity:calc(.35 + var(--k,0)*.65);}
+  .hb span{position:relative;}
 
-  /* Deck: frame counter · shutter · sealed roll */
-  .deck{display:flex;align-items:center;justify-content:space-between;padding:0 22px;margin-top:auto;padding-top:14px;}
-  .tile{position:relative;width:74px;height:62px;flex:none;border-radius:18px;background:var(--graphite);overflow:hidden;display:grid;place-items:center;}
-  .counter .track{position:absolute;left:0;top:50%;margin-top:-20px;height:40px;display:flex;align-items:baseline;gap:7px;white-space:nowrap;
-    transition:transform .14s cubic-bezier(.2,.9,.3,1);}
-  .counter .track span{flex:none;font-family:var(--display);font-style:italic;font-size:26px;line-height:1;color:rgba(168,156,136,.45);}
-  .counter .track span.cur{font-size:32px;color:var(--cream);}
-  .sealed{color:rgba(168,156,136,.7);transition:transform .2s var(--spring);}
-  .sealed:active{transform:scale(.97);}
-  .sealed svg{width:20px;height:20px;}
-  .sealed .pip{position:absolute;right:5px;bottom:5px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);display:none;}
-  .sealed.busy .pip,.sealed.warn .pip{display:block;}
-  .sealed.busy .pip::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite;}
-  .sealed.warn .pip::after{content:"!";position:absolute;inset:0;display:grid;place-items:center;font:700 10px var(--body);color:#F5C842;}
-  .shutter{width:78px;height:78px;flex:none;border-radius:50%;position:relative;background:linear-gradient(180deg,#383838,#212121);
-    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2);transition:transform .3s var(--spring),box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
-  .shutter.down{transform:scale(.88);transition-duration:.12s;}
-  .shutter[disabled]{opacity:.35;cursor:default;}
-  .shutter.busy::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid transparent;border-top-color:var(--brass);animation:spin .8s linear infinite;}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .cam.done .ctrl,.cam.done .deck,.cam.done .g-top{opacity:.18;transition:opacity .3s;}
-  .cam.done .ctrl,.cam.done .deck{pointer-events:none;}
-  .cam.done .deck .sealed{pointer-events:auto;}
-  .round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--graphite);color:var(--cream);}
-  .round svg{width:22px;height:22px;}
-  .round[disabled]{opacity:.35;}
-  .btn2[hidden]{display:none;}
+  /* The first photos, one by one */
+  .first .full{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;}
+  .first .fade{height:44%;z-index:-1;}
+  .first .dim{position:absolute;inset:0 0 auto;height:150px;z-index:-1;background:linear-gradient(rgb(17 16 14/.7),transparent);}
+  .first .by{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;}
+  .first .by .ic{flex:none;width:56px;height:56px;background:var(--cream);color:var(--ink);}
+  .first .by .ic svg.i{width:23px;height:23px;}
+
+  /* Album */
+  .album{min-height:var(--vh);padding:calc(8px + var(--sat)) var(--g) 0;display:flex;flex-direction:column;}
+  .album .top{padding:0;}
+  .album h1{margin-top:14px;}
+  .tabs{display:flex;gap:22px;margin:12px calc(var(--g)*-1) 0;padding:0 var(--g);overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs button{flex:none;min-height:44px;min-width:44px;color:var(--soft);font-weight:500;text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tabs [aria-pressed=true]{color:var(--t);}
+  .mos{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:8px calc(var(--g)*-1) 0;}
+  .mos button{position:relative;overflow:hidden;grid-column:span 3;aspect-ratio:1;background:var(--s1);}
+  .mos .w{grid-column:span 6;aspect-ratio:3/2;}
+  .mos .q{grid-column:span 2;}
+  .mos .h{aspect-ratio:3/4;}
+  .mos button:focus-visible{outline-offset:-4px;}
+  .mos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;}
+  .mos img.loaded{opacity:1;}
+  .mos .play{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgb(0 0 0/.55);display:grid;place-items:center;}
+  .mos .play svg{width:14px;height:14px;}
+  .album .queue{margin-top:12px;padding:0;}
+  .morebtn{margin:12px auto 0;}
+  .dock{position:sticky;bottom:0;z-index:3;margin:auto calc(var(--g)*-1) 0;padding:36px var(--g) calc(20px + var(--sab));background:linear-gradient(transparent,rgb(17 16 14/.85) 55%,var(--bg));pointer-events:none;}
+  .dock>*{pointer-events:auto;}
+
+  /* Photo, sheets, small words on top */
+  .lightbox{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;background:var(--bg);padding-top:calc(8px + var(--sat));animation:fadein .2s;}
+  .lb-stage{flex:1;min-height:0;margin:12px var(--g) 0;display:grid;place-items:center;container-type:size;}
+  .lb-stage img,.lb-stage video{width:min(100cqw,calc(100cqh*var(--ar,.6667)));aspect-ratio:var(--ar,.6667);object-fit:contain;border-radius:24px;}
+  @keyframes fadein{from{opacity:0}}
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.55);animation:fadein .25s;}
+  .panel{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:34px 0 0;border-radius:36px 36px 0 0;background:#191715;box-shadow:0 -1px 0 var(--line),0 -30px 60px rgb(0 0 0/.5);animation:up .4s var(--ease);}
+  .panel::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgb(255 240 222/.22);}
+  .panel>:not(.end){margin-left:var(--g);margin-right:var(--g);}
+  @keyframes up{from{transform:translateY(50px);opacity:0}}
+  .qr{width:min(220px,48vh);aspect-ratio:1;margin-top:22px;padding:18px;border-radius:26px;background:#f3eee5;}
+  .panel .qr{margin:22px auto 0;}
+  .qr svg{width:100%;height:100%;display:block;}
+  .toast{position:fixed;left:50%;top:calc(60px + var(--sat));z-index:80;translate:-50% 0;width:max-content;max-width:min(92vw,420px);padding:12px 20px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--line),0 18px 40px rgb(0 0 0/.5);font-size:.9375rem;font-weight:500;line-height:1.35;text-align:center;animation:tin .35s var(--ease);}
+  @keyframes tin{from{opacity:0;transform:translateY(-10px)}}
   .haptic{position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;}
+  .loading{min-height:var(--vh);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;}
+  .desk{display:none;}
 
-  /* ---- Below the camera: the film page (sealed roll, reveal, calendar) ---- */
-  .details{padding:30px 20px calc(36px + env(safe-area-inset-bottom));display:grid;gap:14px;
-    background:radial-gradient(120% 60% at 50% 0%,#18130D,var(--bg) 70%);}
-  .d-card{padding:16px;border-radius:16px;background:var(--elev);border:1px solid var(--hairline);}
-  .d-card .eyebrow{font-size:10.5px;letter-spacing:2.4px;}
-  .negs{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:12px;}
-  .negs:empty{display:none;}
-  .neg{position:relative;aspect-ratio:.72;border-radius:8px;overflow:hidden;border:1px solid var(--hairline);}
-  .neg::before,.neg::after{content:"";position:absolute;left:3px;right:3px;height:5px;
-    background:repeating-linear-gradient(90deg,var(--deep) 0 4px,transparent 4px 8px);}
-  .neg::before{top:3px}.neg::after{bottom:3px}
-  .neg.pending{opacity:.55;}
-  .d-note{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45;}
-  .guest .develop{margin-top:0;border-radius:16px;background:var(--elev);border-color:var(--hairline);}
-  .guest .develop .clock{display:flex;align-items:baseline;gap:10px;}
-  .guest .develop .unit{display:flex;align-items:baseline;gap:2px;padding:0;background:none;border:0;}
-  .guest .develop .unit b{font-size:26px;font-weight:400;}
-  .guest .develop .unit i{font-size:13px;letter-spacing:0;color:var(--brass);text-transform:lowercase;margin:0;}
-  .guest .develop .cal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:2px;padding:0 18px;border-radius:999px;
-    background:var(--graphite);font-size:14px;font-weight:600;color:var(--cream);text-decoration:none;justify-self:start;}
-  .guest .develop .cal svg{width:16px;height:16px;color:var(--brass);}
-  .guest .fine{margin-top:4px;}
-  .d-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;color:var(--dim);font-size:12px;}
-  .d-foot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;}
-  .d-foot .btn2{color:var(--cream);padding:0 20px;}
+  .rise>*{animation:up2 .7s var(--ease) both .06s;}
+  .rise>:nth-child(2){animation-delay:.12s}.rise>:nth-child(n+3){animation-delay:.18s}
+  @keyframes up2{from{opacity:0;transform:translateY(14px)}}
+  .near{animation:near .9s var(--ease) both;}
+  @keyframes near{from{transform:scale(.8) translateY(30px);opacity:0}}
+  .strip{animation:reel 1.6s cubic-bezier(.2,.7,.2,1) .1s both;}
+  @keyframes reel{from{transform:translateX(-90%)}}
 
-  .toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:70;width:max-content;max-width:min(92vw,440px);padding:11px 18px;border-radius:22px;
-    background:rgba(28,24,19,.96);border:1px solid var(--hair-2);font-size:14px;font-weight:500;line-height:1.4;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5);
-    animation:tin .35s var(--spring);}
-  .toast.ok{padding:10px 18px;border-radius:999px;background:var(--brass);border:0;color:var(--brass-deep);font-family:var(--mono);font-size:13px;font-weight:700;}
-  @keyframes tin{from{opacity:0;transform:translate(-50%,-10px)}}
-
-  /* ---- Album (FilmDetailView after the reveal) ---- */
-  .album{max-width:560px;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));min-height:100svh;
-    background:radial-gradient(120% 50% at 30% 0%,#18130D,transparent 70%);}
-  .album .g-top{padding:0;justify-content:space-between;}
-  .album .g-top .chip{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .eyebrow-in{margin-top:26px;font-size:12px;letter-spacing:3px;color:var(--cream);}
-  .a-title{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05;margin-top:12px;text-wrap:balance;}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;min-height:52px;}
-  .stats b{display:block;font-family:var(--mono);font-weight:400;font-size:22px;line-height:1.1;color:var(--cream);}
-  .stats span{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:0;text-transform:uppercase;color:var(--muted);}
-  .faces{display:flex;margin-top:18px;min-height:30px;}
-  .faces span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-right:-8px;font-family:var(--display);font-size:13px;color:var(--cream);box-shadow:0 0 0 2px var(--bg);}
-  .faces .more-faces{margin-left:14px;width:auto;box-shadow:none;font-family:var(--mono);font-size:11px;color:var(--muted);}
-  .album .recap{margin-top:22px;min-height:56px;font-size:17px;}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px;}
-  .grid button{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;background:var(--elev);display:block;width:100%;transition:transform .2s var(--spring);}
-  .grid button:active{transform:scale(.97);}
-  .grid img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform .9s var(--ease);}
-  .grid img.loaded{opacity:1;transform:none;}
-  .grid .by{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-  .grid .play{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;}
-  .grid .play svg{width:10px;height:10px;}
-  .album > .queue{min-height:18px;margin-top:14px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);}
-  .album > .queue.warn{color:#F0B36A;}
-  .empty-album{margin-top:30px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5;}
-  .more{margin:16px auto 0;}
-  .lightbox{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;background:#060504;animation:fade .2s var(--ease);}
-  .lb-top,.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;}
-  .lb-bot{padding:12px 18px calc(18px + env(safe-area-inset-bottom));}
-  .lb-top [data-x]{background:rgba(0,0,0,.5);color:var(--brass);}
-  .lb-top [data-x] svg{width:16px;height:16px;stroke-width:3;}
-  .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;}
-  .lb-stage img,.lb-stage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:0;animation:lbin .35s var(--ease);}
-  @keyframes lbin{from{opacity:0;transform:scale(.97)}}
-  .lb-who b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;}
-  .lb-who span{font-family:var(--mono);font-size:11px;color:var(--muted);}
-  .lb-nav{display:flex;gap:8px;}
-  .lb-bot .btn2{flex:1;min-height:52px;border-radius:16px;background:var(--cream);color:var(--bg);font-family:var(--body);font-size:15px;font-weight:700;border:0;}
-
-  @media (min-width:900px){
-    .cam-mode{display:grid;grid-template-columns:420px 360px;gap:56px;align-items:center;justify-content:center;max-width:none;}
-    .cam{height:min(880px,calc(100vh - 96px));min-height:640px;border-radius:44px;border:1px solid var(--hair-2);padding:18px 0 22px;
-      box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 30px 80px -40px rgba(230,180,80,.22);}
-    .details{background:none;padding:0;}
-    .album{min-height:auto;padding-top:0;}
-    .toast{top:28px;}
+  /* Tiny or short phones: words one size down, so the main button still stands on the screen. */
+  @media (max-width:340px),(max-height:345px),(orientation:portrait) and (max-height:600px){
+    h1.d{font-size:min(2.5rem,15vw);}
+    h1{font-size:min(2.125rem,13vw);}
+    .art{min-height:120px;}
+    .act{margin-top:16px;}
+    .duo{margin-top:14px;}.duo b{font-size:2.125rem;}.duo>*{padding-top:10px;}
+    .pill{font-size:min(.875rem,5vw);padding:6px 13px;}
+    .queue{font-size:.8125rem;padding-inline:12px;}
+    .und{font-size:.9375rem;gap:12px;}.und.wide{font-size:min(.9375rem,5vw);}
+    .cbar .ctr{width:84px;}
+    .invited .act{margin-top:10px;}.invited .p + .act{margin-top:16px;}
+    .dock .go{font-size:.9375rem;padding:8px 12px;}
   }
-  /* Tap targets ≥ 44 px (F10). */
-  .copy{min-height:44px;}
-  .wordmark{min-height:44px;}
-  .footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;}
-  .lost .alt a{display:inline-flex;align-items:center;min-height:44px;}
-  .btn2{min-height:44px;}
-  .linkbtn{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:120px;margin:6px auto 0;}
-  .cta[disabled]{opacity:.55;cursor:default;}
-  .cta[disabled]::after{display:none;}
-  .develop .label.note{display:block;white-space:normal;text-transform:none;letter-spacing:.1px;font-family:var(--body);font-size:13.5px;line-height:1.45;color:var(--muted);}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
-
+  @media (orientation:portrait) and (max-height:700px){.rolls .art{padding:4px 0 10px;min-height:0;}.rolls{--short:24px;}.rolls .can,.rolls .reel.out .can{min-width:104px;}}
+  /* Phone on its side: picture left, words right. */
+  @media (orientation:landscape) and (max-height:560px) and (min-width:520px) and (max-width:1100px){
+    .page{max-width:none;}
+    .step:not(.camera){display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto 1fr;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+    .step:not(.camera)>.top{grid-area:1/1/2/3;}
+    .step:not(.camera)>.queue{grid-area:2/1/3/3;}
+    .step:not(.camera)>.art{grid-area:3/1;place-items:center;min-height:0;padding:0;}
+    .step:not(.camera)>.end{grid-area:3/2;align-self:end;}
+    .cover{inset:0 45% 0 0;height:100%;}
+    .cover .fade{height:100%;background:linear-gradient(90deg,transparent 40%,var(--bg) 96%);}
+    .cam{width:min(300px,38vw);}
+    .can,.reel.out .can{--w:min(150px,calc((var(--vh) - 110px)*.6));}
+    .strip{left:calc(var(--g) + 108px);height:min(170px,calc((var(--vh) - 110px)*.72));}
+    .reel{overflow:hidden;}
+    .lens{right:52%;--rr:min(20vw,calc(var(--vh)*.4));--y:50%;}
+    .step>.lensfade{display:none;}
+    .held .lens{right:0;}
+    .camera{display:grid;min-height:270px;grid-template:auto auto 1fr auto / minmax(0,1fr) 260px;column-gap:4px;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+    .camera .top{grid-area:1/2;padding:0 14px;}
+    .camera .top .mid h1,.camera .top .mid p{max-width:140px;}
+    .camera .top .mid p{white-space:normal;}
+    .camera .queue{grid-area:2/2;}
+    .camera .vf{grid-area:1/1/5/2;margin:0 0 8px 8px;min-height:0;}
+    .camera .cbar{grid-area:3/2;padding:0 14px;margin:0;}
+    .camera .ctr{width:72px;}
+    .camera .und{grid-area:4/2;padding:0 14px 8px;min-height:52px;}
+    .album{padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right));}
+    .mos button,.mos .w,.mos .h,.mos .q{grid-column:span 2;aspect-ratio:4/3;}
+    .lb-stage{margin-top:4px;}
+    .lightbox .act{margin-top:8px;}
+    .lightbox .und{display:none;}
+  }
+  /* Computer: the phone page as a card, the code to scan beside it. */
+  @media (min-width:900px) and (min-height:561px){
+    :root{--vh:min(844px,calc(100vh - 64px));}
+    body{min-height:100vh;}
+    #app{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:88px;padding:32px;}
+    .page{width:410px;margin:0;height:var(--vh);overflow:hidden auto;border-radius:44px;box-shadow:0 0 0 1px var(--line),0 60px 120px -30px #000;scrollbar-width:none;}
+    .page::-webkit-scrollbar{display:none;}
+    .cam{width:300px;}
+    .lens{--rr:min(175px,calc(var(--vh)*.207));}
+    .desk{display:block;width:380px;}
+    .desk .d{margin-bottom:12px;}
+    .modal{align-items:center;}
+    .panel{border-radius:36px;max-width:430px;}
+    .lb-stage{margin-left:auto;margin-right:auto;width:min(900px,90vw);}
+    .lightbox .end{width:430px;margin:0 auto;}
+  }
   @media (prefers-reduced-motion:reduce){
-    .cover img,.leak,.grain,.cta::after,.chip .dot,.modal,.panel,.lightbox,.toast,.lb-stage img,.reticle{animation:none!important;}
-    .rise{animation-duration:.01s;}
-    .counter .track,.grid img,.shutter,.btn2,.hdr-btn,.icon-btn{transition:none!important;}
-    .vf .blink.on,.vf .blink.white.on{animation-duration:.01s;}
-    .grid img{transform:none;}
+    *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important;}
   }
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div id="app"><div class="loading" role="status" aria-label="Opening your invitation"><span class="mark"></span></div></div>
-
-<script src="/assets/qrcode.min.js" defer></script>
+<div id="app"><div class="loading" role="status"><b class="sf" style="font-size:1.625rem">Filmsera</b><span class="p sm">Opening your invitation…</span></div></div>
+<noscript><p style="padding:20px">This page needs JavaScript. Turn it on, or open the link in Safari or Chrome.</p></noscript>
 <script>
 (function () {
   "use strict";
@@ -454,21 +394,28 @@
   const app = document.getElementById("app");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const ANDROID = /Android/i.test(navigator.userAgent);
+  // Browsers inside WhatsApp, Instagram & co. may refuse the camera and forget the roll when they close.
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|TikTok|musical_ly|BytedanceWebview|\bLine\/|MicroMessenger|; wv\)/i.test(navigator.userAgent)
+    || (isIOS && /AppleWebKit/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent));
+  const BROWSER = isIOS ? "Safari" : ANDROID ? "Chrome" : "your browser";
 
   // Accept the canonical /join/XXXX route and the older ?code= links.
   function readCode() {
     const m = location.pathname.match(/^\/join\/([A-Za-z0-9]{4,16})\/?$/);
-    return (params.get("code") || (m && m[1]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+    // The site's redirect glues extra link text to the code (?code=ABCD?fbclid=…): the code ends there.
+    return (params.get("code") || (m && m[1]) || "").split(/[?&#/]/)[0].toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
   }
   // The invite Worker injects the film it found (and on which deployment). An
   // explicit ?backend= wins over it, so testers always see the deployment they asked for.
-  const injected = !explicitBackend ? readInjected() : null;
+  let injected = !explicitBackend ? readInjected() : null;
   function readInjected() {
     // The Worker writes the film into a non-executable JSON block (CSP-safe).
     try { const el = document.getElementById("invite-data"); if (el) return JSON.parse(el.textContent); } catch (_) {}
     return null;
   }
-  const code = (injected && injected.code) || readCode();
+  const code = readCode() || (injected && injected.code) || "";
+  if (injected && injected.code !== code) injected = null; // looked up with the glued text: ask again
   const link = `${SITE}/join/${encodeURIComponent(code)}`;
   // Where this guest's page lives (keeps ?backend= so a reload or calendar link comes back here).
   const pageLink = (() => {
@@ -480,35 +427,152 @@
   const banner = document.getElementById("smartBanner");
   if (banner && code) banner.content = `app-id=6781880091, app-argument=${link}`;
 
-  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const flipIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 4.6 1.4M14.5 12.5a2.6 2.6 0 0 0-4.6-1.4"/><path d="M14.5 10v2.5H12M9.5 16v-2.5H12"/></svg>';
-  const playIcon = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#F4ECDD"/></svg>';
-  // Line icons standing in for the app's SF Symbols (same names in comments).
-  const svg = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const ICON = {
-    down: svg('<path d="M6 9l6 6 6-6"/>', 2.4),                                   // chevron.down
-    left: svg('<path d="M15 5l-7 7 7 7"/>', 2.4),                                 // chevron.left
-    right: svg('<path d="M9 5l7 7-7 7"/>', 2.4),                                  // chevron.right
-    close: svg('<path d="M6 6l12 12M18 6L6 18"/>', 2.2),                          // xmark
-    qr: svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>', 2), // qrcode
-    boltOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg>', // bolt.fill
-    boltOff: svg('<path d="M13.5 2.5L9.6 8M8 10.2L5 13.5h6L10 21.5l4.2-5.6M16 13.4l3-3.4h-6.2l.7-3.6M3.5 3.5l17 17"/>', 1.8), // bolt.slash
-    flip: svg('<path d="M20 11a8 8 0 0 0-14.3-4.3L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15"/><path d="M20 20v-5h-5"/>', 2), // arrow.triangle.2.circlepath
-    photo: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5L6 19"/>', 1.8), // photo
-    cal: svg('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', 2), // calendar.badge.plus
-    recap: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3" fill="currentColor"/><path d="M17 10.5l5-3v9l-5-3z" fill="currentColor"/></svg>', // video.fill
-    save: svg('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>', 2.2),        // square.and.arrow.down
-  };
+  // Icons: Phosphor (MIT, assets/join/README.md).
+  const P = { back: '<path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/>', next: '<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>', x: '<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>', go: '<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>', flash: '<path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/>', noflash: '<path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L81.33,88.56l-39.18,42a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l61.86-66.28,38.37,42.2a8,8,0,1,0,11.84-10.76ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l30.12-32.27,60.78,66.86ZM108.66,71a8,8,0,0,1-.39-11.31l45.88-49.16a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95l-22.3,23.89a8,8,0,0,1-11.7-10.91L194,123.29l-52.8-19.8a8,8,0,0,1-5-9.06l10.47-52.38L120,70.62A8,8,0,0,1,108.66,71Z"/>', camera: '<path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm-44,76a36,36,0,1,1-36-36A36,36,0,0,1,164,132Z"/>',
+    flip: '<path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM176,96v24a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h5.15a32.12,32.12,0,0,0-40.34-1.61A8,8,0,0,1,99.19,97.6,48.21,48.21,0,0,1,160,100.23V96a8,8,0,0,1,16,0Zm-17.61,59.2a8,8,0,0,1-1.58,11.2A48.21,48.21,0,0,1,96,163.77V168a8,8,0,0,1-16,0V144a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16h-5.15a32.12,32.12,0,0,0,40.34,1.61A8,8,0,0,1,158.39,155.2Z"/>', invite: '<path d="M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z"/>', save: '<path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/>', play: '<path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>', cal: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/>' };
+  const icon = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${P[n]}</svg>`;
+  // Nine curved blades with the same light as in the app (ReelBlades in ReelObjects.swift), for a hole of a tenth.
+  const BLADES = (() => {
+    const r = 100, n = 9, T = Math.PI * 2, hole = 10, turn = .535, side = 2 * hole * Math.sin(Math.PI / n), f = v => v.toFixed(1);
+    const corner = i => turn + i * T / n, way = i => turn + (i + .5) * T / n + Math.PI / 2;
+    const edge = (i, t) => { const a = corner(i), d = way(i), b = -.0028 * t * (t - side); return [hole * Math.cos(a) + t * Math.cos(d) - b * Math.sin(d), hole * Math.sin(a) + t * Math.sin(d) + b * Math.cos(d)]; };
+    const grey = v => `rgb(${Math.round(v * 1.03)} ${Math.round(v * .98)} ${Math.round(v * .92)})`, line = p => p.map(q => f(q[0]) + " " + f(q[1])).join("L"), steps = [...Array(13).keys()];
+    let defs = "", out = "";
+    for (let i = 0; i < n; i++) {
+      const l = .5 + .5 * Math.cos(way(i) - 2.3), a = edge(i, r * .7), b = edge(i - 1, side + r * .7), rim = steps.map(k => edge(i, k / 12 * r * 2.4));
+      defs += `<linearGradient id="bl${i}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"><stop stop-color="${grey(40 + 52 * l)}"/><stop offset=".65" stop-color="${grey(20 + 16 * l)}"/><stop offset="1" stop-color="${grey(7)}"/></linearGradient>`;
+      out += `<path d="M${line([...rim, ...steps.map(k => edge(i - 1, side + (12 - k) / 12 * r * 2.4))])}Z" fill="url(#bl${i})"/><path class="rim" d="M${line(rim)}" stroke-opacity="${(.12 + .34 * l).toFixed(2)}"/>`;
+    }
+    return `<defs>${defs}</defs>${out}`;
+  })();
 
-  function initials(name) {
-    return String(name || "").trim().split(/\s+/).slice(0, 2).map(s => s[0] || "").join("").toUpperCase() || "★";
+  // ---------------------------------------------------------------- words
+
+  const KINDS = ["wedding", "birthday", "dinner", "trip", "other"];
+  /** Kind of party → colour of the camera. An older server or film has none: the black camera. */
+  const kindOf = f => KINDS.includes(f && f.kind) ? f.kind : "other";
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const host = f => (f && f.hostName) || "The host";
+  /** "today, 23:00" · "tomorrow, 10:00" · "Sunday, 10:00" · "June 13, 10:00" (the reader's own clock). */
+  function dayText(ts) {
+    const d = new Date(ts), now = new Date(), mid = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const days = Math.round((mid(d) - mid(now)) / 864e5);
+    const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    const day = days === 0 ? "today" : days === 1 ? "tomorrow" : days > 1 && days < 7 ? d.toLocaleDateString("en", { weekday: "long" }) : d.toLocaleDateString("en", { month: "long", day: "numeric" });
+    return `${day}, ${time}`;
   }
-  function developsText(ts) {
-    const d = new Date(ts), now = new Date();
-    const days = (d - now) / 864e5;
-    const time = d.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
-    if (days >= 0 && days < 6) return `${d.toLocaleDateString(undefined, {weekday:"short"})} ${time}`;
-    return `${d.toLocaleDateString(undefined, {month:"short", day:"numeric"})}, ${time}`;
+  const onDay = ts => { const s = dayText(ts); return /^to/.test(s) ? s : `on ${s}`; };
+  const isOpen = f => f.status === "revealed" || !!(f.revealAt && f.revealAt <= Date.now());
+  const looksWhen = f => f.revealAt ? `You all look ${onDay(f.revealAt)}.` : `You all look when ${host(f) === "The host" ? "the host" : host(f)} opens them.`;
+
+  const shotsEach = f => f.shotsPerPerson > 0 ? Math.round(f.shotsPerPerson) : null;
+
+  // ---------------------------------------------------------------- shared parts
+
+  const camHTML = f => `<div class="cam" role="img" aria-label="A camera with the name ${esc(f.title)} on it"><div class="refl" aria-hidden="true"><img src="/assets/join/cam-${kindOf(f)}.webp" alt=""></div><img src="/assets/join/cam-${kindOf(f)}.webp" alt="" width="780" height="483"><span class="nm" aria-hidden="true">${esc(f.title)}</span></div>`;
+  const canHTML = f => `<div class="can near" role="img" aria-label="A roll of film with the name ${esc(f.title)} on it"><img src="/assets/join/roll-${kindOf(f)}.webp" alt="" width="428" height="663"><b class="no" aria-hidden="true">${shotsEach(f) || ""}</b><b class="na" aria-hidden="true">${esc(f.title)}</b></div>`;
+  const lensHTML = (a, img) => `<div class="lens" style="--a:${a}" aria-hidden="true"><img class="macro" src="/assets/join/macro.webp" alt=""><div class="gls">${img || ""}</div><svg class="bl" viewBox="-100 -100 200 200"><g>${BLADES}</g></svg><img class="macro shine" src="/assets/join/macroshine.webp" alt=""></div><div class="fade lensfade"></div>`;
+  const legal = '<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>';
+
+  let view = null; // invite | stop | yours | camera | nocam | full | party | ready | first | album
+  /** Put a page on screen: one <main>, scrolled to its top, its headline read out. */
+  function show(name, title, html, f) {
+    closeLayers();
+    const first = view === null; view = name;
+    document.title = title;
+    document.documentElement.dataset.kind = kindOf(f);
+    app.innerHTML = `<main class="page ${name}">${html}</main>`;
+    window.scrollTo(0, 0);
+    fitTitle();
+    const h = app.querySelector("h1");
+    if (h && !first) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  /** Party names are free text: 54 when it fits in two lines, else 40, else small. */
+  function fitTitle() {
+    app.querySelectorAll("h1[data-fit]").forEach(h => {
+      const lines = () => Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight));
+      h.className = "d"; if (lines() <= 2 && h.scrollWidth <= h.clientWidth) return;
+      h.className = ""; if (lines() <= 3 && h.scrollWidth <= h.clientWidth) return;
+      h.className = "long";
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+  // Sheets and the photo viewer sit on top of a page. The phone's own Back closes them.
+  let layers = [];
+  function openLayer(el, onClose) {
+    const opener = document.activeElement;
+    document.body.appendChild(el); setInert(true);
+    const root = el.querySelector(".panel") || el;
+    const onKey = e => { if (e.key === "Escape") close(); else trapTab(e, root); };
+    document.addEventListener("keydown", onKey);
+    let gone = false;
+    const drop = () => { if (gone) return; gone = true; el.remove(); document.removeEventListener("keydown", onKey); if (!layers.length) setInert(false); const back = onClose && onClose() || opener; if (back && back.isConnected && back.focus) back.focus({ preventScroll: true }); };
+    layers.push(drop);
+    history.pushState({ filmsera: layers.length }, "");
+    const close = () => { if (!gone) history.back(); };
+    return close;
+  }
+  window.addEventListener("popstate", () => { const drop = layers.pop(); if (drop) drop(); });
+  function closeLayers() { const all = layers; layers = []; all.forEach(drop => drop()); }
+
+  async function copy(text, btn, done) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+      const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (_) {} t.remove();
+    }
+    if (!ok) { toast(text, 9000); return; } // the browser won't copy: show it instead
+    const label = btn.textContent; if (label === done) return;
+    btn.textContent = done; setTimeout(() => { btn.textContent = label; }, 1800);
+  }
+  let qrLib = null;
+  function loadQR() {
+    if (!qrLib) qrLib = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/assets/qrcode.min.js"; s.onload = res; s.onerror = () => { qrLib = null; rej(new Error("qr")); }; document.head.appendChild(s); });
+    return qrLib;
+  }
+  async function drawQR(box, text) {
+    try { await loadQR(); } catch (_) { box.hidden = true; return; }
+    const q = window.qrcode(0, "M"); q.addData(text); q.make();
+    const n = q.getModuleCount(); let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    box.innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="#14110f"/></svg>`;
+  }
+
+  /** Buttons that mean the same on every page. */
+  function wire() {
+    app.querySelectorAll("[data-copycode]").forEach(b => b.addEventListener("click", () => copy(code, b, "Copied")));
+    app.querySelectorAll("[data-copylink]").forEach(b => b.addEventListener("click", () => copy(pageLink, b, "Link copied")));
+    app.querySelectorAll("[data-invite]").forEach(b => b.addEventListener("click", () => { b.focus({ preventScroll: true }); openInviteSheet(); })); // Safari does not focus a tapped button
+    // The app may not be installed. Try it first; if this page is still showing a
+    // moment later, go to the App Store. The code is copied either way.
+    app.querySelectorAll("[data-app]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      try { navigator.clipboard && navigator.clipboard.writeText(code).catch(() => {}); } catch (_) {}
+      if (!isIOS) { location.href = APP_STORE; return; }
+      const fallback = setTimeout(() => { location.href = APP_STORE; }, 1500);
+      const cancel = () => clearTimeout(fallback);
+      window.addEventListener("pagehide", cancel, { once: true });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) cancel(); }, { once: true });
+      location.href = `filmcamera://join/${encodeURIComponent(code)}`;
+    }));
+    startClocks();
+  }
+
+  let clockTimer = null;
+  /** Everything with data-countdown says how long it still takes; at zero the server is asked. */
+  function startClocks() {
+    clearInterval(clockTimer);
+    let fired = false;
+    const tick = () => {
+      app.querySelectorAll("[data-countdown]").forEach(c => { const v = timeLeft({ revealAt: +c.dataset.countdown }); if (c.textContent !== v) c.textContent = v; });
+      const f = G.film;
+      if (f && mode === "camera" && f.revealAt && f.revealAt <= Date.now() && !fired) {
+        fired = true; refreshStatus();
+        let n = 0; const t = setInterval(() => { if (mode !== "camera" || ++n > 24) return clearInterval(t); refreshStatus(); }, 5000);
+      }
+    };
+    tick(); clockTimer = setInterval(tick, 1000);
   }
 
   // ---------------------------------------------------------------- invitation
@@ -519,219 +583,162 @@
   const RKEY = `filmsera.webjoin.removed.${WEB}.${code}`;
   const wasRemoved = () => { try { return localStorage.getItem(RKEY) === "1"; } catch (_) { return false; } };
 
-  function invitationHTML(f) {
-    const revealed = f.status === "revealed" || (f.revealAt && f.revealAt <= Date.now());
-    const shots = f.shotsPerPerson ? `<b>${Math.round(f.shotsPerPerson)} shots</b> each` : "";
-    const when = revealed ? "Developed" : (f.revealAt ? `Develops <b>${esc(developsText(f.revealAt))}</b>` : "");
-    const meta = [shots, when].filter(Boolean).join(" · ");
-    const members = Math.max(1, Math.round(f.memberCount || 1));
-    const cap = Math.round(f.guestCap || 0);
-    const frames = cap && cap <= 24
-      ? `<span class="frames" aria-hidden="true">${Array.from({length:cap}, (_, i) => `<span class="${i < members ? "on" : ""}"></span>`).join("")}</span>`
-      : "";
-    const spots = cap ? `${members} of ${cap} joined` : `${members} ${members === 1 ? "person" : "people"} in`;
-    const develop = revealed
-      ? `<div class="develop rise" style="animation-delay:.32s"><div class="label">The reveal<strong>This film has developed</strong></div></div>`
-      : (f.revealAt ? `<div class="develop rise" style="animation-delay:.32s"><div class="label">Until the reveal<strong>${esc(new Date(f.revealAt).toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}))}</strong></div>
-          <div class="clock" data-countdown="${f.revealAt}">${["D","H","M","S"].map(u => `<div class="unit"><b>--</b><i>${u}</i></div>`).join("")}</div></div>` : "");
-    // Web join is offered only where it can work (F8): not for host-only films,
-    // not for a full film, not after the host removed this browser.
-    const webBlocked = f.hostOnly ? "The host keeps this film's album private, so join in the Filmsera app."
-      : wasRemoved() ? "The host removed you from this film."
-      : f.ended ? "This film has ended." : "";
-    // "Open in the app" only makes sense on an iPhone; on a Mac, PC or Android
-    // the only app option is the App Store download.
-    const appLinks = isIOS
-      ? `<div class="alts rise" style="animation-delay:.52s"><a class="btn2" href="${esc(link)}" data-join>Open in the app</a><a class="btn2" href="${APP_STORE}">Get the iPhone app</a></div>`
-      : `<div class="alts rise" style="animation-delay:.52s"><a class="btn2" href="${APP_STORE}">Get the iPhone app</a></div>`;
-    const appCta = isIOS ? (revealed ? "See the photos" : "Join this film") : "Get the iPhone app";
-    const actions = canWebJoin() && webBlocked
-      ? `<a class="cta rise" style="animation-delay:.48s" href="${esc(link)}" data-join>${appCta} ${arrow}</a>
-         <div class="fine rise" style="animation-delay:.56s">${esc(webBlocked)}</div>`
-      : canWebJoin() && f.full
-      ? `<button class="cta rise" style="animation-delay:.48s" type="button" disabled aria-disabled="true">This film is full</button>
-         ${appLinks}
-         <div class="fine rise" style="animation-delay:.56s">Every spot is taken. Ask the host to make room.</div>`
-      : canWebJoin()
-      ? `<button class="cta rise" style="animation-delay:.48s" type="button" data-webjoin>${revealed ? "See the photos in your browser" : "Join in your browser"} ${arrow}</button>
-         ${appLinks}
-         <div class="fine rise" style="animation-delay:.56s">${revealed ? "No app or account needed." : "No app or account needed · Your photos stay hidden until the reveal."}</div>`
-      : `<a class="cta rise" style="animation-delay:.48s" href="${esc(link)}" data-join>${appCta} ${arrow}</a>
-         <div class="fine rise" style="animation-delay:.56s">${revealed ? "Open Filmsera to see every roll." : "Free for guests · Your photos stay hidden until the reveal."}</div>`;
-    return `
-      <section class="invite" aria-label="Invitation to ${esc(f.title)}">
-        <div class="cover${f.coverUrl ? "" : " empty"}">${f.coverUrl ? `<img src="${esc(f.coverUrl)}" alt="" decoding="async">` : ""}</div>
-        <div class="leak" aria-hidden="true"></div>
-        <div class="topbar">
-          <a class="wordmark" href="/" style="font-size:20px"><span class="mark"></span>Filmsera</a>
-          <span class="chip"><span class="dot"></span>Private invite</span>
-        </div>
-        <div class="sheet">
-          <div class="host rise"><span class="avatar">${esc(initials(f.hostName))}</span>${f.hostName ? `${esc(f.hostName)} invited you` : "You're invited"}</div>
-          <h1 class="title rise" style="animation-delay:.08s">${esc(f.title)}</h1>
-          ${meta ? `<div class="meta rise" style="animation-delay:.16s">${meta}</div>` : ""}
-          ${develop}
-          <div class="spots rise" style="animation-delay:.4s">${frames}<span>${esc(spots)}</span></div>
-          ${actions}
-          <div class="code rise" style="animation-delay:.62s"><div><div class="k">INVITE CODE</div><div class="v">${esc(code)}</div></div>
-            <button class="copy" type="button" data-copy>Copy code</button></div>
-        </div>
-      </section>`;
-  }
+  const appWord = isIOS ? "Open in the app" : "Get the iPhone app";
+  const topInvite = `<div class="top"><a class="home" href="/">Filmsera</a><span></span>${ANDROID ? "<span></span>" : `<a class="pill" href="${isIOS ? esc(link) : APP_STORE}" data-app>${appWord}</a>`}</div>`;
+  const coverHTML = f => `<div class="cover"><img src="${esc(f.coverUrl || `/assets/join/party-${kindOf(f)}.webp`)}" alt="" decoding="async" fetchpriority="high"><div class="fade"></div></div>`;
 
-  function howHTML(f) {
-    const n = f.shotsPerPerson ? Math.round(f.shotsPerPerson) : null;
-    const web = canWebJoin();
-    return `
-      <section class="how">
-        <div class="eyebrow">How a Film works</div>
-        <h2>Shoot now. <em>See it all</em> at the reveal.</h2>
-        <ol class="steps">
-          <li><span class="n">01</span><div><b>Join with your name</b><p>${web ? "Right here in your browser, or in the free Filmsera app. No account needed." : "Get Filmsera free and tap Join. No account fuss for guests."}</p></div></li>
-          <li><span class="n">02</span><div><b>${n ? `Take your ${n} shots` : "Take your shots"}</b><p>Like a disposable camera — every frame counts, and no one sees them yet.</p></div></li>
-          <li><span class="n">03</span><div><b>Everyone's roll develops together</b><p>${f.revealAt ? `At ${esc(developsText(f.revealAt))}, ` : "At the reveal, "}every photo from every guest appears at once.</p></div></li>
-        </ol>
-        <div class="footer">
-          <a class="badge" href="${APP_STORE}"><img src="/shots/app-store-badge.svg" alt="Download on the App Store" /></a>
-          <span><a href="/">getfilmsera.cam</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
-        </div>
-      </section>`;
-  }
-
-  function deskHTML(f) {
-    const revealed = f.status === "revealed" || (f.revealAt && f.revealAt <= Date.now());
-    return `
-      <aside class="desk">
-        <a class="wordmark" href="/"><span class="mark"></span>Filmsera</a>
-        <div class="eyebrow">${f.hostName ? `${esc(f.hostName)} invited you to` : "You're invited to"}</div>
-        <h2>${esc(f.title)}</h2>
-        <p class="lead">${revealed
-          ? "This Film has developed. Open it on your iPhone to see every guest's roll."
-          : "A shared disposable camera for everyone there. Shoot your frames on your phone — no one sees them until the whole roll develops at once."}</p>
-        <div class="scan">
-          <div class="qr" id="qr" aria-label="QR code to open this invitation on your phone"></div>
-          <div><b>Scan to join on your phone</b><p>Point your phone's camera here. Join in the browser, or in Filmsera on iPhone.</p></div>
-        </div>
-        <div class="row">
-          <a class="badge" href="${APP_STORE}"><img src="/shots/app-store-badge.svg" alt="Download on the App Store" style="height:48px" /></a>
-          <div class="code"><div><div class="k">INVITE CODE</div><div class="v">${esc(code)}</div></div>
-            <button class="copy" type="button" data-copy>Copy</button></div>
-        </div>
-      </aside>`;
-  }
-
-  let clockTimer = null;
-  function startClocks(onZero) {
-    clearInterval(clockTimer);
-    const clocks = app.querySelectorAll("[data-countdown]");
-    if (!clocks.length) return;
-    let fired = false;
-    const tick = () => clocks.forEach(c => {
-      const left = +c.dataset.countdown - Date.now();
-      let s = Math.max(0, Math.floor(left / 1000));
-      const parts = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
-      c.querySelectorAll("b").forEach((b, i) => { const v = String(parts[i]).padStart(2, "0"); if (b.textContent !== v) b.textContent = v; });
-      if (left <= 0 && !fired && onZero) { fired = true; onZero(); }
-    });
-    tick(); clockTimer = setInterval(tick, 1000);
-  }
-
-  function wire(f) {
-    app.querySelectorAll(".cover img").forEach(img => {
-      const show = () => img.classList.add("loaded");
-      img.complete && img.naturalWidth ? show() : img.addEventListener("load", show, {once:true});
-    });
-    app.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(code); } catch (_) {}
-      const label = btn.textContent;
-      btn.textContent = "Copied ✓"; btn.classList.add("done");
-      setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1800);
-    }));
-    // The app may not be installed. Try the app first; if the page is still
-    // showing a moment later, go to the App Store. The code is copied either
-    // way so it can be pasted into Films › Join after installing.
-    app.querySelectorAll("[data-join]").forEach(a => a.addEventListener("click", e => {
-      e.preventDefault();
-      try { navigator.clipboard && navigator.clipboard.writeText(code); } catch (_) {}
-      if (!isIOS) { location.href = APP_STORE; return; }
-      const fallback = setTimeout(() => { location.href = APP_STORE; }, 1500);
-      const cancel = () => clearTimeout(fallback);
-      window.addEventListener("pagehide", cancel, {once:true});
-      document.addEventListener("visibilitychange", () => { if (document.hidden) cancel(); }, {once:true});
-      location.href = `filmcamera://join/${encodeURIComponent(code)}`;
-    }));
-    app.querySelectorAll("[data-webjoin]").forEach(b => b.addEventListener("click", () => openJoinSheet(f)));
-    startClocks();
-    const qrBox = document.getElementById("qr");
-    if (qrBox) {
-      const draw = () => {
-        if (!window.qrcode) return false;
-        const q = window.qrcode(0, "M"); q.addData(canWebJoin() ? pageLink : link); q.make();
-        const n = q.getModuleCount(); let d = "";
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-        qrBox.innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#0A0807"/></svg>`;
-        return true;
-      };
-      if (!draw()) window.addEventListener("load", draw, {once:true});
-    }
-  }
-
-  let layoutListener = null;
-  const mq = window.matchMedia("(min-width:900px)");
   function render(f) {
     if (!f) return renderLost();
-    document.title = `${f.title} · You're invited · Filmsera`;
-    // Phones get the invitation full-bleed plus "how it works"; desktops the mock-up.
-    const layout = () => {
-      if (mq.matches) { app.innerHTML = `<main class="stage"><div class="phone"><div class="screen">${invitationHTML(f)}</div></div>${deskHTML(f)}</main>`; }
-      else { app.innerHTML = `<main>${invitationHTML(f)}${howHTML(f)}</main>`; }
-      wire(f);
-    };
-    layout();
-    stopLayout();
-    layoutListener = () => layout();
-    mq.addEventListener ? mq.addEventListener("change", layoutListener) : mq.addListener(layoutListener);
-  }
-  function stopLayout() {
-    if (!layoutListener) return;
-    mq.removeEventListener ? mq.removeEventListener("change", layoutListener) : mq.removeListener(layoutListener);
-    layoutListener = null;
+    G.film = f;
+    const open = isOpen(f), n = shotsEach(f);
+    if (canWebJoin()) {
+      if (wasRemoved()) return renderStop(f, "removed");
+      if (f.ended) return renderStop(f, "ended");
+      if (f.hostOnly) return renderStop(f, "private");
+      if (f.full) return renderStop(f, "full");
+    }
+    const web = canWebJoin();
+    const say = open ? "The photos are open. Say who you are and look."
+      : `${n ? `${plural(n, "photo", "photos")} for you.` : "Take as many photos as you like."} ${looksWhen(f)}`;
+    const form = web ? `
+          <form id="join" novalidate>
+            <input class="field" name="name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" placeholder="Your name" aria-label="Your name" aria-describedby="jerr" required>
+            <div class="err" id="jerr" role="alert"></div>
+            <div class="act"><button class="go" type="submit">${open ? "See the photos" : "Take my camera"}</button></div>
+          </form>
+          <div class="und"><p class="fine">No account. By joining you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>`
+      : `<div class="act"><a class="go" href="${esc(link)}" data-app>${isIOS ? "Open in the app" : "Get the iPhone app"}</a></div><div class="und"></div>`;
+    const cap = Math.round(f.guestCap || 0), members = Math.max(1, Math.round(f.memberCount || 1));
+    show("invited", `${f.title} · You're invited · Filmsera`, `
+      <section class="step invited" aria-label="Invitation">
+        ${coverHTML(f)}${topInvite}
+        <div class="art">${camHTML(f)}</div>
+        <div class="end rise">
+          <p class="who">${f.hostName ? `${esc(f.hostName)} invites you to` : "You are invited to"}</p>
+          <h1 class="d" data-fit>${esc(f.title)}</h1>
+          <p class="p">${esc(say)}</p>
+          ${inApp && web ? `<div class="tip"><span>Better in ${BROWSER}: there your photos are kept until they are sent.</span><button type="button" data-copylink>Copy link</button></div>` : ""}
+          ${form}
+        </div>
+      </section>
+      <section class="more">
+        <h2>How it works</h2>
+        <ol class="rows">
+          <li><span class="n" aria-hidden="true">1</span><span class="w">Write your name<br><span class="p sm">No app and no account.</span></span></li>
+          <li><span class="n" aria-hidden="true">2</span><span class="w">${n ? `Take your ${plural(n, "photo", "photos")}` : "Take your photos"}<br><span class="p sm">Nobody sees them yet, not even you.</span></span></li>
+          <li><span class="n" aria-hidden="true">3</span><span class="w">Look together<br><span class="p sm">${open ? "They are open now." : f.revealAt ? `All photos open ${esc(onDay(f.revealAt))}.` : "All photos open at the same moment."}</span></span></li>
+          <li><span class="w">${cap ? `${members} of ${cap} people are in` : `${plural(members, "person is", "people are")} in`}</span></li>
+          <li><span class="w"><span class="p sm">Code of the party</span><br><span class="code">${esc(code)}</span></span><button class="link" type="button" data-copycode>Copy</button></li>
+        </ol>
+        <a class="badge" href="${APP_STORE}"><img src="/shots/app-store-badge.svg" alt="Download on the App Store" loading="lazy" width="144" height="48"></a>
+        <div class="foot"><a href="/">getfilmsera.cam</a>${legal}</div>
+      </section>`, f);
+    app.insertAdjacentHTML("beforeend", `<aside class="desk"><h1 class="d" role="presentation">Take your phone</h1><p class="p">Point its camera here and join in the browser. You can also go on at this computer.</p><div class="qr" id="qr" role="img" aria-label="QR code that opens this invitation on your phone"></div></aside>`);
+    wire();
+    const qr = document.getElementById("qr"), wide = window.matchMedia("(min-width:900px)");
+    const draw = () => { if (wide.matches && qr.isConnected && !qr.firstChild) drawQR(qr, web ? pageLink : link); };
+    draw(); if (wide.addEventListener) wide.addEventListener("change", draw);
+    const jf = document.getElementById("join"); if (jf) wireJoin(jf);
   }
 
-  /** state: falsy = unknown code, "offline", "rate" (429, N2) or "busy" (503). */
-  function renderLost(state) {
-    stopLayout();
-    const offline = state === "offline", limited = state === "rate", busy = state === "busy";
-    document.title = limited || busy ? "Try again in a few minutes · Filmsera" : "Invitation not found · Filmsera";
-    app.innerHTML = `
-      <main class="lost">
-        <div class="print rise" aria-hidden="true"><div><span class="mark"></span></div></div>
-        <h1 class="rise" style="animation-delay:.08s">${limited ? "Too many tries<br>from this network" : busy ? "Lots of guests<br>right now" : offline ? "We couldn't open<br>your invitation" : "This invitation<br>didn't develop"}</h1>
-        <p class="rise" style="animation-delay:.16s">${limited
-          ? "Too many tries from this network — wait a few minutes, then open the link again."
-          : busy ? "Lots of people are opening invitations at once. Wait a moment and try again."
-          : offline
-          ? "Check your connection and try again."
-          : (code ? `The code <b style="color:var(--cream);font-family:var(--mono)">${esc(code)}</b> doesn't match a Film. It may have a typo, or the Film has ended.` : "Enter the invite code your host shared with you.")}</p>
-        <form class="rise" style="animation-delay:.24s" id="codeForm" autocomplete="off">
-          <input name="code" maxlength="16" placeholder="INVITE CODE" aria-label="Invite code" autocapitalize="characters" spellcheck="false" value="" />
-          <button class="cta" type="submit">Open ${arrow}</button>
-        </form>
-        <div class="alt rise" style="animation-delay:.32s">New to Filmsera? <a href="${APP_STORE}">Get the app — it's free →</a></div>
-      </main>`;
-    document.getElementById("codeForm").addEventListener("submit", e => {
+  function wireJoin(form) {
+    const input = form.elements.namedItem("name"), err = form.querySelector(".err"), btn = form.querySelector(".go");
+    const bad = (msg, focus) => { err.textContent = msg; input.setAttribute("aria-invalid", "true"); btn.disabled = false; if (focus) input.focus(); };
+    input.addEventListener("input", () => { err.textContent = ""; input.removeAttribute("aria-invalid"); });
+    form.addEventListener("submit", async e => {
       e.preventDefault();
-      const v = e.target.code.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (!v) return;
-      location.href = explicitBackend && asked ? `/join.html?code=${v}&backend=${asked}` : `/join/${v}`;
+      if (btn.disabled) return;
+      const name = input.value.replace(/\s+/g, " ").trim();
+      if (!name) return bad("Type your name first.", true);
+      if (name.length > 40) return bad("Keep your name under 40 characters.", true);
+      err.textContent = ""; btn.disabled = true;
+      try {
+        // A 503 "busy" (many guests joining at once on one network) is retried quietly,
+        // and so is the platform's own 500 under burst load (FR1).
+        let res;
+        for (let attempt = 0; ; attempt++) {
+          res = await api("/web/join", { body: { code, name } });
+          if ((res.status !== 503 && res.status !== 500) || attempt >= 3) break;
+          await new Promise(r => setTimeout(r, 600 * (attempt + 1) + Math.random() * 600));
+        }
+        const { json } = res;
+        if (!json.ok) {
+          const stop = { full: "full", host_only: "private", ended: "ended" }[json.code];
+          if (stop) return renderStop(G.film, stop);
+          return bad(json.error || "That didn't work. Try again.");
+        }
+        session.set({ token: json.token, name: json.name, joinedAt: Date.now() });
+        G.token = json.token;
+        // Someone who joins after the opening goes straight to the photos.
+        if (json.film && json.film.status === "revealed") session.patch({ seen: true });
+        startGuest(json);
+      } catch (_) { bad("No connection. Try again when you have signal."); }
     });
   }
 
-  /** kind "ok" = the app's brass confirmation capsule. */
-  function toast(msg, ms = 4200, kind) {
-    document.querySelectorAll(".toast").forEach(t => { if (t.textContent === msg) t.remove(); });
+  /** Reasons why this browser can't join, each with its own page. */
+  function renderStop(f, why) {
+    f = f || {};
+    const title = f.title || "This party", who = host(f) === "The host" ? "the host" : host(f);
+    const S = {
+      full: ["This party is full", `Every place is taken. Ask ${who} to make room, then try again.`],
+      ended: ["This party is over", "Its photos are no longer online."],
+      gone: ["This party is gone", "It was deleted, so there is nothing left to open here."],
+      removed: ["You are not in this party any more", "The host took you off the list. Ask them if you think it was a mistake."],
+      expired: ["The browser link has ended", "It works for 90 days after the opening. If the photos are still online, you see them in the Filmsera app."],
+      private: ["Join in the app", `${host(f)} keeps this album private, so it only works in the Filmsera app.`],
+    }[why];
+    const appFirst = why === "private" || why === "expired";
+    mode = null;
+    show("stopped", `${S[0]} · Filmsera`, `
+      <section class="step invited">
+        ${coverHTML(f)}${topInvite}
+        <div class="art">${camHTML({ ...f, title })}</div>
+        <div class="end rise"><h1>${S[0]}</h1><p class="p">${esc(S[1])}</p>
+          <div class="act">${appFirst ? `<a class="go" href="${esc(link)}" data-app>${isIOS ? "Open in the app" : "Get the iPhone app"}</a>`
+            : why === "full" ? '<button class="go" type="button" data-again>Try again</button>' : `<a class="go" href="${APP_STORE}">Get the iPhone app</a>`}</div>
+          <div class="und"><button type="button" data-other>Type another code</button></div></div>
+      </section>`, f);
+    wire();
+    const again = app.querySelector("[data-again]"); if (again) again.addEventListener("click", () => { again.disabled = true; load(true); });
+    app.querySelector("[data-other]").addEventListener("click", () => renderLost("type"));
+  }
+
+  /** state: falsy = unknown code, "type", "offline", "rate" (429, N2) or "busy" (503). */
+  function renderLost(state) {
+    const again = state === "offline" || state === "rate" || state === "busy";
+    const [h, p] = state === "rate" ? ["Too many tries", "Too many tries from this network. Wait a few minutes, then try again."]
+      : state === "busy" ? ["Many guests at once", "Lots of people open their invitation right now. Try again in a moment."]
+      : state === "offline" ? ["No connection", "We could not load the invitation. Check your internet and try again."]
+      : state === "type" || !code ? ["Type the code", "It is on your invitation, or ask the host."]
+      : ["No party has this code", "It may have a typo, or the party was deleted. Look again, or ask the host."];
+    const wrong = !again && !!code && state !== "type";
+    show("stopped", `${h} · Filmsera`, `
+      <section class="step">${lensHTML(state === "type" || !code ? 2.4 : .8)}
+        <div class="top"><a class="home" href="/">Filmsera</a><span></span><span></span></div>
+        <div class="art"></div>
+        <div class="end rise"><h1>${h}</h1><p class="p" id="lostp">${p}</p>
+        ${again ? '<div class="act"><button class="go" type="button" data-again>Try again</button></div><div class="und"><button type="button" data-other>Type another code</button></div>'
+          : `<form id="codeForm" autocomplete="off"><input class="field big" style="margin-top:20px" name="code" maxlength="19" placeholder="Code" aria-label="Code of the party" aria-describedby="lostp" ${wrong ? 'aria-invalid="true"' : ""} autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" value="${wrong ? esc(code) : ""}">
+             <div class="act"><button class="go" type="submit">${wrong ? "Try again" : "Join"}</button></div></form><div class="und"><a href="${APP_STORE}">Get the iPhone app</a></div>`}</div>
+      </section>`);
+    const a = app.querySelector("[data-again]"); if (a) a.addEventListener("click", () => { a.disabled = true; load(); });
+    const o = app.querySelector("[data-other]"); if (o) o.addEventListener("click", () => renderLost("type"));
+    const cf = document.getElementById("codeForm");
+    if (cf) cf.addEventListener("submit", e => {
+      e.preventDefault();
+      const v = cf.elements.namedItem("code").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+      if (!v) return cf.elements.namedItem("code").focus();
+      if (v === code) return location.reload();
+      location.href = explicitBackend ? `/join.html?code=${v}${asked ? `&backend=${asked}` : ""}` : `/join/${v}`;
+    });
+    if (state === "offline") window.addEventListener("online", () => { if (view === "stopped") load(); }, { once: true });
+  }
+
+  function toast(msg, ms = 4200) {
+    document.querySelectorAll(".toast").forEach(t => t.remove());
     const el = document.createElement("div");
-    el.className = kind === "ok" ? "toast ok" : "toast"; el.setAttribute("role", "status"); el.textContent = msg;
+    el.className = "toast"; el.setAttribute("role", "status"); el.textContent = msg;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), ms);
   }
@@ -769,64 +776,8 @@
     get() { try { const s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s && typeof s.token === "string" ? s : null; } catch (_) { return null; } },
     set(s) { try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (_) {} },
     clear() { try { localStorage.removeItem(SKEY); } catch (_) {} },
+    patch(p) { const s = session.get(); if (s) session.set({ ...s, ...p }); },
   };
-
-  // ---------------------------------------------------------------- join sheet
-
-  function openJoinSheet(f) {
-    const prev = document.querySelector(".modal"); if (prev) prev.remove();
-    const m = document.createElement("div");
-    m.className = "modal";
-    m.innerHTML = `
-      <form class="panel" role="dialog" aria-modal="true" aria-labelledby="jn-h" novalidate>
-        <div class="eyebrow">${esc(f.title)}</div>
-        <h2 id="jn-h">What should we call you?</h2>
-        <p class="sub">Your name goes on your photos when the film develops.</p>
-        <input class="field" name="name" maxlength="40" autocomplete="nickname" placeholder="Your name" aria-label="Your name" required />
-        <div class="err" role="alert"></div>
-        <button class="cta" type="submit">Join ${arrow}</button>
-        <p class="fine">No account needed. By joining you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-        <button class="linkbtn" type="button" data-close>Not now</button>
-      </form>`;
-    const active = document.activeElement;
-    const opener = active && active.matches && active.matches("[data-webjoin]") ? active : app.querySelector("[data-webjoin]");
-    document.body.appendChild(m); setInert(true);
-    const form = m.querySelector("form"), input = form.name, err = form.querySelector(".err"), btn = form.querySelector(".cta");
-    const close = (restore = true) => {
-      m.remove(); setInert(false); document.removeEventListener("keydown", onKey);
-      if (restore && opener && opener.isConnected && opener.focus) opener.focus();
-    };
-    const onKey = e => { if (e.key === "Escape") close(); else trapTab(e, form); };
-    document.addEventListener("keydown", onKey);
-    m.addEventListener("click", e => { if (e.target === m) close(); });
-    m.querySelector("[data-close]").addEventListener("click", close);
-    setTimeout(() => input.focus(), 50);
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      const name = input.value.replace(/\s+/g, " ").trim();
-      if (!name) { err.textContent = "Type your name to join."; input.focus(); return; }
-      if (name.length > 40) { err.textContent = "Keep your name under 40 characters."; return; }
-      err.textContent = ""; btn.disabled = true;
-      try {
-        // A 503 "busy" (many guests joining at once on one network) is retried quietly.
-        let res;
-        for (let attempt = 0; ; attempt++) {
-          res = await api("/web/join", { body: { code, name } });
-          // 503 busy, or the platform's own 500 under burst load (FR1): retry quietly.
-          if ((res.status !== 503 && res.status !== 500) || attempt >= 3) break;
-          await new Promise(r => setTimeout(r, 600 * (attempt + 1) + Math.random() * 600));
-        }
-        const { json } = res;
-        if (!json.ok) { err.textContent = json.error || "Couldn't join. Try again."; btn.disabled = false; return; }
-        session.set({ token: json.token, name: json.name, joinedAt: Date.now() });
-        G.token = json.token;
-        close(false);
-        startGuest(json);
-      } catch (_) {
-        err.textContent = "No connection. Check your signal and try again."; btn.disabled = false;
-      }
-    });
-  }
 
   /** Keep Tab / Shift+Tab inside a dialog (F11). */
   function trapTab(e, root) {
@@ -1126,70 +1077,96 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     if ("shotsUsed" in j) G.shotsUsed = j.shotsUsed;
     if ("shotsLeft" in j) G.shotsLeft = j.shotsLeft;
     if ("canShoot" in j) G.canShoot = j.canShoot;
+    // Remembered, so a returning guest stands at the right step at once, even without a connection.
+    session.patch({ name: G.name, film: G.film, shotsUsed: G.shotsUsed, shotsLeft: G.shotsLeft, canShoot: G.canShoot });
   }
   const effectiveLeft = () => G.shotsLeft === null ? null : Math.max(0, G.shotsLeft - G.pending);
 
   /** The server said this token is done: bad (deleted film), expired, or removed by the host. */
-  const SESSION_END = { bad_token: "Your session ended. Join the film again.",
-    expired: "Browser access to this film has ended. Open it in the Filmsera app.",
-    removed: "The host removed you from this film." };
   const isSessionEnd = (status, j) => status === 401 || (j && (j.code === "removed" || j.code === "expired" || j.code === "bad_token"));
   function endSession(j) {
-    const codeName = (j && j.code) || "bad_token";
-    if (codeName === "removed") { try { localStorage.setItem(RKEY, "1"); } catch (_) {} }
-    session.clear(); stopCamera(); clearInterval(pollTimer); mode = null;
-    toast(SESSION_END[codeName] || SESSION_END.bad_token);
-    load(true);
+    const why = (j && j.code) || "bad_token", f = G.film;
+    if (why === "removed") { try { localStorage.setItem(RKEY, "1"); } catch (_) {} }
+    session.clear(); stopCamera(); clearInterval(pollTimer); mode = null; G.token = null;
+    if (why === "removed" || why === "expired") return renderStop(f, why);
+    // A deleted party answers like an unknown one. This guest was in it, so say what happened.
+    load(true, f);
   }
 
   async function refreshStatus() {
+    if (!G.token) return;
     try {
       const { status, json } = await api("/web/status", { token: G.token });
       if (isSessionEnd(status, json)) return endSession(json);
       if (!json.ok) return;
-      applyStatus(json);
-      if (G.film.status === "revealed" && mode !== "album") renderAlbum();
-      else if (mode === "camera") paintCounter();
-    } catch (_) { /* offline: keep showing what we have */ }
+      applyStatus(json); setOnline(true);
+      if (G.film.ended) return route();
+      if ((G.film.status === "revealed") !== (mode === "album")) return route();
+      if (mode === "camera") {
+        // The page was painted from what this phone remembers. Where the server knows better, go to the right step.
+        const left = effectiveLeft(), can = G.canShoot && left !== 0;
+        if (!G.canShoot && view !== "party") return renderParty();
+        if (view === "party" && can !== !!document.getElementById("opencam")) return renderParty();
+        if (view === "yours" && (left === 0 || G.shotsUsed > 0)) return route();
+        paintCounter(); paintParty();
+        const s = document.getElementById("opens"); if (s) s.textContent = opensLine(G.film);
+        if (G.film.revealAt) app.querySelectorAll("[data-countdown]").forEach(c => { c.dataset.countdown = G.film.revealAt; });
+      } else if (view === "albumpage") paintAlbumMeta();
+      else if (view === "ready") document.getElementById("nopen").textContent = openCount(G.film);
+    } catch (_) { setOnline(false); /* keep showing what we have */ }
+  }
+  let online = true;
+  function setOnline(on) { online = on; paintQueue(queueState); }
+
+  /** The one place that decides which step a guest stands on. */
+  function route() {
+    const s = session.get() || {}, f = G.film;
+    if (f.ended) { clearInterval(pollTimer); return renderStop(f, "ended"); }
+    if (f.status === "revealed") return s.seen ? renderAlbum() : renderReady();
+    if (!G.canShoot) return renderParty();
+    if (effectiveLeft() === 0) return renderFull();
+    if (!s.opened && G.shotsUsed + G.pending === 0) return renderYours();
+    return renderCamera();
   }
 
-  function startGuest(j) {
+  async function startGuest(j) {
     applyStatus(j);
-    stopLayout();
+    G.pending = (await store.list()).length;
     clearInterval(pollTimer);
     pollTimer = setInterval(refreshStatus, 30000);
     if (!startGuest.wired) { startGuest.wired = true; document.addEventListener("visibilitychange", () => { if (!document.hidden && G.token) refreshStatus(); }); }
-    if (G.film.status === "revealed") renderAlbum(); else renderCamera();
+    route();
     pump();
   }
 
+  /** Go on as the guest this browser remembers. False = there is nothing to go on with. */
   async function resume(s) {
     G.token = s.token; G.name = s.name || "";
+    const f = s.film, cached = f && { name: s.name, film: f, shotsUsed: s.shotsUsed || 0, shotsLeft: s.shotsLeft ?? null, canShoot: s.canShoot !== false };
+    // What we remember is still true unless the opening time has passed since: show it now, ask the server behind it.
+    if (cached && (f.status === "revealed" || !f.revealAt || f.revealAt > Date.now())) { await startGuest(cached); refreshStatus(); return true; }
+    let unreachable = false;
     try {
-      const { status, json } = await api("/web/status", { token: s.token });
-      if (isSessionEnd(status, json)) {
-        session.clear();
-        if (json && json.code === "removed") { try { localStorage.setItem(RKEY, "1"); } catch (_) {} }
-        if (json && json.code !== "bad_token") toast(SESSION_END[json.code] || SESSION_END.bad_token);
-        return false;
-      }
-      if (!json.ok) return false;
-      startGuest(json);
-      return true;
-    } catch (_) {
-      return false;
-    }
+      const { status, json } = await api("/web/status", { token: s.token, timeout: 12000 });
+      unreachable = status >= 500 || status === 429;
+      if (isSessionEnd(status, json)) { G.film = f || null; endSession(json); return true; }
+      if (json.ok) { await startGuest(json); return true; }
+    } catch (_) { unreachable = true; }
+    if (cached) { online = false; await startGuest(cached); return true; } // offline: the roll is still here
+    // Never the name form: joining again would take a second place and a new roll.
+    if (unreachable) { renderLost("offline"); return true; }
+    return false;
   }
 
-  // ---------------------------------------------------------------- camera view
+  // ---------------------------------------------------------------- your roll, the party, roll full
 
   function icsHref(f) {
     const stamp = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const e = v => String(v).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Filmsera//Web join//EN", "BEGIN:VEVENT",
       `UID:${code}-reveal@getfilmsera.cam`, `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(f.revealAt)}`, `DTEND:${stamp(f.revealAt + 30 * 60000)}`,
-      `SUMMARY:${e(`${f.title} develops on Filmsera`)}`, `DESCRIPTION:${e(`Everyone's photos appear at once. Open ${pageLink}`)}`, `URL:${pageLink}`,
-      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:${e(`${f.title} has developed`)}`, "END:VALARM",
+      `SUMMARY:${e(`${f.title}: the photos open`)}`, `DESCRIPTION:${e(`Everyone's photos open at once. Look here: ${pageLink}`)}`, `URL:${pageLink}`,
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:${e(`${f.title}: the photos are open`)}`, "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"];
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.map(foldIcs).join("\r\n"));
   }
@@ -1208,15 +1185,93 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     return out.join("\r\n ");
   }
 
-  /** "2h 59m left", like FilmCameraView.timeLeft. */
+  /** "2 h 59 min" until the opening. */
   function timeLeft(f) {
-    if (!f.revealAt) return "Develops when the host says";
     const s = Math.floor((f.revealAt - Date.now()) / 1000);
-    if (s <= 0) return "Developing…";
+    if (s <= 0) return "opening now";
     const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-    if (d >= 1) return `${d}d ${h}h left`;
-    if (h >= 1) return `${h}h ${m}m left`;
-    return `${Math.max(1, m)}m left`;
+    if (d >= 1) return `in ${plural(d, "day", "days")} ${h} h`;
+    if (h >= 1) return `in ${h} h ${m} min`;
+    return s < 60 ? `in ${s} s` : `in ${m} min`;
+  }
+  const opensLine = f => f.revealAt ? `Opens ${dayText(f.revealAt)}` : `Opens when ${host(f) === "The host" ? "the host" : host(f)} says`;
+  const calButton = f => `<a class="go" id="cal" href="${icsHref(f)}" download="filmsera-opening.ics">${icon("cal")}Add to calendar</a>`;
+
+  function renderYours() {
+    mode = "camera";
+    const f = G.film, n = shotsEach(f);
+    show("yours", `Your roll · ${f.title} · Filmsera`, `
+      <section class="step rolls"><div class="top"><span></span><span></span><span></span></div>
+        <div class="art"><div class="halo"></div>${canHTML(f)}</div>
+        <div class="end rise"><h1>This roll is yours</h1>
+          <p class="p">${n ? `${plural(n, "photo", "photos")}, no more.` : "Take as many as you like."} ${esc(opensLine(f).replace(/^Opens/, "They open"))}. Nobody sees them before, not even you.</p>
+          <div class="act"><button class="go" type="button" id="opencam">${icon("camera")}Open the camera</button></div>
+          <div class="und"><span>Your browser asks for the camera next</span></div></div>
+      </section>`, f);
+    wire();
+    document.getElementById("opencam").addEventListener("click", () => { session.patch({ opened: true }); renderCamera(); });
+  }
+
+  /** The strip that comes out of the roll: this guest's own photos, far too blurred to see, never more. */
+  function stripHTML() {
+    const used = G.shotsUsed + G.pending, tiny = (session.get() || {}).tiny || [];
+    if (!used) return "";
+    return `<div class="strip" aria-hidden="true">${Array.from({ length: Math.min(used, 7) }, (_, i) =>
+      `<div class="fr"><i style="${tiny[i] ? `background-image:url(${esc(tiny[i])})` : `background:radial-gradient(120% 90% at 35% 45%,${negColor(used - i)},#120d0a)`}"></i><b>${used - i}</b></div>`).join("")}</div>`;
+  }
+
+  function partyMore(f) {
+    return `<section class="more"><h2>The party</h2><div class="rows">
+        ${f.revealAt ? `<a href="${icsHref(f)}" download="filmsera-opening.ics" class="cal"><span class="w">Add to calendar<br><span class="p sm">${esc(opensLine(f))}</span></span>${icon("next")}</a>` : ""}
+        <button type="button" data-invite><span class="w">Invite people<br><span class="p sm">They scan a code or open your link.</span></span>${icon("next")}</button>
+        <div><span class="w"><span class="p sm">Code of the party</span><br><span class="code">${esc(code)}</span></span><button class="link" type="button" data-copycode>Copy</button></div>
+        <a href="${APP_STORE}"><span class="w">Get the iPhone app<br><span class="p sm">For a party of your own.</span></span>${icon("next")}</a></div>
+        <div class="foot">${legal}</div></section>`;
+  }
+
+  /** The page behind the camera: how many photos are in, when it opens, who to invite. */
+  function renderParty() {
+    mode = "camera"; stopCamera();
+    const f = G.film, left = effectiveLeft(), can = G.canShoot && left !== 0;
+    show("party", `${f.title} · Filmsera`, `
+      <section class="step rolls"><div class="top"><span></span><span></span><span></span></div><div class="queue" id="queue" role="status"></div>
+        <div class="art"><div class="halo"></div><div class="reel${G.shotsUsed + G.pending ? " out" : ""}">${canHTML(f)}${stripHTML()}</div></div>
+        <div class="end rise"><h1 class="d" data-fit>${esc(f.title)}</h1>
+          <p class="t"><span id="opens">${esc(opensLine(f))}</span>${f.revealAt ? `, <span data-countdown="${f.revealAt}">${esc(timeLeft(f))}</span>` : ""}</p>
+          <div class="duo"><div><b id="nphotos"></b><p class="p" id="lphotos"></p></div><div><b id="npeople"></b><p class="p" id="lpeople"></p></div></div>
+          <div class="act">${can ? `<button class="go" type="button" id="opencam">${icon("camera")}Take a photo</button>` : f.revealAt ? calButton(f) : `<button class="go" type="button" data-copylink>Copy link</button>`}<button class="ic" type="button" data-invite aria-label="Invite people">${icon("invite")}</button></div>
+          <div class="und"><span id="lefttext"></span></div></div>
+      </section>${partyMore(f)}`, f);
+    wire(); paintParty(); paintQueue();
+    const b = document.getElementById("opencam"); if (b) b.addEventListener("click", () => { session.patch({ opened: true }); renderCamera(); });
+  }
+  function paintParty() {
+    const a = document.getElementById("nphotos"); if (!a) return;
+    const f = G.film, mine = G.shotsUsed + G.pending, n = Math.max(f.shotCount || 0, G.shotsUsed), m = Math.max(1, f.memberCount || 1);
+    a.textContent = n; document.getElementById("lphotos").textContent = n === 1 ? "photo hidden" : "photos hidden";
+    document.getElementById("npeople").textContent = m; document.getElementById("lpeople").textContent = m === 1 ? "person" : "people";
+    const left = effectiveLeft(), total = shotsEach(f);
+    document.getElementById("lefttext").textContent = !G.canShoot ? (f.hostOnly ? "The host keeps this album private now" : "This party takes no more photos")
+      : left === null ? `${plural(mine, "photo", "photos")} from you` : left === 0 ? "Your roll is full" : `${left} of your ${total} left`;
+  }
+
+  function renderFull() {
+    mode = "camera"; stopCamera();
+    const f = G.film, n = G.shotsUsed + G.pending;
+    show("rollfull", `Your roll is full · ${f.title} · Filmsera`, `
+      <section class="step rolls"><div class="top"><button class="ic" type="button" id="toparty" aria-label="The party">${icon("x")}</button><span></span><span></span></div><div class="queue" id="queue" role="status"></div>
+        <div class="art"><div class="halo"></div><div class="reel out">${canHTML(f)}${stripHTML()}</div></div>
+        <div class="end rise"><h1 class="d">That was<br>your last one</h1><p class="p" id="fulltext"></p>
+          <div class="act">${f.revealAt ? calButton(f) : '<button class="go" type="button" data-copylink>Copy link</button>'}</div>
+          <div class="und">${f.revealAt ? '<button type="button" data-copylink>Copy link</button>' : `<button type="button" data-party>See the party</button>`}</div></div>
+      </section>${partyMore(f)}`, f);
+    wire(); paintFull(); paintQueue();
+    app.querySelectorAll("#toparty,[data-party]").forEach(b => b.addEventListener("click", renderParty));
+  }
+  function paintFull() {
+    const p = document.getElementById("fulltext"); if (!p) return;
+    const n = G.shotsUsed + G.pending, f = G.film;
+    p.textContent = `${G.pending ? `${G.shotsUsed} of ${n} are sent, the rest still ${G.pending === 1 ? "waits" : "wait"} here.` : n === 1 ? "Your photo is on the roll." : `All ${n} are on the roll.`} ${looksWhen(f)} Come back with the same link.`;
   }
 
   // ---- Feel: shutter sound, haptics (as the app's per-camera sound/haptic).
@@ -1241,7 +1296,9 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
         hapticSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">';
         document.body.appendChild(hapticSwitch);
       }
-      hapticSwitch.click();
+      const had = document.activeElement; hapticSwitch.click();
+      // The switch takes the focus in Safari: give it back, or a screen reader loses its place.
+      if (had && had !== document.activeElement) { if (had === document.body) document.activeElement.blur(); else had.focus({ preventScroll: true }); }
     } catch (_) {}
   }
 
@@ -1260,217 +1317,132 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     return `rgb(${Math.round((r + m) * 255)},${Math.round((g + m) * 255)},${Math.round((b + m) * 255)})`;
   }
 
+  // ---------------------------------------------------------------- camera
+
+  const topCam = f => `<div class="top"><button class="ic" id="info" type="button" aria-label="The party: when it opens, invite people">${icon("back")}</button>
+      <div class="mid"><h1>${esc(f.title)}</h1><p id="opens">${esc(opensLine(f))}</p></div>
+      <button class="ic" id="torch" type="button" aria-label="Flash" aria-pressed="false" hidden>${icon("noflash")}</button></div>
+      <div class="queue" id="queue" role="status"></div>`;
+  const fileInput = '<input id="file" type="file" accept="image/*" capture="environment" hidden aria-label="Photo">';
+
   function renderCamera() {
     mode = "camera";
     const f = G.film, look = lookOf(f);
-    document.title = `${f.title} · Filmsera`;
-    const revealNote = f.revealAt
-      ? `<div class="develop"><div class="label">Develops<strong>${esc(developsText(f.revealAt))}</strong></div>
-          <div class="clock" data-countdown="${f.revealAt}">${["D","H","M","S"].map(u => `<div class="unit"><b>--</b><i>${u}</i></div>`).join("")}</div>
-          <div class="label note">Come back at ${esc(new Date(f.revealAt).toLocaleString(undefined, {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}))} to see everyone's photos.</div>
-          <a class="cal" href="${icsHref(f)}" download="filmsera-reveal.ics">${ICON.cal}Add to calendar</a></div>`
-      : `<div class="develop"><div class="label note">The host develops this film. Come back to this page to see everyone's photos.</div></div>`;
-    app.innerHTML = `
-      <main class="guest cam-mode">
-        <section class="cam" id="cam" aria-label="Camera">
-          <div class="g-top">
-            <button class="hdr-btn" id="info" type="button" aria-label="Film details and reveal time">${ICON.down}</button>
-            <div class="g-head"><h1 class="g-title">${esc(f.title)}</h1>
-              <div class="g-sub"><span class="chip">${esc(G.name)}</span><span aria-hidden="true"> · </span><span id="tleft">${esc(timeLeft(f))}</span></div></div>
-            <button class="hdr-btn tile-btn" id="qrbtn" type="button" aria-label="Invite people" aria-haspopup="dialog">${ICON.qr}</button>
-          </div>
-          <div class="vf-wrap"><div class="vf" id="vf" style="--ar:${outAspect(look).toFixed(4)}">
-            <video id="video" playsinline muted autoplay aria-label="Camera viewfinder"></video>
-            <canvas id="vfgl" aria-hidden="true"></canvas>
-            <div class="msg" id="vfmsg"><span class="mark"></span><span>Starting the camera…</span></div>
-            <div class="queue" id="queue" aria-live="polite"></div>
-            <div class="hint" id="hint" aria-live="polite"></div>
-            <div class="blink${look.h === "instant" ? " white" : ""}" id="flash"></div>
-          </div></div>
-          <div class="ctrl empty">
-            <button class="icon-btn" id="torch" type="button" aria-label="Flash" aria-pressed="false" hidden>${ICON.boltOff}</button>
-            <div class="zoom" id="zoom" role="group" aria-label="Zoom" hidden></div>
-            <button class="icon-btn" id="flip" type="button" aria-label="Switch camera, front or back" hidden>${ICON.flip}</button>
-          </div>
-          <div class="deck">
-            <div class="tile counter" id="count"></div>
-            <button class="shutter" id="shutter" type="button" aria-label="Take a photo"></button>
-            <button class="tile sealed" id="sealedTile" type="button">${ICON.photo}<span class="pip" aria-hidden="true"></span></button>
-          </div>
-          <input id="file" type="file" accept="image/*" capture="environment" hidden />
-        </section>
-        <section class="details" id="details" aria-label="Film details" tabindex="-1">
-          <div class="d-card"><div class="eyebrow">Your roll · sealed</div>
-            <div class="negs" id="negs" aria-hidden="true"></div>
-            <p class="d-note" id="rollnote"></p></div>
-          ${revealNote}
-          <p class="fine">Your shots stay sealed, like a real disposable. Nobody sees them, you included, until the film develops.</p>
-          <div class="d-foot">
-            <a class="btn2" href="${APP_STORE}">Get the iPhone app</a>
-            <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
-          </div>
-        </section>
-      </main>`;
-    startClocks(() => { // reveal time reached: the server flips it; poll until it does
-      let n = 0; const t = setInterval(() => { if (mode !== "camera" || ++n > 24) return clearInterval(t); refreshStatus(); }, 5000);
-      refreshStatus();
-    });
-    clearInterval(renderCamera.tl);
-    renderCamera.tl = setInterval(() => { const el = document.getElementById("tleft"); if (!el || mode !== "camera") return clearInterval(renderCamera.tl); el.textContent = timeLeft(G.film); }, 15000);
-    wireShutter(document.getElementById("shutter"));
+    if (renderCamera.refused) return renderNoCam(renderCamera.refused);
+    show("shoot", `${f.title} · Filmsera`, `
+      <section class="step camera" id="cam" aria-label="Camera">${topCam(f)}
+        <div class="vf" id="vf">
+          <div class="frame" id="frame" style="--ar:${outAspect(look).toFixed(4)}"><video id="video" playsinline muted autoplay aria-label="What the camera sees"></video><canvas id="vfgl" aria-hidden="true"></canvas></div>
+          <div class="msg" id="vfmsg">Starting the camera…</div>
+          <div class="hint" id="hint" role="status"></div>
+          <div class="zoom" id="zoom" role="group" aria-label="Zoom" hidden></div>
+          <div class="blink${look.h === "instant" ? " white" : ""}" id="flash"></div></div>
+        <div class="cbar"><div class="ctr" id="count"></div><button class="shut" id="shutter" type="button" aria-label="Take a photo"></button><button class="lastp" id="lastp" type="button"></button></div>
+        <div class="und"><button class="ic" type="button" data-invite aria-label="Invite people">${icon("invite")}</button><span class="name">${esc(G.name)}</span><button class="ic" id="flip" type="button" aria-label="Turn the camera, front or back" hidden>${icon("flip")}</button></div>
+        ${fileInput}
+      </section>`, f);
+    wire(); wireShutter(document.getElementById("shutter"));
     document.getElementById("flip").addEventListener("click", () => { haptic("soft"); facing = facing === "environment" ? "user" : "environment"; zoomNow = 1; startCamera(); });
     document.getElementById("torch").addEventListener("click", e => {
       torchOn = !torchOn; haptic("select");
       e.currentTarget.classList.toggle("on", torchOn); e.currentTarget.setAttribute("aria-pressed", String(torchOn));
-      e.currentTarget.innerHTML = torchOn ? ICON.boltOn : ICON.boltOff;
+      e.currentTarget.innerHTML = icon(torchOn ? "flash" : "noflash");
     });
-    const toDetails = () => { haptic("soft"); const d = document.getElementById("details"); d.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); d.focus({ preventScroll: true }); };
-    document.getElementById("info").addEventListener("click", toDetails);
-    document.getElementById("sealedTile").addEventListener("click", toDetails);
-    document.getElementById("qrbtn").addEventListener("click", () => { haptic("soft"); openInviteSheet(); });
+    ["info", "lastp"].forEach(id => document.getElementById(id).addEventListener("click", () => { haptic("soft"); renderParty(); }));
     document.getElementById("file").addEventListener("change", onFile);
-    wireViewfinder(document.getElementById("vf"));
-    paintCounter(); paintQueue();
+    wireViewfinder(document.getElementById("frame"));
+    paintCounter(); paintQueue(); paintLast();
     startCamera();
-    try { if (!localStorage.getItem("filmsera.webjoin.hint")) { localStorage.setItem("filmsera.webjoin.hint", "1"); setTimeout(() => hint("Tap the shutter to take a photo"), 900); } } catch (_) {}
   }
 
-  /** The invite sheet behind the QR button (the app's InviteSheet): code, QR, copy. */
+  /** No live camera here: the phone's own camera takes the photo, the rest stays the same. */
+  function renderNoCam(why) {
+    renderCamera.refused = why; stopCamera(); mode = "camera";
+    const f = G.film, denied = why === "denied";
+    show("nocam", `${f.title} · Filmsera`, `
+      <section class="step" id="cam">${lensHTML(1.1)}${topCam(f)}
+        <div class="art"></div>
+        <div class="end rise"><h1>No camera here,<br>no problem</h1>
+          <p class="p">${inApp ? `Take the photo with your phone's own camera. Or open this link in ${BROWSER}, there the camera works on this page.`
+            : denied ? "Take the photo with your phone's own camera. It goes on your roll just the same." : `This browser can't show the camera. Take the photo with your phone's own camera, or open the link in ${BROWSER}.`}</p>
+          <div class="act"><button class="go" id="shutter" type="button">${icon("camera")}Take a photo</button></div>
+          <div class="und wide"><span id="lefttext2"></span>${inApp ? '<button type="button" data-copylink>Copy link</button>' : '<button type="button" id="retrycam">Try the camera again</button>'}</div></div>
+        ${fileInput}<div class="blink" id="flash"></div>
+      </section>`, f);
+    wire(); paintCounter(); paintQueue();
+    document.getElementById("shutter").addEventListener("click", onShutter);
+    document.getElementById("info").addEventListener("click", renderParty);
+    document.getElementById("file").addEventListener("change", onFile);
+    const r = document.getElementById("retrycam"); if (r) r.addEventListener("click", () => { renderCamera.refused = null; renderCamera(); });
+  }
+
   function openInviteSheet() {
-    const prev = document.querySelector(".modal"); if (prev) prev.remove();
-    const m = document.createElement("div");
-    m.className = "modal";
-    m.innerHTML = `
-      <div class="panel qrsheet" role="dialog" aria-modal="true" aria-labelledby="iv-h">
-        <div class="eyebrow">${esc(G.film.title)}</div>
-        <h2 id="iv-h">Invite people</h2>
-        <p class="sub">They scan this to join from any phone — in the browser or the Filmsera app.</p>
-        <div class="qr" id="ivqr" role="img" aria-label="QR code for this film's invite link"></div>
-        <div class="code"><div><div class="k">INVITE CODE</div><div class="v">${esc(code)}</div></div>
-          <button class="copy" type="button" data-copylink>Copy link</button></div>
-        <button class="linkbtn" type="button" data-close>Done</button>
-      </div>`;
-    const opener = document.getElementById("qrbtn"); // WebKit doesn't focus clicked buttons (QA F2)
-    document.body.appendChild(m); setInert(true);
-    const panel = m.querySelector(".panel");
-    const close = () => { m.remove(); setInert(false); document.removeEventListener("keydown", onKey); if (opener && opener.isConnected && opener.focus) opener.focus(); };
-    const onKey = e => { if (e.key === "Escape") close(); else trapTab(e, panel); };
-    document.addEventListener("keydown", onKey);
+    haptic("soft");
+    const f = G.film, m = document.createElement("div"); m.className = "modal";
+    m.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-labelledby="iv-h"><h2 id="iv-h">Invite people</h2><p class="p">They scan this with any phone, no app needed.</p>
+        <div class="qr" role="img" aria-label="QR code with the link to ${esc(f.title)}"></div>
+        <div class="end"><div class="act"><button class="go" type="button" data-link>Copy link</button></div><div class="und"><button type="button" data-close>Close</button></div></div></div>`;
+    const close = openLayer(m);
     m.addEventListener("click", e => { if (e.target === m) close(); });
     m.querySelector("[data-close]").addEventListener("click", close);
-    const share = pageLink;
-    m.querySelector("[data-copylink]").addEventListener("click", async e => {
-      const b = e.currentTarget;
-      try { await navigator.clipboard.writeText(share); } catch (_) {}
-      b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy link"; b.classList.remove("done"); }, 1800);
-    });
-    const draw = () => {
-      if (!window.qrcode) return false;
-      const q = window.qrcode(0, "M"); q.addData(share); q.make();
-      const n = q.getModuleCount(); let d = "";
-      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
-      m.querySelector("#ivqr").innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="#0A0807"/></svg>`;
-      return true;
-    };
-    if (!draw()) window.addEventListener("load", draw, { once: true });
-    setTimeout(() => m.querySelector("[data-close]").focus(), 50);
+    m.querySelector("[data-link]").addEventListener("click", e => copy(pageLink, e.currentTarget, "Link copied"));
+    drawQR(m.querySelector(".qr"), pageLink);
+    setTimeout(() => { const b = m.querySelector("[data-link]"); if (b.isConnected) b.focus(); }, 50);
   }
 
-  /** Rolling frame counter (FrameCounterTile): the number large, its neighbours ghosted and clipped. */
-  function paintRoll(el, value, text, spoken) {
-    let track = el.querySelector(".track"), label = el.querySelector(".sr");
-    if (!track) {
-      el.innerHTML = `<div class="track" aria-hidden="true"></div><span class="sr"></span>`;
-      track = el.querySelector(".track"); label = el.querySelector(".sr");
-      el.setAttribute("role", "img");
-    }
-    label.innerHTML = text;
-    el.setAttribute("aria-label", spoken);
+  /** The counter on the camera: the number of photos left, sliding by one with each photo. */
+  function paintRoll(el, value, spoken) {
+    el.setAttribute("role", "img"); el.setAttribute("aria-label", spoken);
     const prev = el.dataset.v === undefined ? null : +el.dataset.v;
     if (prev === value) return;
-    track.innerHTML = [value - 1, value, value + 1] // the app shows one neighbour each side
-      .map((n, i) => `<span class="${i === 1 ? "cur" : ""}">${n >= 0 ? n : "\u2007"}</span>`).join("");
-    const centre = i => { const c = track.children[i]; return c.offsetLeft + c.offsetWidth / 2; };
-    const place = () => { track.style.left = `${el.clientWidth / 2 - centre(1)}px`; };
-    place();
-    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(place);
-    if (prev !== null && !reduced) {
-      const dir = Math.sign(value - prev); // the old number sits one step that way in the new strip
-      track.style.transition = "none"; track.style.transform = `translateX(${centre(1) - centre(1 - dir)}px)`;
-      void track.offsetWidth;
-      track.style.transition = ""; track.style.transform = "";
-    }
     el.dataset.v = value;
+    el.innerHTML = `<div class="track">${[value + 1, value, value - 1].map((n, i) => `<span class="${i === 1 ? "cur" : ""}">${n >= 0 ? n : ""}</span>`).join("")}</div>`;
+    if (prev !== null && !reduced && el.firstChild.animate) el.firstChild.animate([{ transform: `translateX(${value < prev ? 38 : -38}px)` }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.22,.8,.24,1)" });
   }
 
-  let rollWasOpen = false;
   function paintCounter() {
-    const el = document.getElementById("count"); if (!el) return;
-    const left = effectiveLeft();
-    const total = G.film.shotsPerPerson > 0 ? G.film.shotsPerPerson : null;
-    const taken = G.shotsUsed + G.pending;
-    paintRoll(el, left === null ? taken : left, left === null
-      ? `<b>${String(taken).padStart(2, "0")}</b><span>shots taken</span>`
-      : `<b>${String(left).padStart(2, "0")}</b><span>${left === 1 ? "shot" : "shots"} left</span>`,
-      left === null ? `${taken} ${taken === 1 ? "shot" : "shots"} taken` : `${left} ${left === 1 ? "shot" : "shots"} left`);
-    const shutter = document.getElementById("shutter");
-    const done = (left === 0) || !G.canShoot;
-    if (shutter) { shutter.disabled = done; shutter.setAttribute("aria-label", done ? "No shots left" : (left === null ? "Take a photo for this film" : `Take a photo, ${left} ${left === 1 ? "shot" : "shots"} left`)); }
-    const negs = document.getElementById("negs");
-    if (negs) {
-      const n = Math.min(taken, 60), have = negs.children.length;
-      if (have !== n) negs.innerHTML = Array.from({ length: n }, (_, i) =>
-        `<span class="neg${i >= G.shotsUsed ? " pending" : ""}" style="background:radial-gradient(120% 90% at 35% 55%,${negColor(i)},#070605)"></span>`).join("");
-      else [...negs.children].forEach((s, i) => s.classList.toggle("pending", i >= G.shotsUsed));
+    const left = effectiveLeft(), taken = G.shotsUsed + G.pending;
+    const spoken = left === null ? `${plural(taken, "photo", "photos")} taken` : `${plural(left, "photo", "photos")} left`;
+    const el = document.getElementById("count"); if (el) paintRoll(el, left === null ? taken : left, spoken);
+    const t = document.getElementById("lefttext2"); if (t) t.textContent = spoken;
+    const shutter = document.getElementById("shutter"), done = left === 0 || !G.canShoot;
+    if (shutter) { shutter.disabled = done; shutter.setAttribute("aria-label", done ? "No photos left" : `Take a photo, ${spoken}`); }
+    const last = document.getElementById("lastp"); if (last) last.setAttribute("aria-label", `Your roll, ${plural(taken, "photo", "photos")}, hidden until it opens`);
+    paintFull();
+    if (view === "rollfull" && !done) return renderParty(); // the host gave more photos, or removed one
+    if (done && left === 0 && (view === "shoot" || view === "nocam") && !paintCounter.t) {
+      stopCamera(true); sound("roll_finished"); haptic("instant");
+      paintCounter.t = setTimeout(() => { paintCounter.t = 0; if ((view === "shoot" || view === "nocam") && effectiveLeft() === 0) renderFull(); }, 850);
     }
-    const note = document.getElementById("rollnote");
-    if (note) note.textContent = taken === 0
-      ? (total ? `${total} shots on your roll. Nobody sees them, you included, until the film develops.` : "Nobody sees your shots, you included, until the film develops.")
-      : `${taken} ${taken === 1 ? "shot" : "shots"} in ${G.film.title}${total ? ` · ${Math.max(0, total - taken)} left` : ""}. Photos stay hidden until the reveal.`;
-    const tile = document.getElementById("sealedTile");
-    if (tile) tile.setAttribute("aria-label", `Your roll, ${taken} ${taken === 1 ? "shot" : "shots"}, hidden until the reveal`);
-    const cam = document.getElementById("cam");
-    if (cam) cam.classList.toggle("done", !!done);
-    if (!done && left !== 0) rollWasOpen = true;
-    if (done && left === 0) {
-      const msg = document.getElementById("vfmsg");
-      stopCamera();
-      if (msg) {
-        if (rollWasOpen && !msg.classList.contains("done")) { sound("roll_finished"); haptic("instant"); }
-        rollWasOpen = false;
-        msg.style.display = "flex"; msg.classList.add("done");
-        const n = G.shotsUsed + G.pending;
-        msg.innerHTML = `<span class="mark"></span><h2>You're out of shots</h2><p>${n} ${n === 1 ? "shot" : "shots"} in ${esc(G.film.title)}.<br>Photos stay hidden until reveal.</p><button class="pill" type="button" data-details>See when it develops</button>`;
-        msg.querySelector("[data-details]").addEventListener("click", () => document.getElementById("info").click());
-      }
-    }
+  }
+  function paintLast(fresh) {
+    const el = document.getElementById("lastp"); if (!el) return;
+    const tiny = ((session.get() || {}).tiny || [])[0], taken = G.shotsUsed + G.pending;
+    el.innerHTML = taken ? `<i style="${tiny ? `background-image:url(${esc(tiny)})` : `background:radial-gradient(120% 90% at 35% 45%,${negColor(taken)},#120d0a)`}"></i>` : "";
+    el.classList.toggle("new", !!fresh);
   }
 
-  let unsaved = 0; // pending shots this browser could NOT persist (memory only)
-  const keepOpen = n => n === 1
-    ? "We can't keep this shot if you close the page — keep it open until it uploads."
-    : "We can't keep these shots if you close the page — keep it open until they upload.";
+  let unsaved = 0; // pending photos this browser could NOT keep (memory only)
+  let queueState, sending = false;
+  /** One slim line: what waits, and what to do. "Sent" is only said after the server confirmed every photo. */
   function paintQueue(state) {
+    queueState = state;
     const q = document.getElementById("queue"); if (!q) return;
-    const warn = state === "offline" || unsaved > 0;
+    const n = G.pending, off = !online || navigator.onLine === false, stuck = off || state === "offline";
+    let text = "", warn = false, ok = false;
+    if (n > 0) {
+      sending = true; warn = stuck || unsaved > 0;
+      if (unsaved > 0) text = `${off ? "Offline" : "Sending"} · keep this page open, ${n === 1 ? "1 photo is" : `${n} photos are`} only here`;
+      else if (off) text = `Offline · ${n} waiting. Come back when online`;
+      else if (stuck) text = `${n} waiting · we try again, keep this page open`;
+      else text = `Sending ${plural(n, "photo", "photos")}…`;
+    } else if (sending) { sending = false; text = "All your photos are sent"; ok = true; if (view === "albumpage") { albumCursor = null; albumDone = false; loadAlbum(); } }
+    else if (off) { text = "Offline · you can still take photos"; warn = true; }
+    else if (q.classList.contains("ok")) return;
     q.classList.toggle("warn", warn);
-    const tile = document.getElementById("sealedTile");
-    if (tile) { tile.classList.toggle("busy", G.pending > 0 && !warn); tile.classList.toggle("warn", G.pending > 0 && warn); }
-    const set = (text, ok) => {
-      if (q.textContent !== text) { q.textContent = text; q.classList.remove("ok"); if (ok) { void q.offsetWidth; q.classList.add("ok"); } }
-    };
-    if (G.pending === 0) { set(G.shotsUsed && mode === "camera" ? "All shots saved ✓" : "", true); return; }
-    const n = G.pending, shots = n === 1 ? "shot" : "shots";
-    if (unsaved > 0) {
-      set(state === "offline"
-        ? `Waiting for a connection. ${keepOpen(n)}`
-        : `Uploading ${n} ${shots}… ${keepOpen(n)}`);
-      return;
-    }
-    set(state === "offline"
-      ? `${n} ${n === 1 ? "shot is" : "shots are"} saved on this phone — will upload when you're back online`
-      : `Saving ${n} ${shots}…`);
+    if (q.textContent !== text) { q.classList.remove("ok"); q.textContent = text; if (ok) { void q.offsetWidth; q.classList.add("ok"); } }
   }
+  window.addEventListener("offline", () => setOnline(false));
   // Warn before leaving while a shot exists only in memory.
   window.addEventListener("beforeunload", e => { if (unsaved > 0) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -1484,33 +1456,30 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
   }
   async function startViewfinder(v) {
     stopViewfinder();
-    const vf = document.getElementById("vf"), canvas = document.getElementById("vfgl");
-    if (!vf || !canvas) return;
+    const frameEl = document.getElementById("frame"), canvas = document.getElementById("vfgl");
+    if (!frameEl || !canvas) return;
     if (!vfR || vfR.canvas !== canvas || vfR.r.lost) { const r = makeRenderer(canvas, false); vfR = r ? { r, canvas } : null; }
-    if (!vfR) { vf.classList.remove("gl"); return; }
     const id = lookIdOf(G.film), look = LOOKS[id];
-    try { vfR.r.setLut(id, await withTimeout(loadLut(id), 6000)); } catch (_) { vf.classList.remove("gl"); return; }
+    let gl = !!vfR;
+    if (gl) { try { vfR.r.setLut(id, await withTimeout(loadLut(id), 6000)); } catch (_) { gl = false; } }
+    if (!gl) frameEl.classList.remove("gl");
     let last = 0;
     const frame = now => {
-      if (mode !== "camera" || !stream || !v.videoWidth) { vf.classList.remove("gl"); return; }
+      if (view !== "shoot" || !stream || !v.videoWidth) { frameEl.classList.remove("gl"); return; }
       if (now - last > 30) { // ≤ ~30 fps keeps phones cool
         last = now;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        let w = Math.round(vf.clientWidth * dpr), h = Math.round(vf.clientHeight * dpr);
-        const k = Math.min(1, 1280 / Math.max(w, h, 1)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
-        try { vfR.r.draw(v, w, h, coverCrop(v.videoWidth, v.videoHeight, w / h), look, facing === "user"); vf.classList.add("gl"); }
-        catch (_) { vf.classList.remove("gl"); return; }
+        if (gl) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          let w = Math.round(frameEl.clientWidth * dpr), h = Math.round(frameEl.clientHeight * dpr);
+          const k = Math.min(1, 1280 / Math.max(w, h, 1)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+          try { vfR.r.draw(v, w, h, coverCrop(v.videoWidth, v.videoHeight, w / h), look, facing === "user"); frameEl.classList.add("gl"); }
+          catch (_) { frameEl.classList.remove("gl"); gl = false; }
+        }
       }
       if (v.requestVideoFrameCallback) vfVideoCb = v.requestVideoFrameCallback(frame);
       else vfRaf = requestAnimationFrame(frame);
     };
     if (v.requestVideoFrameCallback) vfVideoCb = v.requestVideoFrameCallback(frame); else vfRaf = requestAnimationFrame(frame);
-  }
-
-  /** Collapse the flash · zoom · flip row when this browser offers none of them. */
-  function syncCtrl() {
-    const row = document.querySelector(".ctrl"); if (!row) return;
-    row.classList.toggle("empty", [...row.children].every(el => el.hidden));
   }
 
   function setupTrackControls() {
@@ -1534,7 +1503,6 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     };
     setZoom.paint = paint;
     if (stops.length >= 2) { if (zoomNow !== 1) setZoom(zoomNow); paint(); }
-    syncCtrl();
   }
   async function setZoom(zv) {
     const box = document.getElementById("zoom");
@@ -1570,41 +1538,43 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     });
   }
 
-  function stopCamera() {
-    stopViewfinder(); track = null;
+  /** `still` keeps the last picture on screen (the roll has just run out). */
+  function stopCamera(still) {
+    stopViewfinder(); track = null; camRun++;
+    const v = document.getElementById("video");
+    if (still && v) { try { v.pause(); } catch (_) {} }
     if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-    const v = document.getElementById("video"); if (v) v.srcObject = null;
-    const vf = document.getElementById("vf"); if (vf) vf.classList.remove("gl");
+    if (!still && v) v.srcObject = null;
   }
 
+  let camRun = 0;
   async function startCamera() {
     stopCamera();
+    const run = camRun;
     const msg = document.getElementById("vfmsg"), v = document.getElementById("video"), flip = document.getElementById("flip");
     if (!v || effectiveLeft() === 0) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) return fallback("This browser can't show a live viewfinder.");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) return renderNoCam("none");
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+      const got = await navigator.mediaDevices.getUserMedia({ audio: false,
         // ~1920 long edge: every frame is uploaded to the GPU for the graded
         // viewfinder, and 2560×1920 (5 MP × 30 fps) is too heavy for mid-range phones.
         video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
-      if (mode !== "camera") return stopCamera();
+      if (run !== camRun || view !== "shoot") { got.getTracks().forEach(t => t.stop()); return; } // left while the browser was asking
+      stream = got;
       v.srcObject = stream; v.classList.toggle("mirror", facing === "user");
       await v.play().catch(() => {});
-      msg.style.display = "none";
+      msg.hidden = true;
       setupTrackControls();
       startViewfinder(v);
+      try { if (!localStorage.getItem("filmsera.webjoin.hint")) { localStorage.setItem("filmsera.webjoin.hint", "1"); setTimeout(() => hint("Tap the round button to take a photo"), 700); } } catch (_) {}
+      // The phone took the camera away (a call, another app): start it again when the guest is back.
+      got.getVideoTracks()[0].addEventListener("ended", () => { if (stream === got && view === "shoot") { if (document.hidden) document.addEventListener("visibilitychange", startCamera, { once: true }); else startCamera(); } });
       try {
         const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
         flip.hidden = cams.length < 2;
       } catch (_) { flip.hidden = true; }
-      syncCtrl();
     } catch (e) {
-      fallback(e && e.name === "NotAllowedError" ? "Camera access is off for this page." : "The camera isn't available here.");
-    }
-    function fallback(why) {
-      stream = null; flip.hidden = true; syncCtrl();
-      msg.style.display = "flex";
-      msg.innerHTML = `<span class="mark"></span><span>${esc(why)}<br>Tap the shutter to take a photo with your phone's camera.</span>`;
+      if (run === camRun && view === "shoot") renderNoCam(e && e.name === "NotAllowedError" ? "denied" : "none");
     }
   }
 
@@ -1620,7 +1590,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       const sn = `shutter_${lookOf(G.film).s}`; // load the sound on first touch so the click is instant
       if (!sounds[sn]) { try { sounds[sn] = new Audio(`/assets/sounds/${sn}.wav`); sounds[sn].preload = "auto"; sounds[sn].load(); } catch (_) {} }
       clearTimeout(holdTimer);
-      holdTimer = setTimeout(() => { held = true; haptic("soft"); hint("Video clips need the Filmsera app"); }, 350);
+      holdTimer = setTimeout(() => { held = true; haptic("soft"); hint("Tap for a photo"); }, 350);
     };
     const up = () => { clearTimeout(holdTimer); btn.classList.remove("down"); };
     btn.addEventListener("pointerdown", down);
@@ -1644,7 +1614,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     const v = document.getElementById("video");
     if (!stream || !v || !v.videoWidth) { document.getElementById("file").click(); return; }
     shooting = true;
-    const btn = document.getElementById("shutter"); btn.classList.add("busy");
+    const btn = document.getElementById("shutter");
     const look = lookOf(G.film);
     try {
       if (torchOn && track) { try { await track.applyConstraints({ advanced: [{ torch: true }] }); await new Promise(r => setTimeout(r, 280)); } catch (_) {} }
@@ -1653,7 +1623,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       const out = await develop(v, vw, vh, facing === "user", coverCrop(vw, vh, outAspect(look)));
       if (torchOn && track) { try { await track.applyConstraints({ advanced: [{ torch: false }] }); } catch (_) {} }
       await queueShot(out);
-    } catch (_) { toast("That shot didn't take. Try again."); }
+    } catch (_) { toast("That photo didn't work. Try again."); }
     finally { shooting = false; btn.classList.remove("busy"); }
   }
 
@@ -1662,29 +1632,39 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     e.target.value = "";
     if (!file || shooting || effectiveLeft() === 0) return;
     shooting = true;
-    const btn = document.getElementById("shutter"); btn.classList.add("busy");
+    const btn = document.getElementById("shutter"); btn.disabled = true;
     try {
       let d;
       try { d = await decodeFile(file); } catch (_) {
         toast(await isHeic(file)
-          ? "This photo format (HEIC) isn't supported in this browser. Take it with the camera button, or choose a JPEG."
-          : "That photo couldn't be opened. Try a different photo.", 6000);
+          ? "This browser can't read HEIC photos. Take it with the camera, or choose a JPEG."
+          : "That photo couldn't be opened. Try a different one.", 6000);
         return;
       }
-      await queueShot(await develop(d.src, d.w, d.h, false));
       blink(); haptic(lookOf(G.film).h);
+      await queueShot(await develop(d.src, d.w, d.h, false));
     } catch (_) {
       toast("That photo couldn't be saved. Try again.");
-    } finally { shooting = false; btn.classList.remove("busy"); }
+    } finally { shooting = false; paintCounter(); }
+  }
+
+  /** Twelve dots of the photo, for the blurred strip. Nothing in it can be recognised. */
+  async function rememberTiny(thumb) {
+    try {
+      const bm = await decodeFile(thumb), c = document.createElement("canvas"); c.width = 12; c.height = 16;
+      const [x, y, w, h] = coverCrop(bm.w, bm.h, .75);
+      c.getContext("2d").drawImage(bm.src, x * bm.w, y * bm.h, w * bm.w, h * bm.h, 0, 0, 12, 16);
+      session.patch({ tiny: [c.toDataURL("image/jpeg", .6), ...((session.get() || {}).tiny || [])].slice(0, 7) });
+    } catch (_) {}
   }
 
   async function queueShot({ image, thumb }) {
     const item = { id: uuid(), skey: SKEY, image: await image.arrayBuffer(), thumb: await thumb.arrayBuffer(), capturedAt: Date.now() };
     await store.put(item);
-    G.pending++;
+    G.pending++; // at once: an upload that ends now counts what is stored
+    await rememberTiny(thumb);
     unsaved = (await store.list()).filter(it => it.persisted === false).length;
-    const b = document.querySelector("#count b"); if (b) { b.classList.add("tick"); setTimeout(() => b.classList.remove("tick"), 300); }
-    paintCounter(); paintQueue();
+    paintLast(true); paintCounter(); paintQueue(queueState);
     pump();
   }
 
@@ -1743,12 +1723,12 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
           let res;
           try { res = await uploadOne(item); } catch (_) { transient = true; continue; }
           if (res.ok) {
-            await store.del(item.id); applyStatus(res); progressed = true;
+            await store.del(item.id); online = true; applyStatus(res); progressed = true;
           } else if (["bad_token", "removed", "expired"].includes(res.code)) {
             return endSession(res);
           } else if (PERMANENT.has(res.code)) {
             await store.del(item.id); progressed = true;
-            toast(res.code === "no_shots" ? "Your roll was already used up, so this extra shot wasn't saved." : (res.error || "A shot couldn't be saved."));
+            toast(res.code === "no_shots" ? "Your roll was already full, so this extra photo wasn't saved." : (res.error || "A photo couldn't be saved."));
           } else {
             transient = true; // rate limited, shots_pending, server hiccup, timeout
           }
@@ -1766,160 +1746,222 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     retryTimer = setTimeout(pump, backoff);
     backoff = Math.min(backoff * 2, 60000);
   }
-  window.addEventListener("online", () => { backoff = 2000; pump(); });
+  window.addEventListener("online", () => { backoff = 2000; setOnline(true); refreshStatus(); pump(); });
 
-  // ---------------------------------------------------------------- album view
+  // ---------------------------------------------------------------- the opening
 
-  let albumItems = [], albumCursor = null, albumDone = false, albumLoading = false;
+  let albumItems = [], albumCursor = null, albumDone = false, albumLoading = null, who = null;
+  const whenShot = p => { const d = new Date(p.capturedAt); return `${d.toLocaleDateString("en", { weekday: "long" })}, ${d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`; };
+
+  function openCount(f) {
+    const n = Math.max(f.shotCount || 0, albumItems.length), m = f.memberCount || 0;
+    return n ? `${plural(n, "photo", "photos")}${m > 1 ? `, ${m} people` : ""}` : "Let's see what is on the roll.";
+  }
+
+  /** Hold to open, once. A short tap or the Enter key does the same by itself. */
+  function renderReady() {
+    mode = "album"; stopCamera();
+    const f = G.film;
+    show("ready", `It is time · ${f.title} · Filmsera`, `
+      <section class="step" id="ready">${lensHTML(2.7)}
+        <div class="top"><span></span><div class="mid"><b>${esc(f.title)}</b></div><span></span></div>
+        <div class="art"></div>
+        <div class="end rise"><h1 class="d">It is time</h1><p class="p" id="nopen">${esc(openCount(f))}</p>
+          <div class="act"><button class="go hb" id="hold" type="button"><span>Hold to open</span></button></div>
+          <div class="und"><button type="button" id="seeall">See all</button></div></div>
+      </section>`, f);
+    wire();
+    const step = document.getElementById("ready"), btn = document.getElementById("hold"), MS = 1300;
+    fetchAlbum().then(() => {
+      if (view !== "ready") return;
+      document.getElementById("nopen").textContent = openCount(f);
+      const p = albumItems[0], g = step.querySelector(".gls");
+      if (p && !g.firstChild) g.innerHTML = `<img src="${esc(p.thumbUrl || p.imageUrl || "")}" alt="">`;
+    }).catch(() => {});
+    let k = 0, raf = 0, t0 = 0, auto = false, down = 0, done = false, letGo = false;
+    const set = v => { k = v; step.style.setProperty("--k", v.toFixed(3)); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; step.classList.remove("pressing"); };
+    const run = () => {
+      if (done || raf) return;
+      step.classList.add("pressing"); t0 = performance.now() - k * MS;
+      const go = now => { set(Math.min(1, (now - t0) / MS)); if (k >= 1) { done = true; stop(); return open(); } raf = requestAnimationFrame(go); };
+      raf = requestAnimationFrame(go);
+    };
+    const open = async () => {
+      haptic("instant"); step.classList.add("held");
+      const t = Date.now();
+      if (!albumItems.length && !albumDone) { try { await withTimeout(fetchAlbum(), 8000); } catch (_) {} }
+      await new Promise(r => setTimeout(r, Math.max(0, (reduced ? 50 : 850) - (Date.now() - t))));
+      if (view !== "ready") return;
+      session.patch({ seen: true });
+      if (albumItems.length) renderFirst(0); else renderAlbum();
+    };
+    btn.addEventListener("pointerdown", e => { if (e.button) return; down = performance.now(); try { btn.setPointerCapture(e.pointerId); } catch (_) {} run(); });
+    const up = e => { if (!down) return; const held = performance.now() - down; down = 0; if (done || auto) return; if (e.type === "pointerup" && held < 300) { auto = true; return; } stop(); set(0); letGo = true; setTimeout(() => { letGo = false; }, 400); };
+    ["pointerup", "pointercancel"].forEach(n => btn.addEventListener(n, up));
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+    btn.addEventListener("click", () => { if (!done && !raf && !letGo) { auto = true; run(); } });
+    document.getElementById("seeall").addEventListener("click", () => { session.patch({ seen: true }); renderAlbum(); });
+  }
+
+  const FIRST = 5;
+  /** The first photos fill the screen, one after the other. */
+  function renderFirst(i) {
+    const f = G.film, p = albumItems[i], n = Math.min(FIRST, albumItems.length);
+    if (!p) return renderAlbum();
+    show("firstphotos", `${f.title} · Filmsera`, `
+      <section class="step first">
+        <img class="full" src="${esc(p.thumbUrl || p.imageUrl || "")}" alt="Photo by ${esc(p.authorName)}"><div class="dim"></div><div class="fade"></div>
+        <div class="top"><span></span><span class="sm">${i + 1} of ${n}</span><button class="pill" type="button" id="seeall">See all</button></div>
+        <div class="art"></div>
+        <div class="end rise"><div class="by"><div><h1 class="d it" data-fit>${esc(p.authorName)}</h1><p class="m12">${esc(whenShot(p))}</p></div>
+          <button class="ic" type="button" id="next" aria-label="${i + 1 < n ? "Next photo" : "To the album"}">${icon("go")}</button></div><div class="und"></div></div>
+      </section>`, f);
+    app.querySelector("h1").classList.add("it");
+    sharpen(app.querySelector(".full"), p);
+    if (albumItems[i + 1] && i + 1 < n) new Image().src = albumItems[i + 1].imageUrl || "";
+    document.getElementById("next").addEventListener("click", () => i + 1 < n ? renderFirst(i + 1) : renderAlbum());
+    document.getElementById("seeall").addEventListener("click", renderAlbum);
+  }
+  /** The small picture stands there at once, the big one replaces it when it has arrived. */
+  function sharpen(img, p) {
+    if (!p.imageUrl || !p.thumbUrl || p.imageUrl === p.thumbUrl) return;
+    const big = new Image(); big.decoding = "async";
+    big.onload = () => { if (img.isConnected) img.src = p.imageUrl; };
+    big.src = p.imageUrl;
+  }
+
+  // ---------------------------------------------------------------- album
 
   function renderAlbum() {
-    mode = "album"; stopCamera(); clearInterval(clockTimer);
+    mode = "album"; stopCamera(); clearInterval(clockTimer); who = null;
     const f = G.film;
-    document.title = `${f.title} · Developed · Filmsera`;
-    albumItems = []; albumCursor = null; albumDone = false;
-    app.innerHTML = `
-      <main class="guest album">
-        <div class="g-top"><a class="hdr-btn tile-btn" href="/" aria-label="Filmsera home"><span class="mark"></span></a><span class="chip"><span class="dot"></span>${esc(G.name)}</span></div>
-        <div class="eyebrow eyebrow-in">The film is in</div>
-        <h1 class="a-title">${esc(f.title)}</h1>
-        <div class="stats" id="albmeta"></div>
-        <div class="faces" id="faces" aria-hidden="true"></div>
-        <a class="cta recap" href="${APP_STORE}">${ICON.recap} Make a recap in the app</a>
-        <div class="grid" id="grid" aria-label="Photos"></div>
-        <div class="queue" id="queue" aria-live="polite"></div>
-        <button class="btn2 more" id="more" type="button" hidden>Load more</button>
-        <div class="footer" style="margin-top:30px">
-          <span style="text-align:center;line-height:1.5">Keep the whole roll, make a Recap and host your own film in the app.</span>
-          <a class="badge" href="${APP_STORE}"><img src="/shots/app-store-badge.svg" alt="Download on the App Store" /></a>
-          <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
-        </div>
-      </main>`;
-    document.getElementById("more").addEventListener("click", loadAlbum);
-    paintQueue();
-    loadAlbum();
+    show("albumpage", `${f.title} · Filmsera`, `
+      <section class="album">
+        <div class="top"><a class="home" href="/">Filmsera</a><span></span><button class="ic" type="button" data-invite aria-label="Invite people">${icon("invite")}</button></div>
+        <h1 class="d" data-fit>${esc(f.title)}</h1><p class="p" id="albmeta" role="status">Loading the photos…</p>
+        <div class="tabs" id="tabs" role="group" aria-label="Photos of" hidden></div>
+        <div class="mos" id="grid" aria-label="Photos"></div>
+        <div class="queue" id="queue" role="status"></div><div class="queue" id="aqueue" role="status"></div>
+        <button class="pill morebtn" id="more" type="button" hidden>Load more</button>
+        <div class="foot">${legal}</div>
+        <div class="dock"><a class="go" href="${APP_STORE}">${icon("play")}Make a film of it in the app</a></div>
+      </section>`, f);
+    wire();
+    document.getElementById("more").addEventListener("click", () => loadAlbum());
+    paintGrid(); paintQueue(queueState);
+    if (!albumItems.length) loadAlbum();
   }
 
-  /** The film page's stat row (photos · developed · people) and the guests' initials. */
   function paintAlbumMeta() {
     const el = document.getElementById("albmeta"); if (!el) return;
-    if (!albumItems.length) { el.innerHTML = ""; return; }
-    const authors = [...new Set(albumItems.map(p => p.authorName))];
-    const when = new Date(G.film.revealAt && G.film.revealAt <= Date.now() ? G.film.revealAt : Date.now());
-    el.innerHTML = `<div><b>${albumItems.length}${albumDone ? "" : "+"}</b><span>${albumItems.length === 1 ? "Photo" : "Photos"}</span></div>
-      <div><b>${esc(when.toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</b><span>Developed</span></div>
-      <div><b>${authors.length}</b><span>${authors.length === 1 ? "Person" : "People"}</span></div>`;
-    const faces = document.getElementById("faces");
-    if (faces) faces.innerHTML = authors.slice(0, 4).map((a, i) => `<span style="background:hsl(${Math.round(NEG_HUES[(i + 2) % NEG_HUES.length] * 360)} 28% 40%)">${esc(initials(a).slice(0, 2))}</span>`).join("")
-      + (authors.length > 4 ? `<span class="more-faces">+${authors.length - 4}</span>` : "");
-  }
-
-  /**
-   * A page that fails never wipes what's shown (FR2): tiles stay, a short note
-   * appears, the page is retried with backoff (2, 4, 8 s) and "Load more" is
-   * offered. Only a permanent refusal before anything loaded replaces the grid.
-   */
-  let albumRetry = null, albumTries = 0;
-  function albumHiccup(message, retryable) {
-    const more = document.getElementById("more");
-    const q = document.getElementById("queue");
-    if (q) { q.classList.add("warn"); q.textContent = message; }
-    if (more) { more.hidden = false; more.textContent = albumItems.length ? "Load more" : "Try again"; }
-    clearTimeout(albumRetry);
-    if (retryable && albumTries < 3) {
-      albumRetry = setTimeout(() => { albumTries++; loadAlbum(); }, 2000 * 2 ** albumTries);
+    if (!albumItems.length) { el.textContent = albumDone ? "No photos on this roll." : "Loading the photos…"; return; }
+    const names = [...new Set(albumItems.map(p => p.authorName))], total = albumDone ? albumItems.length : Math.max(albumItems.length, G.film.shotCount || 0);
+    el.textContent = albumDone ? `${plural(total, "photo", "photos")} from ${plural(names.length, "person", "people")}` : plural(total, "photo", "photos");
+    const tabs = document.getElementById("tabs"); tabs.hidden = names.length < 2;
+    if (tabs.childElementCount !== names.length + 1) {
+      tabs.innerHTML = [null, ...names].map((n, i) => `<button type="button" data-w="${i}" aria-pressed="${who === n}">${n === null ? "Everyone" : esc(n)}</button>`).join("");
+      tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        who = [null, ...names][+b.dataset.w];
+        tabs.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+        document.getElementById("grid").innerHTML = ""; paintGrid();
+      }));
     }
   }
+  const shown = () => who === null ? albumItems : albumItems.filter(p => p.authorName === who);
 
-  async function loadAlbum() {
-    if (albumLoading || albumDone) return;
-    albumLoading = true; clearTimeout(albumRetry);
-    const more = document.getElementById("more");
-    try {
-      const { status, json } = await api("/web/album", { token: G.token, body: { cursor: albumCursor, numItems: 30 } });
-      if (isSessionEnd(status, json)) return endSession(json);
-      if (!json.ok) {
-        if (json.code === "not_revealed") { G.film.status = "active"; return renderCamera(); }
-        const transient = status >= 500 || status === 429 || status === 400 /* stale cursor */;
-        // A cursor the server can't use: page again from the top; tiles already
-        // shown are skipped below, so nothing disappears or repeats.
-        if (status === 400) albumCursor = null;
-        if (!transient && !albumItems.length) {
-          const grid = document.getElementById("grid");
-          if (grid) grid.outerHTML = `<p class="empty-album">${esc(json.error || "The album isn't available.")}</p>`;
-          return;
-        }
-        albumHiccup(transient ? "Couldn't load more photos just now. Trying again…" : (json.error || "Couldn't load more photos."), transient);
-        return;
-      }
-      albumTries = 0;
-      const q = document.getElementById("queue");
-      if (q && q.classList.contains("warn") && G.pending === 0) { q.classList.remove("warn"); q.textContent = ""; }
-      albumCursor = json.continueCursor; albumDone = json.isDone;
-      const grid = document.getElementById("grid"); if (!grid) return;
-      const seen = new Set(albumItems.map(p => p.clientId));
-      const fresh = json.page.filter(p => !seen.has(p.clientId));
-      const start = albumItems.length;
-      albumItems.push(...fresh);
-      grid.insertAdjacentHTML("beforeend", fresh.map((p, i) => `
-        <button type="button" data-i="${start + i}" aria-label="${p.kind === "video" ? "Video" : "Photo"} by ${esc(p.authorName)}">
-          <img src="${esc(p.thumbUrl || p.imageUrl || "")}" alt="" loading="lazy" decoding="async">
-          ${p.kind === "video" ? `<span class="play">${playIcon}</span>` : ""}
-          <span class="by">${esc(p.authorName)}</span>
-        </button>`).join(""));
-      grid.querySelectorAll("button:not([data-wired])").forEach(b => {
-        b.dataset.wired = "1";
-        b.addEventListener("click", () => openLightbox(+b.dataset.i, b));
-        const img = b.querySelector("img"), show = () => img.classList.add("loaded");
-        img.complete && img.naturalWidth ? show() : img.addEventListener("load", show, { once: true });
-      });
-      paintAlbumMeta();
-      if (!albumItems.length) grid.outerHTML = `<p class="empty-album">No photos on this roll yet.</p>`;
-      if (more) { more.hidden = albumDone; more.textContent = "Load more"; }
-    } catch (_) {
-      albumHiccup("No connection. Your photos are still here — trying again…", true);
-    } finally { albumLoading = false; }
+  /** Rows of 1, 2, 3 and 2 photos. The last row always ends at the edge. */
+  function mosaic(n) {
+    const out = [], rows = [1, 2, 3, 2], cls = ["w", "h", "q", ""];
+    for (let r = 0; out.length < n; r++) {
+      const left = n - out.length, size = rows[r % 4];
+      if (left >= size) { for (let i = 0; i < size; i++) out.push(cls[r % 4]); } else if (left === 1) out.push("w"); else out.push("", "");
+    }
+    return out;
+  }
+  function paintGrid() {
+    const grid = document.getElementById("grid"); if (!grid) return;
+    const list = shown(), have = grid.children.length;
+    grid.insertAdjacentHTML("beforeend", list.slice(have).map((p, i) => `
+      <button type="button" data-i="${have + i}" aria-label="${p.kind === "video" ? "Video" : "Photo"} by ${esc(p.authorName)}"><img src="${esc(p.thumbUrl || p.imageUrl || "")}" alt="" loading="lazy" decoding="async">${p.kind === "video" ? `<span class="play">${icon("play")}</span>` : ""}</button>`).join(""));
+    const m = mosaic(list.length);
+    [...grid.children].forEach((b, i) => {
+      b.className = m[i];
+      if (b.dataset.wired) return; b.dataset.wired = "1";
+      b.addEventListener("click", () => openLightbox(+b.dataset.i));
+      const img = b.querySelector("img"), on = () => img.classList.add("loaded");
+      img.complete && img.naturalWidth ? on() : img.addEventListener("load", on, { once: true });
+    });
+    const more = document.getElementById("more"); more.hidden = albumDone || !albumItems.length; more.textContent = "Load more";
+    paintAlbumMeta();
   }
 
-  function openLightbox(i, opener) {
-    const prev = document.querySelector(".lightbox"); if (prev) prev.remove();
+  /** One page of the album. Throws {retry, message} when it could not be read; what is there stays. */
+  function fetchAlbum() {
+    if (albumDone) return Promise.resolve();
+    if (!albumLoading) albumLoading = (async () => {
+      const { status, json } = await api("/web/album", { token: G.token, body: { cursor: albumCursor, numItems: 30 } });
+      if (isSessionEnd(status, json)) { endSession(json); throw { ended: true }; }
+      if (!json.ok) {
+        if (json.code === "not_revealed") { G.film.status = "active"; session.patch({ seen: false }); route(); throw { ended: true }; }
+        // A cursor the server can't use: page again from the top; photos already here are skipped below.
+        if (status === 400) albumCursor = null;
+        const retry = status >= 500 || status === 429 || status === 400;
+        throw { retry, message: retry ? "Couldn't load more photos just now. Trying again…" : (json.error || "Couldn't load the photos.") };
+      }
+      albumCursor = json.continueCursor; albumDone = json.isDone;
+      const seen = new Set(albumItems.map(p => p.clientId));
+      albumItems.push(...json.page.filter(p => !seen.has(p.clientId)));
+    })().finally(() => { albumLoading = null; });
+    return albumLoading;
+  }
+  let albumRetry = null, albumTries = 0;
+  async function loadAlbum() {
+    clearTimeout(albumRetry);
+    const say = t => { const q = document.getElementById("aqueue"); if (q) { q.textContent = t; q.classList.toggle("warn", !!t); } };
+    const more = document.getElementById("more"); if (more) more.disabled = true;
+    try { await fetchAlbum(); albumTries = 0; say(""); paintGrid(); }
+    catch (e) {
+      if (e && e.ended) return;
+      say(e && e.message && "retry" in e ? e.message : "No connection. Trying again…");
+      if (e && e.retry === false && !albumItems.length) { const m = document.getElementById("albmeta"); if (m) m.textContent = ""; }
+      if (more) { more.hidden = false; more.textContent = albumItems.length ? "Load more" : "Try again"; }
+      // Retried with pauses (2, 4, 8 s); the button stays for later.
+      if ((!e || e.retry !== false) && albumTries < 3) albumRetry = setTimeout(() => { albumTries++; loadAlbum(); }, 2000 * 2 ** albumTries);
+    } finally { if (more) more.disabled = false; }
+  }
+
+  function openLightbox(i) {
     const lb = document.createElement("div");
-    lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
-    lb.setAttribute("aria-label", "Photo viewer");
-    document.body.appendChild(lb); setInert(true);
-    const show = n => {
-      i = Math.max(0, Math.min(albumItems.length - 1, n));
-      const p = albumItems[i];
-      const media = p.kind === "video" && p.videoUrl
-        ? `<video src="${esc(p.videoUrl)}" poster="${esc(p.imageUrl || "")}" controls playsinline></video>`
-        : `<img src="${esc(p.imageUrl || p.thumbUrl || "")}" alt="Photo by ${esc(p.authorName)}">`;
+    lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo");
+    const list = () => shown();
+    const go = (n, focus) => {
+      const all = list(); i = Math.max(0, Math.min(all.length - 1, n));
+      const p = all[i], video = p.kind === "video" && p.videoUrl;
       lb.innerHTML = `
-        <div class="lb-top"><div class="lb-who"><b>${esc(p.authorName)}</b><span>${esc(new Date(p.capturedAt).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}))}</span></div>
-          <button class="round" type="button" data-x aria-label="Close">${ICON.close}</button></div>
-        <div class="lb-stage">${media}</div>
-        <div class="lb-bot"><div class="lb-nav">
-            <button class="round" type="button" data-prev aria-label="Previous" ${i === 0 ? "disabled" : ""}>${ICON.left}</button>
-            <button class="round" type="button" data-next aria-label="Next" ${i >= albumItems.length - 1 ? "disabled" : ""}>${ICON.right}</button></div>
-          <button class="btn2" type="button" data-dl>${ICON.save}Save ${p.kind === "video" ? "video" : "photo"}</button></div>`;
-      lb.querySelector("[data-x]").onclick = close;
-      lb.querySelector("[data-prev]").onclick = () => show(i - 1);
-      lb.querySelector("[data-next]").onclick = () => { if (i >= albumItems.length - 2 && !albumDone) loadAlbum(); show(i + 1); };
-      lb.querySelector("[data-dl]").onclick = () => save(p, i);
-      lb.querySelector("[data-x]").focus();
+        <div class="top"><button class="ic" type="button" data-x aria-label="Close">${icon("x")}</button><div class="mid"><b class="it">${esc(p.authorName)}</b><p>${esc(whenShot(p))}</p></div><span></span></div>
+        <div class="lb-stage">${video ? `<video src="${esc(p.videoUrl)}" poster="${esc(p.imageUrl || "")}" controls playsinline></video>` : `<img src="${esc(p.thumbUrl || p.imageUrl || "")}" alt="Photo by ${esc(p.authorName)}">`}</div>
+        <div class="end"><div class="act"><button class="go" type="button" data-dl>${icon("save")}Save</button>
+          <button class="ic" type="button" data-prev aria-label="Previous photo" ${i === 0 ? "disabled" : ""}>${icon("back")}</button>
+          <button class="ic" type="button" data-next aria-label="Next photo" ${i >= all.length - 1 && albumDone ? "disabled" : ""}>${icon("next")}</button></div><div class="und"></div></div>`;
+      const img = lb.querySelector(".lb-stage img");
+      if (img) { const fit = () => { if (img.naturalWidth) img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight); }; img.complete ? fit() : 0; img.addEventListener("load", fit); sharpen(img, p); }
+      lb.querySelector("[data-x]").onclick = () => close();
+      lb.querySelector("[data-prev]").onclick = () => go(i - 1, "[data-prev]");
+      lb.querySelector("[data-next]").onclick = () => next();
+      lb.querySelector("[data-dl]").onclick = () => save(p, albumItems.indexOf(p));
+      const at = focus && lb.querySelector(focus); (at && !at.disabled ? at : lb.querySelector("[data-x]")).focus();
     };
-    const onKey = e => {
-      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1);
-      else trapTab(e, lb);
+    const next = async () => {
+      if (i >= list().length - 2 && !albumDone) { const more = loadAlbum(); if (i >= list().length - 1) await more; }
+      if (lb.isConnected && i + 1 < list().length) go(i + 1, "[data-next]");
     };
     let x0 = null;
-    lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
-    function close() {
-      lb.remove(); setInert(false); document.removeEventListener("keydown", onKey);
-      const tile = document.querySelector(`#grid button[data-i="${i}"]`) || opener;
-      if (tile && tile.focus) tile.focus();
-    }
-    document.addEventListener("keydown", onKey);
-    show(i);
+    lb.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (dx < -50) next(); else if (dx > 50 && i > 0) go(i - 1); });
+    lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft" && i > 0) go(i - 1, "[data-prev]"); else if (e.key === "ArrowRight") next(); });
+    const close = openLayer(lb, () => document.querySelector(`#grid button[data-i="${i}"]`));
+    go(i);
   }
 
   async function save(p, i) {
@@ -1937,7 +1979,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-      toast("Saved", 1800, "ok");
+      toast("Saved", 1800);
     } catch (_) {
       window.open(url, "_blank", "noopener"); // fall back to the full-size file in a new tab
     }
@@ -1974,17 +2016,27 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
     return true;
   }
 
-  async function load(skipResume) {
+  /** `lost`: the party this guest was in when the server stopped knowing them. */
+  async function load(skipResume, lost) {
     if (!code) return renderLost();
-    // A guest who already joined on this device resumes straight into their film.
+    // A guest who already joined on this device goes on where they were.
     const s = !skipResume && session.get();
     if (s && await resume(s)) return;
-    if (injected && injected.film) {
+    if (injected && injected.film && !skipResume) {
       if (useFilmBackend(injected.backend || "prod")) return;
       filmBackend = injected.backend || "prod";
       render(injected.film);
-      // The Worker's copy may be a minute old and lacks hostOnly/full: refresh it.
-      lookup(filmBackend).then(f => { if (f && mode === null) render(f); }).catch(() => {});
+      // The Worker's copy may be a minute old and lacks hostOnly/full: refresh it,
+      // but never under a guest who has started to type.
+      lookup(filmBackend).then(f => {
+        if (!f || mode !== null || G.token || view !== "invited") return;
+        const typed = app.querySelector("#join .field"), old = injected.film;
+        const same = ["title", "hostName", "status", "revealAt", "shotsPerPerson", "kind"].every(k => (f[k] ?? null) === (old[k] ?? null)) && !f.hostOnly && !f.full && !f.ended;
+        if (same) { G.film = f; return; }
+        const v = typed && typed.value, had = typed && document.activeElement === typed;
+        render(f);
+        const now = app.querySelector("#join .field"); if (now && v) now.value = v; if (now && had) now.focus();
+      }).catch(() => {});
       return;
     }
     const order = explicitBackend ? [explicitBackend] : ["prod", "dev"];
@@ -1993,6 +2045,7 @@ void main(){vec2 q=vec2(v.x,1.-v.y);if(mirror>.5)q.x=1.-q.x;
       try { const f = await lookup(name); if (f) { if (useFilmBackend(name)) return; filmBackend = name; return render(f); } }
       catch (e) { failures++; if (e && (e.kind === "rate" || e.kind === "busy")) kind = e.kind; }
     }
+    if (lost && failures === 0) return renderStop(lost, "gone");
     // A rate-limited or busy answer is reported as such, never as "no connection" (N2).
     renderLost(failures === 0 ? null : (kind !== "offline" || failures === order.length) ? kind : null);
   }

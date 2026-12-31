@@ -1,0 +1,20 @@
+// Ben on Android refuses the camera. The phone's own camera takes over; also HEIC, a second Ben, the WhatsApp browser.
+import * as L from "./lib.mjs"; import { writeFileSync } from "node:fs";
+const ok = L.checks("Android, camera refused"), s = await L.serve(), code = "GANDR";
+const [b] = await Promise.all([L.launch(), L.convex("webJoinDev:seedFilm", { code, title: "Nana is 80", shotsPerPerson: 4, kind: "birthday", revealInMinutes: 60 * 30 })]);
+const a = L.phone({ userAgent: L.PIXEL, viewport: { width: 412, height: 780 } }); if (L.ENGINE === "webkit") delete a.isMobile;
+const c = await b.newContext(a); await L.denyCamera(c); const p = await c.newPage(); ok.watch(p);
+const url = `${s.base}/join.html?code=${code}`; await L.join(p, url, "Ben"); await L.h1(p, /This roll/);
+ok(await p.locator(".can img").getAttribute("src") === "/assets/join/roll-birthday.webp", "yellow roll for a birthday");
+await p.locator("#opencam").click(); await L.h1(p, /No camera here/); await L.settle(p); await L.shot(p, "7-nocamera");
+ok(/4 photos left/.test(await L.text(p, ".und")) && await p.locator("#file").getAttribute("capture") === "environment", "photos left, opens the phone's own camera");
+const big = await L.jpeg(p, "ben.jpg"); await L.pick(p, big); await p.waitForFunction(() => /3 photos left/.test(document.getElementById("lefttext2").textContent)); await L.sent(p); ok(true, "picked photo confirmed");
+writeFileSync(L.OUT + "/x.heic", Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from("ftypheic0000heicmif1"), Buffer.alloc(200)]));
+await L.pick(p, L.OUT + "/x.heic"); await p.locator(".toast", { hasText: "HEIC" }).waitFor({ timeout: 9000 }); ok(/3 photos left/.test(await L.text(p, "#lefttext2")), "unreadable HEIC: explained, no photo lost");
+await p.locator("#retrycam").click(); await L.h1(p, /No camera here/); ok(true, "trying again after a second no");
+const [, two] = await Promise.all([L.web("status", { token: (await L.session(p)).token }).then(r => ok(r.json.shotsUsed === 1, "server: 1 photo")), L.web("join", { body: { code, name: "Ben" } })]);
+ok(two.json.name === "Ben 2", "a second Ben gets his own name");
+const w = await b.newContext({ ...a, userAgent: L.PIXEL.replace("Chrome/", "Version/4.0 Chrome/").replace("Android 15; Pixel 8)", "Android 15; Pixel 8; wv)") + " WhatsApp/2.25" }), q = await w.newPage(); ok.watch(q);
+await q.goto(url); await q.locator(".tip").waitFor(); ok(/Better in Chrome/.test(await L.text(q, ".tip")), "WhatsApp browser: hint for Chrome"); await L.settle(q); await L.shot(q, "7b-whatsapp");
+ok(await q.locator(".top [data-app]").count() === 0 && !/Open in the app/.test(await q.locator("#app").innerText()), "Android: no Open in the app");
+await b.close(); s.close(); ok.end();
