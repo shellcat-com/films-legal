@@ -12,7 +12,7 @@ Rules for this file (see the product-marketing context):
 - Competitor facts must carry a source and the date they were checked.
 - PRICING below is the pricing the owner approved on 2026-11-01 and that the
   live app (4.2) enforces (Camera/Core/FilmTier.swift, convex/tiers.ts):
-  Free film 10 guests (20 if the host has Film Pro); Party Pass $7.99 (30),
+  Free film 10 guests (20 if the host has Film Pro); Party Pass $4.99 (30),
   Celebration Pass $24.99 (100, video clips), Wedding Pass $49.99 (250, video
   clips); Keep Photos 1 Year $4.99; Film Pro $34.99/yr, $5.99/mo or $1.99/wk
   with a 3-day trial. Keep the site in step with the app; never claim
@@ -70,8 +70,8 @@ def guide_links(slugs, heading="Planning guides"):
 # ---------------------------------------------------------------------------
 PRICING = {
     "free_short": "Hosting a film for up to 10 guests is free, and guests never pay",
-    "event_pass": "$7.99",
-    "party": "$7.99",
+    "event_pass": "$4.99",
+    "party": "$4.99",
     "celebration": "$24.99",
     "wedding": "$49.99",
     "keep_year": "$4.99",

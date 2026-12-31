@@ -239,11 +239,11 @@ export default function HomePage() {
                 Film passes
               </div>
               <div className="font-display mt-2 text-[40px] leading-none text-cream">
-                $7.99<span className="text-[16px] text-muted"> and up, once</span>
+                $4.99<span className="text-[16px] text-muted"> and up, once</span>
               </div>
               <p className="mt-3 text-[15px] text-muted">One-time, for a single Film. No subscription.</p>
               <ul className="mt-5 space-y-2 text-[15px] text-muted">
-                <li>Party $7.99: up to 30 guests</li>
+                <li>Party $4.99: up to 30 guests</li>
                 <li>Celebration $24.99: up to 100 guests, video clips</li>
                 <li>Wedding $49.99: up to 250 guests, video clips</li>
                 <li>HD Recap, no watermark, photos kept 1 year</li>
