@@ -24,10 +24,10 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "How many guests can join a film?",
-    a: "A free film holds up to 10 guests, or 20 if the host has Film Pro. For more, the host buys a one-time pass for that film: Party ($7.99, up to 30 guests), Celebration ($24.99, up to 100) or Wedding ($49.99, up to 250). Guests join from the iPhone app or from any phone's browser.",
+    a: "A free film holds up to 10 guests, or 20 if the host has Film Pro. For more, the host buys a one-time pass for that film: Party ($4.99, up to 30 guests), Celebration ($24.99, up to 100) or Wedding ($49.99, up to 250). Guests join from the iPhone app or from any phone's browser.",
   },
   {
     q: "What's free, and what's Film Pro?",
-    a: "The core camera and shared films for up to 10 guests are free, and guests never pay. Film Pro unlocks all 25 cameras, premium look packs and every recap style, and your free films hold 20 guests: $1.99/week, $5.99/month or $34.99/year, with a 3-day free trial on the weekly plan. For a bigger event, buy a one-time pass for that film: Party $7.99 (30 guests), Celebration $24.99 (100) or Wedding $49.99 (250). Every pass adds an HD, watermark-free recap and keeps the photos for 1 year.",
+    a: "The core camera and shared films for up to 10 guests are free, and guests never pay. Film Pro unlocks all 25 cameras, premium look packs and every recap style, and your free films hold 20 guests: $1.99/week, $5.99/month or $34.99/year, with a 3-day free trial on the weekly plan. For a bigger event, buy a one-time pass for that film: Party $4.99 (30 guests), Celebration $24.99 (100) or Wedding $49.99 (250). Every pass adds an HD, watermark-free recap and keeps the photos for 1 year.",
   },
 ];
